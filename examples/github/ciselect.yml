@@ -56,7 +56,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           persist-credentials: false
-      - run: echo "build ${{ matrix.service }}"  # Thay bằng lệnh build của repo, ví dụ docker compose build "${{ matrix.service }}"
+      - env: {SERVICE: "${{ matrix.service }}"}
+        run: echo "build $SERVICE"  # Thay bằng lệnh build của repo, ví dụ docker compose build "$SERVICE"
 
   e2e:
     needs: [select, build]
@@ -66,7 +67,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           persist-credentials: false
-      - run: echo "test ${{ needs.select.outputs.tests_csv }}"  # Thay bằng lệnh test của repo, ví dụ npx cypress run --spec "${{ needs.select.outputs.tests_csv }}"
+      - env: {TESTS_CSV: "${{ needs.select.outputs.tests_csv }}"}
+        run: echo "test $TESTS_CSV"  # Thay bằng lệnh test của repo, ví dụ npx cypress run --spec "$TESTS_CSV"
 
   gate:  # required check đặt trên job này: job bị bỏ do if báo Success, kể cả khi job nó cần bị lỗi
     needs: [select, build, e2e]
