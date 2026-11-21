@@ -1,0 +1,118 @@
+"""ciselect: select | check | init (spec mục 8). Mã thoát: 0 được, 1 check có lỗi, 2 lỗi cấu hình hoặc git."""
+import argparse
+import json
+import os
+import subprocess
+import sys
+from fnmatch import fnmatchcase
+from pathlib import Path
+
+from . import config as C
+from .compose_owner import owner_by_line
+from .diff import changes, has_commit, is_shallow, ls, show
+from .graph import GraphError, edges_at
+from .rules import b0_out, decide
+
+ZERO = "0" * 40
+
+
+def _cfg_at(repo, ref, path):
+    try:
+        return C.load(show(repo, ref, path))
+    except subprocess.CalledProcessError:
+        return None
+
+
+def resolve_tests(repo, ref, cfg):
+    if cfg.tests_list is not None:
+        return list(cfg.tests_list)
+    root = cfg.tests_root
+    paths = ls(repo, ref, root.rstrip("/"), recursive=True) if root else ls(repo, ref, "", recursive=True)
+    return sorted(p[len(root):] for p in paths if any(fnmatchcase(p[len(root):], g) for g in cfg.tests_glob))
+
+
+def outputs(o):
+    return {"build": json.dumps(o["build"]), "e2e": str(o["e2e"]).lower(), "tests": json.dumps(o["tests"]),
+            "build_list": " ".join(o["build"]), "tests_list": " ".join(o["tests"]),
+            "tests_csv": ",".join(o["tests"]), "reason": o["reason"]}
+
+
+def _emit(o, fmt, out):
+    print(json.dumps(o, ensure_ascii=False))
+    if fmt == "json":
+        return
+    kv = outputs(o)
+    if fmt == "github":
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write("".join(f"{k}={v}\n" for k, v in kv.items()))
+        return
+    # GitLab giới hạn dotenv 5 KB (docs.gitlab.com, dotenv_variables). Danh sách test của OTel khi về B0 đã ~3 KB,
+    # nên test ghi ra tệp riêng cạnh tệp dotenv, job sau đọc qua artifact.
+    out = Path(out or "ciselect.env")
+    body = "".join(f"CISELECT_{k.upper()}={kv[k]}\n" for k in ("build_list", "e2e", "reason"))
+    if len(body.encode()) > 4096:
+        raise C.ConfigError(f"dotenv {len(body.encode())} byte, vượt giới hạn của GitLab")
+    out.write_text(body, encoding="utf-8")
+    (out.parent / "ciselect-tests.txt").write_text("".join(t + "\n" for t in o["tests"]), encoding="utf-8")
+
+
+def select(a):
+    file_cfg = C.load(open(a.config_file, encoding="utf-8").read()) if a.config_file else None
+    if a.base == ZERO:  # push nhánh mới: không có base để so
+        cfg, reason = file_cfg or _cfg_at(a.repo, a.head, a.config), "no_base"
+    elif not has_commit(a.repo, a.base):
+        if is_shallow(a.repo):
+            raise C.ConfigError(f"không có commit base {a.base}: repo là clone nông, checkout cần fetch-depth: 0")
+        cfg, reason = file_cfg or _cfg_at(a.repo, a.head, a.config), "base_unreachable"  # force-push
+    else:
+        try:
+            cfg, reason = file_cfg or _cfg_at(a.repo, a.base, a.config), None
+        except C.ConfigError:  # cấu hình ở base hỏng: không để mọi PR, kể cả PR sửa nó, cùng đỏ
+            cfg, reason = _cfg_at(a.repo, a.head, a.config), "config_invalid_base"
+        if cfg is None:
+            cfg, reason = _cfg_at(a.repo, a.head, a.config), "config_new"
+    if cfg is None:
+        raise C.ConfigError(f"không có {a.config} ở base lẫn head")
+    mode = a.mode or cfg.mode
+    tests = resolve_tests(a.repo, a.head, cfg)
+    if not tests:
+        raise C.ConfigError("không có test nào khớp tests ở head")
+    if reason:
+        return b0_out(cfg, tests, mode, reason)
+    if mode == "b2" and cfg.graph is None:
+        raise C.ConfigError("mode b2 cần graph")
+    owner = owner_by_line(show(a.repo, a.base, cfg.compose_env)) if cfg.compose_env else []
+    edges = edges_at(a.repo, a.base, cfg.graph) if mode == "b2" else None
+    return decide(changes(a.repo, a.base, a.head), cfg, mode, owner, edges, tests)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="ciselect")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("select")
+    s.add_argument("--repo", default=".")
+    s.add_argument("--base", required=True)
+    s.add_argument("--head", required=True)
+    s.add_argument("--config", default=".ciselect.yml")
+    s.add_argument("--config-file")
+    s.add_argument("--mode", choices=C.MODES)
+    s.add_argument("--format", choices=("json", "github", "dotenv"), default="json")
+    s.add_argument("--out")
+    a = ap.parse_args(argv)
+    try:
+        if a.cmd == "select":
+            _emit(select(a), a.format, a.out)
+            return 0
+    except (C.ConfigError, GraphError) as e:
+        print(f"ciselect: {e}", file=sys.stderr)
+        return 2
+    except subprocess.CalledProcessError as e:
+        print(f"ciselect: git lỗi: {(e.stderr or str(e)).strip()}", file=sys.stderr)
+        return 2
+    except Exception as e:  # lỗi không lường trước: vẫn thoát 2 để CI đỏ, không in traceback mã 1
+        print(f"ciselect: lỗi không mong đợi: {type(e).__name__}: {e}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":  # cho `python -m ciselect.cli`
+    raise SystemExit(main())
