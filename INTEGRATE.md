@@ -2,7 +2,9 @@
 
 Tệp này viết cho agent lập trình được giao nối `ciselect` vào CI của một repo. Người cũng theo được. Tệp tự đủ nghĩa, không cần đọc thêm tài liệu nào khác của `ciselect`. Nội dung ứng với `ciselect` v1.0.0.
 
-`ciselect` đọc diff giữa hai commit và trả về ba quyết định: build lại service nào, có chạy e2e không, chạy test e2e nào. Nó không build và không chạy test. Việc của bạn gồm ba phần. Viết `.ciselect.yml`. Chứng minh từng dòng ánh xạ test → service bằng `tệp:dòng`. Nối kết quả vào CI có sẵn của repo.
+`ciselect` đọc diff giữa hai commit và trả về ba quyết định: build lại service nào, có chạy e2e không, chạy test e2e nào. Nó không build và không chạy test. Bạn cần làm ba việc. Viết `.ciselect.yml`. Chứng minh từng dòng ánh xạ test → service bằng `tệp:dòng`. Nối kết quả vào CI có sẵn của repo.
+
+Tệp gồm bốn phần: bất biến, quy trình, trường hợp chưa hỗ trợ sẵn, và kiểm chứng trước khi giao.
 
 ## Phần 1. Bất biến
 
@@ -31,6 +33,8 @@ Trả lời các câu sau trước khi viết cấu hình:
 Ghi câu trả lời vào `CISELECT_EVIDENCE.md`, mục "Khảo sát". Repo không khớp với giả định "mỗi service một thư mục" thì đọc Phần 3 trước khi đi tiếp.
 
 ### Bước 2. Cài và chạy `init`
+
+Cần Python 3.10 trở lên. Phụ thuộc duy nhất là PyYAML.
 
 ```sh
 pip install git+https://github.com/pvdrh/ciselect@v1.0.0
@@ -116,9 +120,17 @@ Một test chạm service S khi chạy test đó làm code của S chạy theo m
 1. Test gọi thẳng vào S. Ví dụ test mở một trang hay gửi request tới URL do S phục vụ. Test bị redirect tới route nào thì handler của route đó cũng được xét.
 2. Handler mà test gọi vào ở đường 1 gọi ra S. Lời gọi đi qua một biến địa chỉ như `*_URL`, `*_URI`, `*_ADDR`, `*_HOST`, hoặc qua một client sinh từ hợp đồng.
 
+Cách tính các dạng lời gọi khác:
+
+- Host hay đường dẫn viết thẳng trong code: tính, như biến địa chỉ.
+- Tên trong service discovery hay DNS trùng tên một service: tính.
+- Trang web có JS chạy trên trình duyệt gọi backend qua proxy hay qua đường dẫn cùng origin: service nhận request được tính. Thành phần trung gian chỉ được tính khi chính nó nằm trong `services` và request đi qua nó.
+- Message bus: service tiêu thụ thông điệp được tính khi test chờ hay kiểm tác động của nó. Service phát thông điệp thì xét theo hai đường ở trên.
+- Không chắc một service có bị chạm hay không: bỏ cả test khỏi `touches`. Test đó khi ấy được coi là `"*"`.
+
 Không đưa vào `touches`:
 
-- DB, cache, hàng đợi. Điều này giữ nguyên kể cả khi DB có thư mục riêng và nằm trong `services`.
+- Thành phần chỉ lưu trữ hay chuyển tin, như cơ sở dữ liệu, cache hay broker của hàng đợi. Luật này áp dụng dù thành phần đó có nằm trong `services` hay không.
 - Lời gọi tiếp theo từ service ở đường 2 sang service khác.
 
 Với `mode: b2`, đồ thị gọi nối các service này với service trong `touches`, trong phạm vi `b2.k` bước. Với `b1` hay `b1h`, thay đổi ở các service đó chỉ chọn những test được coi là `"*"`. Repo dùng `b1` thì ghi rõ hệ quả này vào `CISELECT_EVIDENCE.md`.
@@ -127,65 +139,65 @@ Test thật sự đi qua mọi service thì khai `"*"`, kèm bằng chứng.
 
 #### Cách lần
 
-1. Mở tệp test. Ghi mọi URL, route và request mà test gọi, kể cả trong hàm trợ giúp dùng chung như thư mục support, fixture hay page object. Ghi `tệp:dòng` cho từng chỗ.
-2. Tìm service phục vụ URL đó. Đó là nơi định nghĩa route trong code, hoặc luật định tuyến của proxy hay gateway. Proxy cũng là service bị chạm. Nếu proxy chuyển tiếp theo đường dẫn, service đích cũng tính là bị gọi thẳng, và dòng của luật định tuyến là bằng chứng.
+1. Mở tệp test. Ghi mọi URL, route và request mà test gọi, kể cả trong hàm trợ giúp dùng chung, fixture hay page object. Ghi `tệp:dòng` cho từng chỗ.
+2. Tìm service nhận request đó, tức nơi định nghĩa route trong code. Request có thể đi qua một thành phần trung gian định tuyến theo host hay đường dẫn. Khi đó service đích tính là bị gọi thẳng, và dòng của luật định tuyến là bằng chứng. Thành phần trung gian chỉ được tính khi chính nó nằm trong `services`.
 3. Trong handler của route, tìm lời gọi ra ngoài. Theo biến địa chỉ tới nơi nó được gán giá trị, như tệp compose, manifest, ConfigMap hay `.env`. Host trong giá trị là tên service.
 4. Dừng ở đó. Không lần tiếp từ service bị gọi.
 
 #### Ví dụ trên một repo đồ chơi
 
-Repo `shop` dưới đây là ví dụ dựng ra để minh hoạ luật. Nó không phải repo có thật.
+Repo `clinic` dưới đây là ví dụ dựng ra để minh hoạ luật. Nó không phải repo có thật. Đây là hệ đặt lịch khám, test e2e viết bằng Playwright.
 
 ```
-shop/
+clinic/
   docker-compose.yml
-  services/shop-ui/      Node, phục vụ trang web
-  services/cart-api/     Go, giỏ hàng, lưu vào Redis
-  services/price-api/    Python, tính giá
-  e2e/cypress.config.js
-  e2e/cypress/e2e/home.cy.js
-  e2e/cypress/e2e/cart.cy.js
-  e2e/cypress/e2e/price.cy.js
-  e2e/cypress/e2e/admin.cy.js
-  e2e/cypress/plugins/seed.js
+  playwright.config.ts
+  services/portal/        Node, phục vụ trang web cho bệnh nhân
+  services/booking-api/   Go, quản lý lịch khám, lưu vào Postgres
+  services/notify-api/    Python, gửi email nhắc lịch
+  tests/e2e/home.spec.ts
+  tests/e2e/booking.spec.ts
+  tests/e2e/reminder.spec.ts
+  tests/e2e/staff.spec.ts
+  tests/e2e/helpers/seed.ts
 ```
 
 Tệp `docker-compose.yml`, kèm số dòng:
 
 ```
  1  services:
- 2    shop-ui:
- 3      build: ./services/shop-ui
+ 2    portal:
+ 3      build: ./services/portal
  4      environment:
- 5        - CART_API_URL=http://cart-api:8080
- 6    cart-api:
- 7      build: ./services/cart-api
+ 5        - BOOKING_API_URL=http://booking-api:8080
+ 6    booking-api:
+ 7      build: ./services/booking-api
  8      environment:
- 9        - PRICE_API_ADDR=price-api:8000
-10        - REDIS_ADDR=redis:6379
-11    price-api:
-12      build: ./services/price-api
-13    redis:
-14      image: redis:7
+ 9        - DATABASE_URL=postgres://db:5432/clinic
+10        - NOTIFY_API_ADDR=notify-api:9000
+11    notify-api:
+12      build: ./services/notify-api
+13    db:
+14      image: postgres:16
 ```
 
-Lần test `cart.cy.js`:
+Lần test `booking.spec.ts`:
 
-1. Điểm vào. `e2e/cypress/e2e/cart.cy.js:5` gọi `cy.visit('/cart')`. Dòng 9 bấm nút gửi `POST /cart/checkout`. Hai route này định nghĩa ở `services/shop-ui/routes/cart.js:12` và `:30`. Vậy test chạm shop-ui.
-2. Lời gọi ra ngoài. Handler ở `routes/cart.js:14` và `:31` gọi `cartClient`. `services/shop-ui/clients/cart.js:3` lấy địa chỉ từ `process.env.CART_API_URL`. Dòng 5 của compose gán `http://cart-api:8080`. Host là `cart-api`, nên test chạm cart-api.
-3. Dừng. Handler checkout của cart-api gọi price-api qua `PRICE_API_ADDR` (`services/cart-api/handlers/checkout.go:40`, compose dòng 9). Đó là lời gọi tiếp theo, không đưa vào. cart-api cũng ghi Redis qua `REDIS_ADDR` (`services/cart-api/main.go:22`). Redis là DB, không đưa vào. Với `b2`, đồ thị compose có cạnh cart-api → price-api và lo phần này.
+1. Điểm vào. `tests/e2e/booking.spec.ts:6` gọi `page.goto('/appointments/new')`. Dòng 11 bấm nút gửi `POST /appointments`. Hai route này định nghĩa ở `services/portal/src/routes/appointments.ts:18` và `:42`. Vậy test chạm portal.
+2. Lời gọi ra ngoài. Handler ở `appointments.ts:20` và `:44` gọi `bookingClient`. `services/portal/src/clients/booking.ts:4` lấy địa chỉ từ `process.env.BOOKING_API_URL`. Dòng 5 của compose gán `http://booking-api:8080`. Host là `booking-api`, nên test chạm booking-api.
+3. Dừng. booking-api ghi Postgres qua `DATABASE_URL` (`services/booking-api/main.go:27`, compose dòng 9). Postgres chỉ lưu trữ, không đưa vào. booking-api cũng gọi notify-api qua `NOTIFY_API_ADDR` (`services/booking-api/handlers/create.go:58`, compose dòng 10). Đó là lời gọi tiếp theo, không đưa vào. Với `b2`, đồ thị compose có cạnh booking-api → notify-api và lo phần này.
 
 Ba test còn lại lần tương tự. Bảng bằng chứng của repo đồ chơi:
 
 | Test | Service | Bằng chứng (tệp:dòng) | Chắc chắn? |
 |---|---|---|---|
-| `cypress/e2e/home.cy.js` | shop-ui | `e2e/cypress/e2e/home.cy.js:3` mở `/`. Route ở `services/shop-ui/routes/home.js:5` chỉ render, không gọi ra ngoài | có |
-| `cypress/e2e/cart.cy.js` | shop-ui | `e2e/cypress/e2e/cart.cy.js:5` mở `/cart`, dòng 9 gửi `POST /cart/checkout`. Route ở `services/shop-ui/routes/cart.js:12`, `:30` | có |
-| `cypress/e2e/cart.cy.js` | cart-api | `services/shop-ui/routes/cart.js:14`, `:31` gọi `cartClient`. `services/shop-ui/clients/cart.js:3` đọc `CART_API_URL`. `docker-compose.yml:5` có host `cart-api` | có |
-| `cypress/e2e/price.cy.js` | price-api | `e2e/cypress/e2e/price.cy.js:4` gọi `cy.request` tới `Cypress.env('PRICE_API')`. `e2e/cypress.config.js:7` đặt host `price-api` | có |
-| `cypress/e2e/admin.cy.js` | chưa rõ | `e2e/cypress/e2e/admin.cy.js:6` gọi `cy.task('seedAdmin')`. Task ở `e2e/cypress/plugins/seed.js:10` đọc URL từ secret `ADMIN_URL` của CI. Repo không có giá trị này | không |
+| `tests/e2e/home.spec.ts` | portal | `tests/e2e/home.spec.ts:3` gọi `page.goto('/')`. Route ở `services/portal/src/routes/home.ts:7` chỉ render, không gọi ra ngoài | có |
+| `tests/e2e/booking.spec.ts` | portal | `tests/e2e/booking.spec.ts:6` mở `/appointments/new`, dòng 11 gửi `POST /appointments`. Route ở `services/portal/src/routes/appointments.ts:18`, `:42` | có |
+| `tests/e2e/booking.spec.ts` | booking-api | `services/portal/src/routes/appointments.ts:20`, `:44` gọi `bookingClient`. `services/portal/src/clients/booking.ts:4` đọc `BOOKING_API_URL`. `docker-compose.yml:5` có host `booking-api` | có |
+| `tests/e2e/reminder.spec.ts` | notify-api | `tests/e2e/reminder.spec.ts:5` gọi `request.get('http://notify-api:9000/reminders/preview')`. Host viết thẳng trong test | có |
+| `tests/e2e/staff.spec.ts` | chưa rõ | `tests/e2e/staff.spec.ts:8` gọi `seedStaff()`. Hàm ở `tests/e2e/helpers/seed.ts:15` đọc URL từ secret `STAFF_SEED_URL` của CI. Repo không có giá trị này | không |
 
-`admin.cy.js` có một ô "không", nên cả test bị bỏ khỏi `touches`. Đừng chỉ bỏ riêng service chưa chắc. Khai thiếu service là lỗi mà `ciselect` không tự che được. Test vắng mặt trong `touches` được coi là `"*"` và chạy với mọi thay đổi.
+`staff.spec.ts` có một ô "không", nên cả test bị bỏ khỏi `touches`. Đừng chỉ bỏ riêng service chưa chắc. Khai thiếu service là lỗi mà `ciselect` không tự che được. Test vắng mặt trong `touches` được coi là `"*"` và chạy với mọi thay đổi.
 
 Cấu hình rút ra:
 
@@ -193,24 +205,23 @@ Cấu hình rút ra:
 version: 1
 mode: b2
 services:
-  shop-ui: services/shop-ui/
-  cart-api: services/cart-api/
-  price-api: services/price-api/
+  portal: services/portal/
+  booking-api: services/booking-api/
+  notify-api: services/notify-api/
 graph:
   compose: docker-compose.yml
 tests:
-  root: e2e/
-  glob: "cypress/e2e/*.cy.js"
+  glob: "tests/e2e/*.spec.ts"
   touches:
-    cypress/e2e/home.cy.js: [shop-ui]
-    cypress/e2e/cart.cy.js: [shop-ui, cart-api]
-    cypress/e2e/price.cy.js: [price-api]
-    # cypress/e2e/admin.cy.js chưa chắc, không khai, nên được coi là "*"
+    tests/e2e/home.spec.ts: [portal]
+    tests/e2e/booking.spec.ts: [portal, booking-api]
+    tests/e2e/reminder.spec.ts: [notify-api]
+    # tests/e2e/staff.spec.ts chưa chắc, không khai, nên được coi là "*"
 ```
 
-`tests.root` ở đây là `e2e/`, thư mục nơi Cypress chạy. Nhờ vậy ID test truyền thẳng được cho `--spec`. Hãy chọn `root` theo cách đó cho runner của repo.
+Ở đây không đặt `tests.root`, nên ID tính từ gốc repo. Playwright cũng chạy từ gốc repo, nên ID truyền thẳng được cho runner. Hãy chọn `root` theo cách đó cho runner của repo. Runner nhận danh sách cách nhau bằng dấu cách, như Playwright, thì dùng output `tests_list` thay cho `tests_csv`.
 
-Test không định danh bằng tệp, ví dụ ID node của pytest hay tên test Go, thì dùng `tests.list` với ID mà runner nhận. ID không được chứa dấu cách hay dấu phẩy.
+Test không định danh bằng tệp, ví dụ một tệp chứa nhiều test mà runner chọn theo tên, thì dùng `tests.list` với ID mà runner nhận. ID không được chứa dấu cách hay dấu phẩy.
 
 #### Bảng bằng chứng
 
@@ -314,7 +325,7 @@ jobs:
         with:
           persist-credentials: false
       - env: {TESTS_CSV: "${{ needs.select.outputs.tests_csv }}"}
-        run: echo "test $TESTS_CSV"  # Thay bằng lệnh test của repo, ví dụ npx cypress run --spec "$TESTS_CSV"
+        run: echo "test $TESTS_CSV"  # Thay bằng lệnh test của repo, nhận danh sách test từ "$TESTS_CSV"
 
   gate:
     needs: [select, build, e2e]
@@ -357,7 +368,7 @@ e2e:
   script:
     - '[ "$CISELECT_E2E" = true ] || { echo "ciselect: bỏ e2e ($CISELECT_REASON)"; exit 0; }'
     - TESTS=$(paste -sd, ciselect-tests.txt)
-    - echo "chạy $TESTS"  # Thay bằng lệnh test của repo, ví dụ npx cypress run --spec "$TESTS"
+    - echo "chạy $TESTS"  # Thay bằng lệnh test của repo, nhận danh sách test từ "$TESTS"
 ```
 
 Tệp include thêm job `ciselect` ở stage `.pre`. Job ghi dotenv với `CISELECT_BUILD_LIST`, `CISELECT_E2E`, `CISELECT_REASON`. Danh sách test nằm trong artifact `ciselect-tests.txt`, mỗi dòng một test. Biến dotenv không dùng được trong `rules`, nên job phía sau luôn có mặt và tự bỏ trong script. Mỗi job phía sau cần `rules: [{when: on_success}]`, nếu không nó không vào pipeline MR. Biến `CISELECT_VERSION` phải khai trong job `ciselect`, vì biến của job thắng biến khai ở cấp cao nhất. GitLab không cần job gate.
@@ -420,7 +431,7 @@ Trên repo đồ chơi ở bước 4, ba commit thử cho kết quả sau:
 | Commit | Loại | Tệp đổi | `reason` | `build` | `e2e` | Số test | Đúng kỳ vọng? |
 |---|---|---|---|---|---|---|---|
 | `aaa1111` | tài liệu | `README.md` | `docs_only` | `[]` | false | 0 | có |
-| `bbb2222` | một service | `services/price-api/app.py` | `ok` | `[price-api]` | true | 3 | có. `cart.cy.js` được chọn vì cart-api kề price-api trên đồ thị, `admin.cy.js` vì là `"*"` |
+| `bbb2222` | một service | `services/notify-api/app.py` | `ok` | `[notify-api]` | true | 3 | có. `booking.spec.ts` được chọn vì booking-api kề notify-api trên đồ thị, `staff.spec.ts` vì là `"*"` |
 | `ccc3333` | ngoài phạm vi | `.github/workflows/ci.yml` | `file_not_in_scope:.github/workflows/ci.yml` | cả 3 service | true | 4 | có |
 
 ### Bước 8. Đầu ra bắt buộc
