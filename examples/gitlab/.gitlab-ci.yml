@@ -1,0 +1,17 @@
+include:
+  - remote: https://raw.githubusercontent.com/pvdrh/ciselect/v1/ciselect.gitlab-ci.yml
+stages: [build, test]
+build:
+  stage: build
+  rules: [{when: on_success}]
+  needs: [{job: ciselect, artifacts: true}]
+  script:
+    - for s in $CISELECT_BUILD_LIST; do echo "build $s"; done  # Thay echo bằng lệnh build của repo
+e2e:
+  stage: test
+  rules: [{when: on_success}]
+  needs: [{job: ciselect, artifacts: true}, build]
+  script:
+    - '[ "$CISELECT_E2E" = true ] || { echo "ciselect: bỏ e2e ($CISELECT_REASON)"; exit 0; }'
+    - TESTS=$(paste -sd, ciselect-tests.txt)
+    - echo "chạy $TESTS"  # Thay bằng lệnh test của repo, ví dụ npx cypress run --spec "$TESTS"

@@ -1,0 +1,39 @@
+# ciselect cho GitLab CI. Dùng: include: {remote: "https://raw.githubusercontent.com/pvdrh/ciselect/v1/ciselect.gitlab-ci.yml"}
+# Biến dotenv không dùng được trong rules (GitLab tính rules lúc tạo pipeline), nên job sau tự bỏ trong script.
+#
+# Đối chiếu tài liệu GitLab (đọc 2026-11-21):
+# - Biến định nghĩa sẵn: CI_MERGE_REQUEST_EVENT_TYPE là detached, merged_result hoặc merge_train;
+#   CI_MERGE_REQUEST_DIFF_BASE_SHA là base SHA của diff MR; CI_COMMIT_BEFORE_SHA toàn số 0 ở pipeline MR
+#   và ở commit đầu của nhánh/tag. https://docs.gitlab.com/ci/variables/predefined_variables/
+# - dotenv: tối đa 5 KB, không hỗ trợ giá trị nhiều dòng; không dùng được trong rules.
+#   https://docs.gitlab.com/ci/variables/dotenv_variables/
+# - Job không có rules mặc định là except: merge_requests, nên không vào pipeline MR; vì vậy job này có rules on_success.
+#   https://docs.gitlab.com/ci/jobs/job_rules/
+# - needs trỏ tới job vắng mặt (không có optional: true) làm pipeline không khởi động.
+#   https://docs.gitlab.com/ci/yaml/needs/
+ciselect:
+  stage: .pre
+  image: python:3.12
+  variables:
+    GIT_DEPTH: "0"
+    CISELECT_VERSION: v1
+    CISELECT_CONFIG: .ciselect.yml
+  script:
+    - pip install -q "git+https://github.com/pvdrh/ciselect@${CISELECT_VERSION}"
+    - HEAD_SHA=$(git rev-parse HEAD)
+    - |
+      if [ "${CI_MERGE_REQUEST_EVENT_TYPE:-}" = merged_result ] || [ "${CI_MERGE_REQUEST_EVENT_TYPE:-}" = merge_train ]; then
+        BASE=$(git rev-parse HEAD^1)
+      elif [ -n "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-}" ]; then
+        BASE=$CI_MERGE_REQUEST_DIFF_BASE_SHA
+      else
+        BASE=$CI_COMMIT_BEFORE_SHA
+      fi
+    - ciselect select --base "$BASE" --head "$HEAD_SHA" --config "$CISELECT_CONFIG" --format dotenv --out ciselect.env > ciselect.json
+    - cat ciselect.json
+  artifacts:
+    reports:
+      dotenv: ciselect.env          # CISELECT_BUILD_LIST, CISELECT_E2E, CISELECT_REASON (≤ 5 KB)
+    paths: [ciselect.json, ciselect-tests.txt]
+  rules:
+    - when: on_success              # có mặt trong pipeline nhánh, MR và tag; job sau needs job này
