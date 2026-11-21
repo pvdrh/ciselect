@@ -34,16 +34,26 @@ class Config:
 
 def _keys(d, allowed, where):
     if not isinstance(d, dict):
-        raise ConfigError(f"{where or 'cấu hình'} phải là một mapping")
+        raise ConfigError(f"{where.rstrip('.') or 'cấu hình'} phải là một mapping")
     if extra := sorted(set(d) - allowed):
         raise ConfigError(f"khoá lạ: {where}{extra[0]}")
 
 
 def _tup(v):
-    return tuple([v] if isinstance(v, str) else v)
+    t = tuple([v] if isinstance(v, str) else v)
+    if not all(isinstance(x, str) for x in t):  # nạp được thì mọi PR sập ở fnmatchcase hay endswith
+        raise TypeError(f"cần chuỗi hoặc danh sách chuỗi, gặp {v!r}")
+    return t
 
 
 def load(text):
+    try:
+        return _load(text)
+    except (TypeError, KeyError, AttributeError) as e:  # sai kiểu phải là ConfigError, để config_invalid_base có tác dụng
+        raise ConfigError(f"kiểu giá trị sai: {type(e).__name__}: {e}") from None
+
+
+def _load(text):
     try:
         raw = yaml.safe_load(text)
     except yaml.YAMLError as e:
@@ -92,6 +102,11 @@ def load(text):
     _keys(b2, {"k", "direction"}, "b2.")
     if (direction := b2.get("direction", "undirected")) not in ("callers", "undirected"):
         raise ConfigError("b2.direction phải là callers hoặc undirected")
+    for name, v, typ, kind in (("max_lines", raw.get("max_lines"), int, "số nguyên"),
+                               ("b2.k", b2.get("k", 1), int, "số nguyên"),
+                               ("compose_env", raw.get("compose_env"), str, "đường dẫn")):
+        if v is not None and type(v) is not typ:  # type(...) is int: loại cả true/false
+            raise ConfigError(f"{name} phải là {kind} hoặc null")
     return Config(mode, services, files,
                   _tup(raw["source_suffixes"]) if "source_suffixes" in raw else None,
                   _tup(raw.get("docs", ["*.md"])), _tup(raw.get("contracts", [])), raw.get("compose_env"),

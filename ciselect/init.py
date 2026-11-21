@@ -62,8 +62,8 @@ def _k8s(repo, ref, tree):
 def draft(repo, ref):
     tree = ls(repo, ref, "", recursive=True)
     comp = next((c for c in COMPOSE if c in tree), None)
-    if comp:
-        services = _compose(repo, ref, tree, comp)
+    services = _compose(repo, ref, tree, comp) if comp else {}
+    if services:  # compose không có service nào có build: thì xét tiếp k8s, rồi Dockerfile
         graph = {"compose": comp, **({"env_file": ".env"} if ".env" in tree else {})}
     else:
         k8s_dir, services = _k8s(repo, ref, tree)

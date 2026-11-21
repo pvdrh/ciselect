@@ -74,3 +74,9 @@ metadata: {name: web}
 
 def test_k8s_edges_configmap_jdbc_self_and_secret():
     assert k8s_edges(list(yaml.safe_load_all(K8S))) == {("web", "api"), ("web", "db"), ("api", "db")}
+
+
+def test_resolve_defaults():  # cú pháp nội suy của Compose: ${VAR:-mặc định} khi thiếu hoặc rỗng, ${VAR-mặc định} khi thiếu
+    from ciselect.graph import resolve
+    env = {"A": "a", "E": ""}
+    assert resolve("${A:-x}|${B:-y}|${E:-z}|${E-w}|${B-v}|${A}|${B}|${B:-${A}}", env) == "a|y|z||v|a||a"

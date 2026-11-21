@@ -40,3 +40,56 @@ def test_init_from_k8s(repo):
                        ".github/workflows/ui-tests/Dockerfile": "FROM x"})   # không phải service
     c = load(draft(repo, ref).replace("tests: {}", "tests: {list: [t]}"))
     assert c.services == {"api": ["src/svc/api/"], "web": ["src/web/"]} and c.graph == {"k8s": "k8s"}
+
+
+# Review toàn nhánh
+import os  # noqa: E402
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import pytest  # noqa: E402
+
+from ciselect.cli import main  # noqa: E402
+
+B1 = "version: 1\nmode: b1\nservices: {web: src/web/}\ntests: {root: e2e/, glob: \"*.js\", touches: {a.js: [web]}}\n"
+
+
+@pytest.mark.parametrize("cfg", [B1.replace("[web]", ""), B1 + 'max_lines: "100"\n', B1 + 'b2: {k: "2"}\n'])
+def test_check_type_errors_exit_2(repo, tmp_path, capsys, cfg):
+    ref = repo.commit({"src/web/x.py": "", "e2e/a.js": ""})
+    f = tmp_path / "c.yml"
+    f.write_text(cfg, encoding="utf-8")
+    assert main(["check", "--repo", repo, "--ref", ref, "--config-file", str(f)]) == 2
+    assert "không mong đợi" not in capsys.readouterr().err
+
+
+def test_check_compose_env_missing(repo):
+    ref = repo.commit({"src/web/x.py": "", "e2e/a.js": ""})
+    errors, _ = run(repo, ref, load(B1 + "compose_env: compose.yaml\n"))
+    assert any("compose_env" in e and "compose.yaml" in e for e in errors)
+
+
+def test_check_glob_ids_with_space_or_comma(repo):  # sẽ làm hỏng tests_list, tests_csv
+    ref = repo.commit({"src/web/x.py": "", "e2e/a.js": "", "e2e/b c.js": "", "e2e/d,e.js": ""})
+    errors, _ = run(repo, ref, load(B1))
+    assert any("b c.js" in e for e in errors) and any("d,e.js" in e for e in errors) and not any("a.js" in e for e in errors)
+
+
+def test_init_compose_without_build_is_not_b2(repo):  # compose chỉ có image: không đặt graph compose
+    ref = repo.commit({"compose.yaml": "services:\n  db:\n    image: postgres\n", "src/web/Dockerfile": "FROM x"})
+    c = load(draft(repo, ref).replace("tests: {}", "tests: {list: [t]}"))
+    assert c.mode == "b1" and c.graph is None and c.services == {"web": ["src/web/"]}
+
+
+def test_utf8_output_on_cp1252_pipe(repo, tmp_path):  # console Windows: init > tệp, check có cảnh báo, stderr
+    ref = repo.commit({"src/web/Dockerfile": "FROM x"})
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONUTF8"} | {"PYTHONIOENCODING": "cp1252"}
+    cli = [sys.executable, "-m", "ciselect.cli"]
+    root = Path(__file__).parents[1]
+    r = subprocess.run([*cli, "init", "--repo", repo, "--ref", ref], capture_output=True, env=env, cwd=root)
+    assert r.returncode == 0 and "Điền tests" in r.stdout.decode("utf-8")
+    f = tmp_path / "c.yml"
+    f.write_text(B1.replace("version: 1", "version: 2"), encoding="utf-8")
+    r = subprocess.run([*cli, "check", "--repo", repo, "--config-file", str(f)], capture_output=True, env=env, cwd=root)
+    assert r.returncode == 2 and "version phải là 1" in r.stderr.decode("utf-8")

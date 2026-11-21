@@ -28,9 +28,19 @@ def load_env(path):
     return env
 
 
+def _var(m, env):
+    name, op, default = m.groups()
+    v = env.get(name)
+    if op == ":-":  # Compose: ${VAR:-x} khi VAR thiếu hoặc rỗng, ${VAR-x} khi VAR thiếu
+        return v or default
+    if op == "-":
+        return default if v is None else v
+    return v or ""
+
+
 def resolve(value, env):
     for _ in range(10):  # nội suy lồng nhau, ví dụ LOCUST_HOST=http://${FRONTEND_PROXY_ADDR}
-        value = re.sub(r"\$\{(\w+)\}", lambda m: env.get(m.group(1), ""), value)
+        value = re.sub(r"\$\{(\w+)(?:(:?-)([^$}]*))?\}", lambda m: _var(m, env), value)
     return value
 
 
@@ -45,7 +55,10 @@ def extract_edges(compose_path, env_path):
     edges = {"env": set(), "depends_on": set()}
     for name in apps:
         s = services[name]
-        for item in s.get("environment", []):
+        env_items = s.get("environment") or []
+        if isinstance(env_items, dict):  # dạng mapping KEY: giá trị của Compose, giá trị rỗng thì lấy từ .env
+            env_items = [k if v is None else f"{k}={v}" for k, v in env_items.items()]
+        for item in env_items:
             key, _, val = item.partition("=")
             host = host_of(resolve(val if _ else env.get(key, ""), env))
             if host in apps and host != name:

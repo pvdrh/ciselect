@@ -46,3 +46,29 @@ def test_files_short_and_long_form():
     c = load(BASE + "files: {pb/x_pb2.py: {service: api, generated: true}, Makefile.web: web}\n")
     assert c.files == {"pb/x_pb2.py": {"service": "api", "generated": True},
                        "Makefile.web": {"service": "web", "generated": False}}
+
+
+# Review toàn nhánh, Important 1: sai kiểu phải là ConfigError để config_invalid_base có tác dụng
+@pytest.mark.parametrize("text,msg", [
+    (BASE.replace("[web]", ""), "kiểu giá trị sai"),                       # touches: {e2e/a.js: } → null
+    (BASE + "docs:\n", "kiểu giá trị sai"),
+    (BASE + "contracts:\n", "kiểu giá trị sai"),
+    (BASE + "source_suffixes:\n", "kiểu giá trị sai"),
+    (BASE + "docs: [5]\n", "kiểu giá trị sai"),                             # nạp được thì mọi PR sập ở fnmatchcase
+    (BASE + "files: {x: {generated: true}}\n", "kiểu giá trị sai"),
+    (BASE.replace("web: src/web/", "web: 5"), "kiểu giá trị sai"),
+    (BASE.replace("[src/api/, proto/api/]", "[src/api/, 5]"), "kiểu giá trị sai"),
+    (BASE + 'max_lines: "100"\n', "max_lines phải là số nguyên"),
+    (BASE + "max_lines: true\n", "max_lines phải là số nguyên"),
+    (BASE + 'b2: {k: "2"}\n', "b2.k phải là số nguyên"),
+    (BASE + "compose_env: 5\n", "compose_env phải là đường dẫn"),
+    (BASE.replace(BASE.splitlines()[4], "tests: 5"), "^tests phải là một mapping"),
+])
+def test_type_errors(text, msg):
+    with pytest.raises(ConfigError, match=msg):
+        load(text)
+
+
+def test_typed_fields_accept_int_str_null():
+    c = load(BASE + "max_lines: 100\nb2: {k: null}\ncompose_env: compose.yaml\n")
+    assert c.max_lines == 100 and c.k is None and c.compose_env == "compose.yaml"

@@ -12,6 +12,7 @@ from .compose_owner import owner_by_line
 from .diff import changes, has_commit, is_shallow, ls, show
 from .graph import GraphError, edges_at
 from .rules import b0_out, decide
+from .scope import scope
 
 ZERO = "0" * 40
 
@@ -84,12 +85,21 @@ def select(a):
         return b0_out(cfg, tests, mode, reason)
     if mode == "b2" and cfg.graph is None:
         raise C.ConfigError("mode b2 cần graph")
-    owner = owner_by_line(show(a.repo, a.base, cfg.compose_env)) if cfg.compose_env else []
-    edges = edges_at(a.repo, a.base, cfg.graph) if mode == "b2" else None
-    return decide(changes(a.repo, a.base, a.head), cfg, mode, owner, edges, tests)
+    # compose_env và đồ thị chỉ đọc khi cần (plan A3): tệp đổi tên sau base không được chặn PR sửa cấu hình
+    ch, owner = changes(a.repo, a.base, a.head), []
+    if any(c.path == cfg.compose_env for c in ch):
+        try:
+            owner = owner_by_line(show(a.repo, a.base, cfg.compose_env))
+        except subprocess.CalledProcessError:  # chưa có ở base: mọi dòng là dòng thêm, scope ra B0 dù owner rỗng
+            pass
+    need = mode == "b2" and scope(ch, cfg, owner).reason == "ok"
+    return decide(ch, cfg, mode, owner, edges_at(a.repo, a.base, cfg.graph) if need else None, tests)
 
 
 def main(argv=None):
+    for f in (sys.stdout, sys.stderr):  # console cp1252 của Windows không in được tiếng Việt
+        if hasattr(f, "reconfigure"):  # StringIO của redirect_stdout không có reconfigure
+            f.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(prog="ciselect")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("select")
