@@ -1,0 +1,6 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..104ca2d 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -485,0 +486 @@ func triggerLockContention(ctx context.Context) {
++ciselect_synth = 1

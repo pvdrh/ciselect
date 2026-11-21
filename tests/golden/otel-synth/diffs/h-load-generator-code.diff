@@ -1,0 +1,6 @@
+diff --git a/src/load-generator/locustfile.py b/src/load-generator/locustfile.py
+index 7ee941b..53a640f 100644
+--- a/src/load-generator/locustfile.py
++++ b/src/load-generator/locustfile.py
+@@ -310,0 +311 @@ async def add_baggage_header(route: Route, request: Request):
++ciselect_synth = 1

@@ -1,0 +1,6 @@
+diff --git a/src/shipping/src/shipping_service.rs b/src/shipping/src/shipping_service.rs
+index 1738cca..d5345ef 100644
+--- a/src/shipping/src/shipping_service.rs
++++ b/src/shipping/src/shipping_service.rs
+@@ -180,0 +181 @@ mod tests {
++ciselect_synth = 1

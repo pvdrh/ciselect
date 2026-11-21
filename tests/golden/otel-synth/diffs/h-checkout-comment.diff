@@ -1,0 +1,6 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..f7ebafd 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -753,0 +754 @@ func createProducerSpan(ctx context.Context, msg *sarama.ProducerMessage) trace.
++// ciselect-synth

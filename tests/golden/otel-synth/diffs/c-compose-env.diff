@@ -1,0 +1,7 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..cdf04b4 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -104 +104 @@ services:
+-      - OTEL_SERVICE_NAME=cart
++      - OTEL_SERVICE_NAME=cart-synth

@@ -1,0 +1,12 @@
+diff --git a/src/cart/src/services/CartService.cs b/src/cart/src/services/CartService.cs
+index 303ebf0..5527599 100644
+--- a/src/cart/src/services/CartService.cs
++++ b/src/cart/src/services/CartService.cs
+@@ -101,0 +102 @@ public class CartService : Oteldemo.CartService.CartServiceBase
++// ciselect_synth = 1
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..cb80de1 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -753,0 +754 @@ func createProducerSpan(ctx context.Context, msg *sarama.ProducerMessage) trace.
++// ciselect_synth = 1

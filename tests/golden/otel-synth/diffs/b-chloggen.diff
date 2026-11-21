@@ -1,0 +1,10 @@
+diff --git a/.chloggen/ciselect-synth.yaml b/.chloggen/ciselect-synth.yaml
+new file mode 100644
+index 0000000..f87c371
+--- /dev/null
++++ b/.chloggen/ciselect-synth.yaml
+@@ -0,0 +1,4 @@
++change_type: enhancement
++component: synth
++note: ciselect-synth
++issues: [1]

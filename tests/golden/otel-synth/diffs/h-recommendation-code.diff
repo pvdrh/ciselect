@@ -1,0 +1,6 @@
+diff --git a/src/recommendation/recommendation_server.py b/src/recommendation/recommendation_server.py
+index 98594e7..850b8bc 100644
+--- a/src/recommendation/recommendation_server.py
++++ b/src/recommendation/recommendation_server.py
+@@ -169,0 +170 @@ if __name__ == "__main__":
++ciselect_synth = 1

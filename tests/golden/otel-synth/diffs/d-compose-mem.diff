@@ -1,0 +1,7 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..034eecb 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -91 +91 @@ services:
+-          memory: 160M
++          memory: 192M

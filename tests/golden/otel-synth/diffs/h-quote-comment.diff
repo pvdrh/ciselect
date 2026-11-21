@@ -1,0 +1,6 @@
+diff --git a/src/quote/app/routes.php b/src/quote/app/routes.php
+index beb3fb3..9615391 100644
+--- a/src/quote/app/routes.php
++++ b/src/quote/app/routes.php
+@@ -74,0 +75 @@ return function (App $app) {
++// ciselect-synth
