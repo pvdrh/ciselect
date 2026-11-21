@@ -1,11 +1,9 @@
-import collections
-import csv
+import dataclasses
 import subprocess
 from pathlib import Path
 
-import pytest
-
 from ciselect.compose_owner import owner_by_line
+from ciselect.config import load
 from ciselect.diff import changes, parse
 from ciselect.scope import scope
 
@@ -31,11 +29,19 @@ services:
       - CART_ADDR
 """
 OWN = owner_by_line(COMPOSE)
-ALLOW = {"files": {
-    "src/cart/src/services/CartService.cs": {"service": "cart", "generated": False},
-    "src/checkout/main.go": {"service": "checkout", "generated": False},
-    "src/checkout/genproto/oteldemo/demo.pb.go": {"service": "checkout", "generated": True},
-}}
+OTEL_LIKE = load("""
+version: 1
+mode: b1
+services: {cart: [], checkout: []}
+docs: ["*.md", ".chloggen/*", ".lychee.toml"]
+files:
+  src/cart/src/services/CartService.cs: cart
+  src/checkout/main.go: checkout
+  src/checkout/genproto/oteldemo/demo.pb.go: {service: checkout, generated: true}
+contracts: [pb/demo.proto]
+compose_env: compose.yaml
+tests: {list: [t]}
+""")
 
 
 def d(path, body, header="@@ -10,1 +10,1 @@"):
@@ -47,7 +53,7 @@ EDIT_CHECKOUT = d("src/checkout/main.go", "-a\n+b")
 
 
 def run(text, max_lines=None):
-    return scope(parse(text), ALLOW, OWN, max_lines)
+    return scope(parse(text), dataclasses.replace(OTEL_LIKE, max_lines=max_lines), OWN)
 
 
 def test_parse_counts_lines_and_old_positions():
@@ -162,33 +168,42 @@ def test_changes_from_git_repo(tmp_path):
     assert (c.path, c.added, c.removed, c.old_lines) == ("src/cart/src/services/CartService.cs", 1, 1, [2, 2])
 
 
-# Plan 2026-11-21 Task 2.1: danh sách cho phép theo tiền tố thư mục (repo khác OTel Demo)
-from ciselect.diff import Change  # noqa: E402
-from ciselect.scope import prefix_owner  # noqa: E402
-
-PRE = {"files": {}, "prefixes": {"src/ledger/": "x-shared", "src/ledger/writer/": "writer", "src/web/": "web"}}
+def test_docs_case_sensitive_like_thesis():  # fnmatchcase("*.md") trùng endswith(".md") của luận văn
+    assert run(d("README.MD", "-a\n+b")).reason == "file_not_in_scope:README.MD"
+    assert run(d(".chloggen/a/b.yaml", "+c")).reason == "docs_only"
 
 
-def test_prefix_owner_longest_match():
-    assert prefix_owner("src/ledger/writer/A.java", PRE) == "writer"
-    assert prefix_owner("src/other/a.py", PRE) is None
+CFG = load("""
+version: 1
+mode: b1
+services: {web: src/web/, api: src/api/}
+source_suffixes: [.py, .png]
+docs: ["*.md", "docs/*"]
+files: {gen/api_pb2.py: {service: api, generated: true}}
+contracts: [proto/api.proto]
+tests: {list: [t1]}
+""")
 
 
-def test_prefix_owner_suffix_filter():
-    src_only = {**PRE, "suffixes": [".py", ".java"]}
-    assert prefix_owner("src/web/app.py", src_only) == "web"
-    assert prefix_owner("src/web/requirements.txt", src_only) is None
+def _diff(*paths, body="@@ -1 +1 @@\n-a\n+b\n"):
+    return parse("".join(f"diff --git a/{p} b/{p}\n--- a/{p}\n+++ b/{p}\n{body}" for p in paths))
 
 
-def test_scope_with_prefixes_decides_one_service():
-    sc = scope([Change("src/web/app.py", 1, 1, [3, 3], ["a"], ["b"])], PRE, [])
-    assert (sc.in_scope, sc.service, sc.reason) == (True, "web", "ok")
+def test_scope_cfg_docs_prefix_contract():
+    assert scope(_diff("docs/x.txt", "README.md"), CFG, []).reason == "docs_only"
+    assert scope(_diff("src/web/app.py"), CFG, []).service == "web"
+    assert scope(_diff("src/web/Dockerfile"), CFG, []).reason == "file_not_in_scope:src/web/Dockerfile"
+    assert scope(_diff("src/web/a.py", "src/api/b.py"), CFG, []).reason == "multi_service"
+    assert scope(_diff("proto/api.proto"), CFG, []).reason == "proto_without_stub"
+    assert scope(_diff("proto/api.proto", "gen/api_pb2.py"), CFG, []).service == "api"
 
 
-def test_scope_with_prefixes_two_services_is_multi():
-    ch = [Change("src/web/app.py", 1, 0, [3]), Change("src/ledger/writer/A.java", 1, 0, [3])]
-    assert scope(ch, PRE, []).reason == "multi_service"
+def test_scope_path_with_space():  # Review Focus 3
+    assert scope(_diff("src/web/my file.py"), CFG, []).service == "web"
 
 
-def test_scope_without_prefixes_unchanged():
-    assert scope([Change("src/web/app.py", 1, 0, [3])], {"files": {}}, []).reason == "file_not_in_scope:src/web/app.py"
+def test_scope_binary_and_deleted():  # Review Focus 4
+    binary = parse("diff --git a/src/web/i.png b/src/web/i.png\nindex 1..2 100644\nBinary files a/src/web/i.png and b/src/web/i.png differ\n")
+    deleted = parse("diff --git a/src/api/old.py b/src/api/old.py\ndeleted file mode 100644\n--- a/src/api/old.py\n+++ /dev/null\n@@ -1 +0,0 @@\n-x\n")
+    assert scope(binary, CFG, []).service == "web"
+    assert scope(deleted, CFG, []).service == "api"

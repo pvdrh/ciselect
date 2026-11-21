@@ -1,7 +1,6 @@
-"""Luật phạm vi của ciselect (#40, #42): diff nào được tự quyết, quy về service nào. Ngoài phạm vi → B0."""
+"""Luật phạm vi (#40, #42 của luận văn), đọc từ Config. Ngoài phạm vi → B0."""
 from dataclasses import dataclass
-
-PROTO = "pb/demo.proto"  # chép từ allowlist.py, Task 6 thay bằng contracts
+from fnmatch import fnmatchcase  # fnmatch thường không phân biệt hoa thường trên Windows, khác CI Linux
 
 
 @dataclass
@@ -10,41 +9,40 @@ class Scope:
     service: str | None
     reason: str
     n_files: int = 0
-    n_lines: int = 0  # không gồm stub sinh tự động (#42)
+    n_lines: int = 0  # không gồm mã sinh tự động (#42)
 
 
-def is_doc(path):
-    return path.endswith(".md") or path.startswith(".chloggen/") or path == ".lychee.toml"
+def is_doc(path, cfg):
+    return any(fnmatchcase(path, p) for p in cfg.docs)
 
 
-def prefix_owner(path, allow):
-    """Repo khác OTel Demo: danh sách cho phép theo thư mục của service, có thể lọc theo đuôi (plan 2026-11-21, mục 3.2)."""
-    if "suffixes" in allow and not path.endswith(tuple(allow["suffixes"])):
+def prefix_owner(path, cfg):
+    if cfg.suffixes is not None and not path.endswith(cfg.suffixes):
         return None
-    hits = [p for p in allow.get("prefixes", {}) if path.startswith(p)]
-    return allow["prefixes"][max(hits, key=len)] if hits else None
+    hits = [(p, s) for s, ps in cfg.services.items() for p in ps if path.startswith(p)]
+    return max(hits, key=lambda h: len(h[0]))[1] if hits else None
 
 
-def scope(changes, allow, compose_owner, max_lines=None):
-    changes = [c for c in changes if not is_doc(c.path)]
+def scope(changes, cfg, compose_owner):
+    changes = [c for c in changes if not is_doc(c.path, cfg)]
     if not changes:
         return Scope(True, None, "docs_only")
-    files = allow["files"]
     svcs, stub_svcs, proto, n_files, n_lines = set(), set(), False, 0, 0
     for c in changes:
-        if c.path == PROTO:
+        if c.path in cfg.contracts:
             proto = True
-        elif c.path == "compose.yaml":
+        elif c.path == cfg.compose_env:
             owners = {compose_owner[i - 1] if 0 < i <= len(compose_owner) else (None, False) for i in c.old_lines}
             if not all(env for _, env in owners):
-                return Scope(False, None, "file_not_in_scope:compose.yaml")
+                return Scope(False, None, f"file_not_in_scope:{c.path}")
             svcs |= {s for s, _ in owners}
-        elif c.path in files:
-            svcs.add(files[c.path]["service"])
-            if files[c.path]["generated"]:
-                stub_svcs.add(files[c.path]["service"])
+        elif c.path in cfg.files:
+            f = cfg.files[c.path]
+            svcs.add(f["service"])
+            if f["generated"]:
+                stub_svcs.add(f["service"])
                 continue
-        elif owner := prefix_owner(c.path, allow):
+        elif owner := prefix_owner(c.path, cfg):
             svcs.add(owner)
         else:
             return Scope(False, None, f"file_not_in_scope:{c.path}")
@@ -54,8 +52,8 @@ def scope(changes, allow, compose_owner, max_lines=None):
         return Scope(False, None, "multi_service")
     if proto and (not svcs or svcs != stub_svcs):
         return Scope(False, None, "proto_without_stub")
-    if max_lines is not None and n_lines > max_lines:
+    if cfg.max_lines is not None and n_lines > cfg.max_lines:
         return Scope(False, None, "too_large")
-    if not svcs:  # #133: ví dụ chỉ đổi quyền tệp compose.yaml, không dòng nào → không quy được service
+    if not svcs:
         return Scope(False, None, "no_service")
     return Scope(True, svcs.pop(), "ok", n_files, n_lines)
