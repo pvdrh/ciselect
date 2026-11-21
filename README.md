@@ -33,14 +33,19 @@ pip install git+https://github.com/pvdrh/ciselect@v1
 
 Tag `v1` trôi theo bản mới nhất của dòng v1. Repo cần ổn định nên ghim bản chính xác, xem mục [Ghim phiên bản](#ghim-phiên-bản).
 
-Trên Windows, đặt `PYTHONUTF8=1` trước khi chạy. Thiếu biến này thì thông báo tiếng Việt có thể làm console cp1252 báo lỗi mã hoá.
-
 ## Bắt đầu nhanh
 
 Chạy ở gốc repo:
 
 ```sh
 ciselect init > .ciselect.yml
+```
+
+Windows PowerShell 5.1 ghi tệp bằng UTF-16 khi dùng `>`, và `ciselect` không đọc được tệp đó. Hãy chạy lệnh trong bash, hoặc dùng hai dòng sau trong PowerShell:
+
+```powershell
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+ciselect init | Out-File -Encoding utf8 .ciselect.yml
 ```
 
 `init` chỉ in nháp ra stdout và không ghi tệp nào. Nó lấy service từ tệp compose ở gốc repo, rồi tới manifest k8s, cuối cùng là các thư mục có `Dockerfile`.
@@ -101,7 +106,7 @@ JSON luôn in ra stdout, gồm các khoá `mode`, `in_scope`, `service`, `reason
 
 Định dạng `dotenv` ghi `CISELECT_BUILD_LIST`, `CISELECT_E2E`, `CISELECT_REASON` vào tệp `--out`. Danh sách test ghi riêng ra `ciselect-tests.txt` cạnh tệp đó, mỗi dòng một test. GitLab giới hạn dotenv ở 5 KB, nên ba biến kia vượt 4 KB thì lệnh báo lỗi.
 
-`ciselect check [--ref R] [--config-file F]` kiểm cấu hình với cây ở commit `R`, mặc định `HEAD`. Lỗi gồm: thư mục service không tồn tại, `glob` không khớp tệp nào, `touches` nhắc test không còn, `mode: b2` mà service không có nút trong đồ thị. Cảnh báo gồm: test chưa có `touches`, service không có test nào, thư mục có `Dockerfile` chưa thuộc service nào.
+`ciselect check [--ref R] [--config-file F]` kiểm cấu hình với cây ở commit `R`, mặc định `HEAD`. Lỗi gồm: thư mục service không tồn tại, `glob` không khớp tệp nào, `touches` nhắc test không còn, `mode: b2` mà service không có nút trong đồ thị, ID test có dấu cách hay dấu phẩy, tệp `compose_env` không tồn tại. Cảnh báo gồm: test chưa có `touches`, service không có test nào, thư mục có `Dockerfile` chưa thuộc service nào.
 
 `ciselect init [--ref R]` in nháp `.ciselect.yml` ra stdout.
 
@@ -143,7 +148,7 @@ ID test chứa dấu cách hay dấu phẩy là lỗi cấu hình, vì sẽ làm
 Bốn nguồn đồ thị, luôn đọc ở commit base:
 
 - `k8s: <thư mục>` đọc các tệp `.yaml`, `.yml` nằm trực tiếp trong thư mục đó, không đọc thư mục con. Nút là Deployment và StatefulSet. Có cạnh s → t khi một biến env của s, viết thẳng hay nạp từ ConfigMap qua `envFrom`, có host là tên workload t.
-- `compose: <tệp>` đọc các service có `build:`. Có cạnh khi một biến trong `environment` có host là service khác. Giá trị có thể lấy từ `env_file`. Chỉ khối `environment` dạng danh sách `- KEY=giá trị` được đọc. Dạng mapping `KEY: giá trị` hiện không cho cạnh.
+- `compose: <tệp>` đọc các service có `build:`. Có cạnh khi một biến trong `environment` có host là service khác. Giá trị có thể lấy từ `env_file`. Khối `environment` viết dạng danh sách `- KEY=giá trị` hay dạng mapping `KEY: giá trị` đều được đọc. Biến `${VAR}` được thay theo `env_file`, kể cả dạng có mặc định `${VAR:-x}` và `${VAR-x}`.
 - `render: "<lệnh>"` chạy lệnh qua shell trong một worktree tạm của commit base, ví dụ `helm template ...` hay `kustomize build ...`. Stdout được đọc như YAML k8s. Lệnh lỗi hoặc in rỗng thì thoát mã 2.
 - `edges: [[a, b], ...]` khai tay, `a` gọi `b`.
 
@@ -155,10 +160,12 @@ Cấu hình đầy đủ của hai repo thật nằm ở `examples/otel-demo/.ci
 
 Cấu hình và đồ thị đọc ở commit base. Danh sách test lấy theo `glob` của cấu hình base nhưng áp lên cây ở commit head.
 
+Đồ thị chỉ được đọc khi cần, tức khi `mode: b2` và diff nằm trong phạm vi. Tệp `compose_env` chỉ được đọc khi diff chạm tới nó. Nhờ vậy, đổi tên tệp compose không làm PR sửa cấu hình sau đó bị đỏ.
+
 | Tình huống | Kết quả | `reason` |
 |---|---|---|
 | base không có `.ciselect.yml`, head có. Đây là PR đầu tiên thêm công cụ | B0 | `config_new` |
-| cấu hình ở base hỏng, ở head hợp lệ. Hỏng là sai cú pháp, có khoá lạ, hay `touches` nhắc service không có | B0 | `config_invalid_base` |
+| cấu hình ở base hỏng, ở head hợp lệ. Hỏng là sai cú pháp, sai kiểu giá trị, có khoá lạ, hay `touches` nhắc service không có | B0 | `config_invalid_base` |
 | base và head đều không có cấu hình, hoặc cấu hình ở cả hai đều hỏng | thoát mã 2 | |
 | tệp truyền qua `--config-file` hỏng | thoát mã 2 | |
 | base là SHA toàn số 0, ví dụ push nhánh mới | B0 | `no_base` |
@@ -173,10 +180,12 @@ Cấu hình và đồ thị đọc ở commit base. Danh sách test lấy theo `
 | sửa hợp đồng mà thiếu mã sinh tương ứng | B0 | `proto_without_stub` |
 | vượt `max_lines` | B0 | `too_large` |
 | thay đổi không quy được về service nào, ví dụ chỉ đổi quyền tệp `compose_env` | B0 | `no_service` |
-| `mode: b2` mà đồ thị không đọc được ở base | thoát mã 2 | |
+| `mode: b2`, diff trong phạm vi mà đồ thị không đọc được ở base | thoát mã 2 | |
 | giá trị output chứa ký tự xuống dòng, với định dạng `github` hay `dotenv` | thoát mã 2 | |
 
 B0 là build mọi service trong `services` và chạy mọi test.
+
+Đổi tên hay chuyển thư mục test cần hai PR, vì `glob` của cấu hình base được áp lên cây ở head. PR làm cả hai việc cùng lúc không còn test nào khớp và thoát mã 2. PR đầu chỉ sửa `tests` để khớp cả chỗ cũ lẫn chỗ mới, ví dụ thêm mẫu mới vào `glob`. Nếu chỗ mới nằm ngoài `root` thì hạ `root` về thư mục cha chung. ID test tính từ `root`, nên sửa khoá trong `touches` theo. PR sau mới chuyển tệp.
 
 Thư mục test thường nằm ngoài mọi service. Khi đó PR thêm hay sửa một spec chạm tệp ngoài phạm vi và rơi về B0. Vì vậy luật "test chưa khai trong `touches` là `*`" có tác dụng ở các PR sau. Một spec đã merge mà chưa ai thêm vào `touches` vẫn chạy với mọi thay đổi, thay vì bị bỏ quên.
 
@@ -299,7 +308,7 @@ Lệnh `render` chạy qua shell trên runner. Ai merge được vào nhánh ch�
 
 Tên test đến từ cây ở head. Hãy truyền chúng qua biến môi trường như mục GitHub đã nêu. `ciselect` từ chối giá trị output có ký tự xuống dòng, để không ai chèn thêm khoá vào `$GITHUB_OUTPUT` hay tệp dotenv.
 
-Workflow mẫu đặt `permissions: contents: read`, checkout với `persist-credentials: false`, và ghim action bên thứ ba theo SHA.
+Workflow mẫu đặt `permissions: contents: read` và checkout với `persist-credentials: false`. `actions/checkout` được ghim theo SHA. Riêng `pvdrh/ciselect@v1` là tag trôi. Khi chép ví dụ, hãy ghim nó theo SHA của commit gắn tag `v1.0.0`, hoặc ít nhất theo `@v1.0.0`, như mục [Ghim phiên bản](#ghim-phiên-bản).
 
 ## Nguồn gốc và giấy phép
 

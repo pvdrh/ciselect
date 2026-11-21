@@ -1,2 +1,4 @@
 Các tệp patches/*.patch, compose.yaml, .env lấy hoặc dẫn xuất từ OpenTelemetry Demo 3.1.0
 (https://github.com/open-telemetry/opentelemetry-demo), giấy phép Apache-2.0.
+catalog.json (danh sách test và service) và allowlist.json (ánh xạ tệp → service) dẫn xuất từ mô hình
+của luận văn trên OpenTelemetry Demo 3.1.0.

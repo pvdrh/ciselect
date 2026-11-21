@@ -41,11 +41,16 @@ pip install git+https://github.com/pvdrh/ciselect@v1.0.0
 ciselect init > .ciselect.yml
 ```
 
-Trên Windows, đặt `PYTHONUTF8=1` trước khi chạy.
+Windows PowerShell 5.1 ghi tệp bằng UTF-16 khi dùng `>`, và `ciselect` không đọc được tệp đó. Hãy chạy lệnh trong bash, hoặc dùng hai dòng sau trong PowerShell:
+
+```powershell
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+ciselect init | Out-File -Encoding utf8 .ciselect.yml
+```
 
 `init` in nháp ra stdout và không ghi tệp nào. Nó tìm service theo thứ tự sau.
 
-1. Tệp compose ở gốc repo, tên `compose.yaml`, `compose.yml`, `docker-compose.yaml` hoặc `docker-compose.yml`. Mỗi service có `build:` thành một service, tiền tố là `build.context`. Context là gốc repo thì lấy thư mục chứa `build.dockerfile`. Đồ thị đặt là `compose`, kèm `env_file: .env` nếu có tệp đó.
+1. Tệp compose ở gốc repo, tên `compose.yaml`, `compose.yml`, `docker-compose.yaml` hoặc `docker-compose.yml`. Mỗi service có `build:` thành một service, tiền tố là `build.context`. Context là gốc repo thì lấy thư mục chứa `build.dockerfile`. Đồ thị đặt là `compose`, kèm `env_file: .env` nếu có tệp đó. Không service nào có `build:` thì bỏ qua compose.
 2. Manifest k8s. `init` lấy thư mục chứa nhiều Deployment và StatefulSet nhất. Tên workload thành tên service. Tiền tố là thư mục cùng tên nằm nông nhất. Không đoán được thì để danh sách rỗng `[]`.
 3. Các thư mục có `Dockerfile`. Khi đó mode là `b1` và không có đồ thị.
 
@@ -97,7 +102,7 @@ Thư mục test e2e cũng thường nằm ngoài mọi service. Khi đó PR sử
 Bốn nguồn đồ thị, luôn đọc ở commit base:
 
 - `k8s: <thư mục>` đọc tệp `.yaml`, `.yml` nằm trực tiếp trong thư mục, không đọc thư mục con. Có cạnh s → t khi một biến env của Deployment hay StatefulSet s, viết thẳng hay nạp từ ConfigMap qua `envFrom`, có host là tên workload t.
-- `compose: <tệp>` đọc service có `build:`. Có cạnh khi một biến trong `environment` có host là service khác. Chỉ dạng danh sách `- KEY=giá trị` được đọc. Dạng mapping `KEY: giá trị` không cho cạnh.
+- `compose: <tệp>` đọc service có `build:`. Có cạnh khi một biến trong `environment` có host là service khác. Dạng danh sách `- KEY=giá trị` và dạng mapping `KEY: giá trị` đều được đọc.
 - `render: "<lệnh>"` chạy lệnh qua shell trong worktree tạm của commit base, rồi đọc stdout như YAML k8s. Dùng cho `helm template ...` hay `kustomize build ...`.
 - `edges: [[a, b], ...]` khai tay, `a` gọi `b`. Mỗi cạnh cần bằng chứng như `touches`.
 
@@ -489,7 +494,7 @@ Service không được build lại thì dùng image đã phát hành, ví dụ 
 
 ### Nguồn đồ thị không đọc được
 
-Helm hay kustomize thì dùng `render`. Địa chỉ service đến từ service discovery, mesh hay biến không có trong repo thì khai `edges` bằng tay kèm bằng chứng. Compose viết `environment` dạng mapping thì đồ thị `compose` không cho cạnh, nên chuyển sang `edges`. Manifest nằm trong thư mục con thì dùng `render` với lệnh in đủ các tệp đó.
+Helm hay kustomize thì dùng `render`. Địa chỉ service đến từ service discovery, mesh hay biến không có trong repo thì khai `edges` bằng tay kèm bằng chứng. Manifest nằm trong thư mục con thì dùng `render` với lệnh in đủ các tệp đó.
 
 ### Mỗi service một repo, monolith, thư viện dùng chung
 

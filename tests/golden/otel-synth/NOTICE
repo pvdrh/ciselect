@@ -1,0 +1,2 @@
+diffs/*.diff là 31 thay đổi tổng hợp áp lên OpenTelemetry Demo 3.1.0. Dòng bị xoá và đầu hunk lấy từ tệp của repo đó.
+Nguồn: https://github.com/open-telemetry/opentelemetry-demo, giấy phép Apache-2.0.

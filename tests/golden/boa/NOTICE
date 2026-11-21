@@ -1,0 +1,5 @@
+diffs/*.diff gồm 597 diff (git diff --no-renames -U0) giữa commit thật của Bank of Anthos và commit cha,
+lấy từ lịch sử tính tới tag v0.6.11 (commit 710631448d24f612f43885d0ddd0991c90905990), cùng 22 diff tổng hợp
+sửa một dòng trên tag đó (có chữ ciselect-synth hoặc ciselect_synth). edges/*.json là cạnh đồ thị dẫn xuất từ
+kubernetes-manifests/ của repo đó ở commit base. Nguồn: https://github.com/GoogleCloudPlatform/bank-of-anthos,
+giấy phép Apache-2.0, Copyright Google LLC.
