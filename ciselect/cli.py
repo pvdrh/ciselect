@@ -101,10 +101,31 @@ def main(argv=None):
     s.add_argument("--mode", choices=C.MODES)
     s.add_argument("--format", choices=("json", "github", "dotenv"), default="json")
     s.add_argument("--out")
+    k = sub.add_parser("check")
+    k.add_argument("--repo", default=".")
+    k.add_argument("--ref", default="HEAD")
+    k.add_argument("--config", default=".ciselect.yml")
+    k.add_argument("--config-file")  # đọc tệp trên đĩa, cho repo chưa commit cấu hình
+    i = sub.add_parser("init")
+    i.add_argument("--repo", default=".")
+    i.add_argument("--ref", default="HEAD")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "select":
             _emit(select(a), a.format, a.out)
+            return 0
+        if a.cmd == "check":
+            from .check import run
+            text = open(a.config_file, encoding="utf-8").read() if a.config_file else show(a.repo, a.ref, a.config)
+            errors, warns = run(a.repo, a.ref, C.load(text))
+            for w in warns:
+                print(f"cảnh báo: {w}")
+            for e in errors:
+                print(f"lỗi: {e}")
+            return 1 if errors else 0
+        if a.cmd == "init":
+            from .init import draft
+            print(draft(a.repo, a.ref), end="")
             return 0
     except (C.ConfigError, GraphError) as e:
         print(f"ciselect: {e}", file=sys.stderr)
