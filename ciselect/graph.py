@@ -88,7 +88,15 @@ def compose_edges(compose_text, env_text):
 
 
 def edges_at(repo, ref, g):
-    """Đồ thị ở commit ref (#40: luôn là base)."""
+    """Đồ thị ở commit ref (#40: luôn là base). Mọi lỗi đọc/phân tích đều thành GraphError."""
+    try:
+        return _edges_at(repo, ref, g)
+    except (subprocess.CalledProcessError, yaml.YAMLError) as e:
+        src = next((k for k in ("compose", "k8s", "render") if k in g), "?")
+        raise GraphError(f"không đọc được đồ thị {src} ở {ref}: {getattr(e, 'stderr', None) or e}".strip()[:500]) from e
+
+
+def _edges_at(repo, ref, g):
     if "edges" in g:
         return {tuple(x) for x in g["edges"]}
     if "compose" in g:

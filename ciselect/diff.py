@@ -48,13 +48,13 @@ def parse(text):
 
 
 def _git(repo, *a):
-    return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, encoding="utf-8",
+    return subprocess.run(["git", "-c", "core.quotePath=false", "-C", str(repo), *a], capture_output=True, text=True, encoding="utf-8",
                           errors="replace", check=True).stdout
 
 
 def changes(repo, base, head):
     # quotePath=false: tên tệp có dấu không bị đặt trong ngoặc kép, nếu không parse sập ở split(" b/")
-    return parse(_git(repo, "-c", "core.quotePath=false", "diff", "--no-renames", "--no-color", "-U0", base, head))
+    return parse(_git(repo, "diff", "--no-renames", "--no-color", "-U0", base, head))
 
 
 def show(repo, ref, path):

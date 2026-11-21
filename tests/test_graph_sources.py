@@ -34,3 +34,16 @@ def test_render_failure_and_empty(repo):  # Review Focus 5
         edges_at(repo, ref, {"render": "exit 3"})
     with pytest.raises(GraphError, match="rỗng"):
         edges_at(repo, ref, {"render": "true"})
+
+
+def test_read_errors_become_graph_error(repo):
+    ref = repo.commit({"a.txt": "x"})
+    for g in ({"compose": "nope.yaml"}, {"k8s": "nodir"}, {"render": 'echo a: [b'}):
+        with pytest.raises(GraphError, match="đồ thị"):
+            edges_at(repo, ref, g)
+
+
+def test_ls_non_ascii_path(repo):
+    from ciselect.diff import ls
+    ref = repo.commit({"e2e/tệp.js": "x"})
+    assert ls(repo, ref, "e2e", recursive=True) == ["e2e/tệp.js"]
