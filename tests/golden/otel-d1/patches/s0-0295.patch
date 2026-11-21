@@ -1,0 +1,12 @@
+diff --git a/src/shipping/src/shipping_service/shipping_types.rs b/src/shipping/src/shipping_service/shipping_types.rs
+index c86d63b..a65a8d4 100644
+--- a/src/shipping/src/shipping_service/shipping_types.rs
++++ b/src/shipping/src/shipping_service/shipping_types.rs
+@@ -14,6 +14,7 @@ pub struct CartItem {
+ pub struct Address {
+     #[serde(alias = "streetAddress")]
+     pub street_address: String,
++    #[serde(rename = "cityX")]
+     pub city: String,
+     pub state: String,
+     pub country: String,

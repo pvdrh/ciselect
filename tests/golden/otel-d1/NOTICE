@@ -1,0 +1,2 @@
+Các tệp patches/*.patch, compose.yaml, .env lấy hoặc dẫn xuất từ OpenTelemetry Demo 3.1.0
+(https://github.com/open-telemetry/opentelemetry-demo), giấy phép Apache-2.0.

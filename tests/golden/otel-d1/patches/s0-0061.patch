@@ -1,0 +1,11 @@
+diff --git a/src/payment/index.js b/src/payment/index.js
+index 960d4c4..8acdfe9 100644
+--- a/src/payment/index.js
++++ b/src/payment/index.js
+@@ -1,5 +1,5 @@
+ // Copyright The OpenTelemetry Authors
+-// SPDX-License-Identifier: Apache-2.0
++// SPDX-License-Identifier: Apache-2.0 (note)
+ const grpc = require('@grpc/grpc-js')
+ const protoLoader = require('@grpc/proto-loader')
+ const health = require('grpc-js-health-check')

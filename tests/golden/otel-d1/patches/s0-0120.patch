@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..652cb9a 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -27,7 +27,7 @@ service CartService {
+ }
+ 
+ message CartItem {
+-    string product_id = 1;
++    string product_id = 3;
+     int32  quantity = 2;
+ }
+ 
+diff --git a/src/checkout/genproto/oteldemo/demo.pb.go b/src/checkout/genproto/oteldemo/demo.pb.go
+index 181cb2a..648e665 100644
+--- a/src/checkout/genproto/oteldemo/demo.pb.go
++++ b/src/checkout/genproto/oteldemo/demo.pb.go
+@@ -37,7 +37,7 @@ const (
+ 
+ type CartItem struct {
+ 	state         protoimpl.MessageState `protogen:"open.v1"`
+-	ProductId     string                 `protobuf:"bytes,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
++	ProductId     string                 `protobuf:"bytes,3,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+ 	Quantity      int32                  `protobuf:"varint,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
+ 	unknownFields protoimpl.UnknownFields
+ 	sizeCache     protoimpl.SizeCache
+@@ -2224,7 +2224,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"demo.proto\x12\boteldemo\"E\n" +
+ 	"\bCartItem\x12\x1d\n" +
+ 	"\n" +
+-	"product_id\x18\x01 \x01(\tR\tproductId\x12\x1a\n" +
++	"product_id\x18\x03 \x01(\tR\tproductId\x12\x1a\n" +
+ 	"\bquantity\x18\x02 \x01(\x05R\bquantity\"Q\n" +
+ 	"\x0eAddItemRequest\x12\x17\n" +
+ 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12&\n" +

@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..56535a5 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -375,7 +375,7 @@ func (p *productCatalog) ListProducts(ctx context.Context, req *pb.Empty) (*pb.L
+ 	span := trace.SpanFromContext(ctx)
+ 
+ 	products, err := loadProductsFromDB(ctx)
+-	if err != nil {
++	if !(err != nil) {
+ 		span.SetStatus(otelcodes.Error, err.Error())
+ 		return nil, status.Errorf(codes.Internal, "failed to load products: %v", err)
+ 	}

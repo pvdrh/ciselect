@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..a27fb1f 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -95,7 +95,7 @@ message GetProductRequest {
+ }
+ 
+ message SearchProductsRequest {
+-    string query = 1;
++    string query = 2;
+ }
+ 
+ message SearchProductsResponse {
+diff --git a/src/product-catalog/genproto/oteldemo/demo.pb.go b/src/product-catalog/genproto/oteldemo/demo.pb.go
+index 181cb2a..0e5ba26 100644
+--- a/src/product-catalog/genproto/oteldemo/demo.pb.go
++++ b/src/product-catalog/genproto/oteldemo/demo.pb.go
+@@ -587,7 +587,7 @@ func (x *GetProductRequest) GetId() string {
+ 
+ type SearchProductsRequest struct {
+ 	state         protoimpl.MessageState `protogen:"open.v1"`
+-	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
++	Query         string                 `protobuf:"bytes,2,opt,name=query,proto3" json:"query,omitempty"`
+ 	unknownFields protoimpl.UnknownFields
+ 	sizeCache     protoimpl.SizeCache
+ }
+@@ -2258,7 +2258,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\x11GetProductRequest\x12\x0e\n" +
+ 	"\x02id\x18\x01 \x01(\tR\x02id\"-\n" +
+ 	"\x15SearchProductsRequest\x12\x14\n" +
+-	"\x05query\x18\x01 \x01(\tR\x05query\"E\n" +
++	"\x05query\x18\x02 \x01(\tR\x05query\"E\n" +
+ 	"\x16SearchProductsResponse\x12+\n" +
+ 	"\aresults\x18\x01 \x03(\v2\x11.oteldemo.ProductR\aresults\"h\n" +
+ 	"\x0fGetQuoteRequest\x12+\n" +

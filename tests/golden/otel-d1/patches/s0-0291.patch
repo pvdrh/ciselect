@@ -1,0 +1,13 @@
+diff --git a/src/recommendation/recommendation_server.py b/src/recommendation/recommendation_server.py
+index 98594e7..3da109d 100644
+--- a/src/recommendation/recommendation_server.py
++++ b/src/recommendation/recommendation_server.py
+@@ -121,7 +121,7 @@ def must_map_env(key: str):
+ 
+ 
+ def check_feature_flag(flag_name: str):
+-    # Initialize OpenFeature
++    # Initialize OpenFeature (note)
+     client = api.get_client()
+     return client.get_boolean_value(flag_name, False)
+ 

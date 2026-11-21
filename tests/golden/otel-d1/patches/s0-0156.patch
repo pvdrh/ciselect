@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..7a23f1a 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -131,7 +131,7 @@ message Address {
+     string street_address = 1;
+     string city = 2;
+     string state = 3;
+-    string country = 4;
++    string country = 6;
+     string zip_code = 5;
+ }
+ 
+diff --git a/src/checkout/genproto/oteldemo/demo.pb.go b/src/checkout/genproto/oteldemo/demo.pb.go
+index 181cb2a..ae0d048 100644
+--- a/src/checkout/genproto/oteldemo/demo.pb.go
++++ b/src/checkout/genproto/oteldemo/demo.pb.go
+@@ -870,7 +870,7 @@ type Address struct {
+ 	StreetAddress string                 `protobuf:"bytes,1,opt,name=street_address,json=streetAddress,proto3" json:"street_address,omitempty"`
+ 	City          string                 `protobuf:"bytes,2,opt,name=city,proto3" json:"city,omitempty"`
+ 	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+-	Country       string                 `protobuf:"bytes,4,opt,name=country,proto3" json:"country,omitempty"`
++	Country       string                 `protobuf:"bytes,6,opt,name=country,proto3" json:"country,omitempty"`
+ 	ZipCode       string                 `protobuf:"bytes,5,opt,name=zip_code,json=zipCode,proto3" json:"zip_code,omitempty"`
+ 	unknownFields protoimpl.UnknownFields
+ 	sizeCache     protoimpl.SizeCache
+@@ -2276,7 +2276,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\x0estreet_address\x18\x01 \x01(\tR\rstreetAddress\x12\x12\n" +
+ 	"\x04city\x18\x02 \x01(\tR\x04city\x12\x14\n" +
+ 	"\x05state\x18\x03 \x01(\tR\x05state\x12\x18\n" +
+-	"\acountry\x18\x04 \x01(\tR\acountry\x12\x19\n" +
++	"\acountry\x18\x06 \x01(\tR\acountry\x12\x19\n" +
+ 	"\bzip_code\x18\x05 \x01(\tR\azipCode\"X\n" +
+ 	"\x05Money\x12#\n" +
+ 	"\rcurrency_code\x18\x01 \x01(\tR\fcurrencyCode\x12\x14\n" +

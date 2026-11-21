@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..844d145 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -337,7 +337,7 @@ services:
+     environment:
+       - FRONTEND_PORT
+       - FRONTEND_HOST
+-      - LOCUST_WEB_HOST
++      - LOCUST_WEB_HOST=load-generator-x
+       - LOCUST_WEB_PORT
+       - GRAFANA_PORT
+       - GRAFANA_HOST

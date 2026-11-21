@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..8f21d1d 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -225,7 +225,7 @@ class CurrencyService final : public oteldemo::CurrencyService::Service
+     span->AddEvent("Processing currency conversion request");
+ 
+     try {
+-      // Do the conversion work
++      // Do the conversion work (note)
+       Money from = request->from();
+       string from_code = from.currency_code();
+       double rate = currency_conversion[from_code];

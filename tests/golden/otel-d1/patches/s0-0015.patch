@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..ac7dcda 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -358,7 +358,7 @@ services:
+       - ENVOY_ADMIN_PORT
+       - FIREPIT_HOST
+       - FIREPIT_PORT
+-      - FLAGD_HOST
++      - FLAGD_HOST=flagd-x
+       - FLAGD_PORT
+       - FLAGD_UI_HOST
+       - FLAGD_UI_PORT

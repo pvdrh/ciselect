@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..dac4f79 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -134,7 +134,7 @@ services:
+       - CHECKOUT_PORT
+       - CART_ADDR
+       - CURRENCY_ADDR
+-      - EMAIL_ADDR
++      - EMAIL_ADDR=http://email-x:6060
+       - PAYMENT_ADDR
+       - PRODUCT_CATALOG_ADDR
+       - SHIPPING_ADDR

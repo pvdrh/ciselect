@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..4c70d7e 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -486,7 +486,7 @@ services:
+       - PAYMENT_PORT
+       - FLAGD_HOST
+       - FLAGD_PORT
+-      - OTEL_EXPORTER_OTLP_ENDPOINT
++      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector-x:4317
+       - OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+       - OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+       - OTEL_EXPORTER_OTLP_PROTOCOL=grpc

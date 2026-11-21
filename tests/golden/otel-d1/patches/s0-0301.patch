@@ -1,0 +1,13 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+index 67924e4..5e38f05 100644
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -140,7 +140,7 @@ public final class AdService {
+   }
+ 
+   private void stop() {
+-    if (server != null) {
++    if (!(server != null)) {
+       healthMgr.clearStatus("");
+       server.shutdown();
+     }

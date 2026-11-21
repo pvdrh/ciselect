@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..59e7b88 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -672,7 +672,7 @@ func (cs *checkout) sendToPostProcessor(ctx context.Context, result *pb.OrderRes
+ 		Value: sarama.ByteEncoder(message),
+ 	}
+ 
+-	// Inject tracing info into message
++	// Inject tracing info into message (note)
+ 	span := createProducerSpan(ctx, &msg)
+ 	defer span.End()
+ 

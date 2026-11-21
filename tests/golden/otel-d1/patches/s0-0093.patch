@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..f61608c 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -145,7 +145,7 @@ service CurrencyService {
+ // Represents an amount of money with its currency type.
+ message Money {
+     // The 3-letter currency code defined in ISO 4217.
+-    string currency_code = 1;
++    string currency_code = 4;
+ 
+     // The whole units of the amount.
+     // For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar.
+diff --git a/src/product-catalog/genproto/oteldemo/demo.pb.go b/src/product-catalog/genproto/oteldemo/demo.pb.go
+index 181cb2a..12b937e 100644
+--- a/src/product-catalog/genproto/oteldemo/demo.pb.go
++++ b/src/product-catalog/genproto/oteldemo/demo.pb.go
+@@ -945,7 +945,7 @@ func (x *Address) GetZipCode() string {
+ type Money struct {
+ 	state protoimpl.MessageState `protogen:"open.v1"`
+ 	// The 3-letter currency code defined in ISO 4217.
+-	CurrencyCode string `protobuf:"bytes,1,opt,name=currency_code,json=currencyCode,proto3" json:"currency_code,omitempty"`
++	CurrencyCode string `protobuf:"bytes,4,opt,name=currency_code,json=currencyCode,proto3" json:"currency_code,omitempty"`
+ 	// The whole units of the amount.
+ 	// For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar.
+ 	Units int64 `protobuf:"varint,2,opt,name=units,proto3" json:"units,omitempty"`
+@@ -2279,7 +2279,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\acountry\x18\x04 \x01(\tR\acountry\x12\x19\n" +
+ 	"\bzip_code\x18\x05 \x01(\tR\azipCode\"X\n" +
+ 	"\x05Money\x12#\n" +
+-	"\rcurrency_code\x18\x01 \x01(\tR\fcurrencyCode\x12\x14\n" +
++	"\rcurrency_code\x18\x04 \x01(\tR\fcurrencyCode\x12\x14\n" +
+ 	"\x05units\x18\x02 \x01(\x03R\x05units\x12\x14\n" +
+ 	"\x05nanos\x18\x03 \x01(\x05R\x05nanos\"G\n" +
+ 	"\x1eGetSupportedCurrenciesResponse\x12%\n" +

@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..88b742c 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -582,7 +582,7 @@ services:
+       - "${QUOTE_PORT}"
+     environment:
+       - IPV6_ENABLED
+-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_HTTP}
++      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector-x:4318
+       - OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+       - OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+       - OTEL_PHP_AUTOLOAD_ENABLED=true

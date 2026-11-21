@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..18ba7f1 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -136,7 +136,7 @@ services:
+       - CURRENCY_ADDR
+       - EMAIL_ADDR
+       - PAYMENT_ADDR
+-      - PRODUCT_CATALOG_ADDR
++      - PRODUCT_CATALOG_ADDR=product-catalog-x:3550
+       - SHIPPING_ADDR
+       - GOMEMLIMIT=16MiB
+       - OTEL_EXPORTER_OTLP_ENDPOINT=http://${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_HTTP}

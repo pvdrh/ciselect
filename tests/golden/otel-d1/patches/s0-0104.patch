@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..14734b0 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -87,7 +87,7 @@ message Product {
+ }
+ 
+ message ListProductsResponse {
+-    repeated Product products = 1;
++    repeated Product products = 2;
+ }
+ 
+ message GetProductRequest {
+diff --git a/src/product-catalog/genproto/oteldemo/demo.pb.go b/src/product-catalog/genproto/oteldemo/demo.pb.go
+index 181cb2a..73747c5 100644
+--- a/src/product-catalog/genproto/oteldemo/demo.pb.go
++++ b/src/product-catalog/genproto/oteldemo/demo.pb.go
+@@ -499,7 +499,7 @@ func (x *Product) GetCategories() []string {
+ 
+ type ListProductsResponse struct {
+ 	state         protoimpl.MessageState `protogen:"open.v1"`
+-	Products      []*Product             `protobuf:"bytes,1,rep,name=products,proto3" json:"products,omitempty"`
++	Products      []*Product             `protobuf:"bytes,2,rep,name=products,proto3" json:"products,omitempty"`
+ 	unknownFields protoimpl.UnknownFields
+ 	sizeCache     protoimpl.SizeCache
+ }
+@@ -2254,7 +2254,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"categories\x18\x06 \x03(\tR\n" +
+ 	"categories\"E\n" +
+ 	"\x14ListProductsResponse\x12-\n" +
+-	"\bproducts\x18\x01 \x03(\v2\x11.oteldemo.ProductR\bproducts\"#\n" +
++	"\bproducts\x18\x02 \x03(\v2\x11.oteldemo.ProductR\bproducts\"#\n" +
+ 	"\x11GetProductRequest\x12\x0e\n" +
+ 	"\x02id\x18\x01 \x01(\tR\x02id\"-\n" +
+ 	"\x15SearchProductsRequest\x12\x14\n" +

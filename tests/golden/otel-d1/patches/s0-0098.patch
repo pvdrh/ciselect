@@ -1,0 +1,13 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+index 67924e4..13b7b1e 100644
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -194,7 +194,7 @@ public final class AdService {
+           evaluationContext.setTargetingKey(sessionId);
+           evaluationContext.add("session", sessionId);
+           final String enduserId = baggage.getEntryValue("enduser.id");
+-          if (enduserId != null) {
++          if (!(enduserId != null)) {
+             span.setAttribute("enduser.id", enduserId);
+           }
+         } else {

@@ -1,0 +1,10 @@
+diff --git a/src/frontend/gateways/http/Shipping.gateway.ts b/src/frontend/gateways/http/Shipping.gateway.ts
+index fad3264..a636d4e 100644
+--- a/src/frontend/gateways/http/Shipping.gateway.ts
++++ b/src/frontend/gateways/http/Shipping.gateway.ts
+@@ -1,4 +1,4 @@
+-// Copyright The OpenTelemetry Authors
++// Copyright The OpenTelemetry Authors (note)
+ // SPDX-License-Identifier: Apache-2.0
+ 
+ import { Address, CartItem, GetQuoteResponse } from '../../protos/demo';

@@ -1,0 +1,13 @@
+diff --git a/src/cart/src/cartstore/ValkeyCartStore.cs b/src/cart/src/cartstore/ValkeyCartStore.cs
+index 1f4b903..a2b71c8 100644
+--- a/src/cart/src/cartstore/ValkeyCartStore.cs
++++ b/src/cart/src/cartstore/ValkeyCartStore.cs
+@@ -140,7 +140,7 @@ public class ValkeyCartStore : ICartStore
+             var value = await db.HashGetAsync(userId, CartFieldName);
+ 
+             Oteldemo.Cart cart;
+-            if (value.IsNull)
++            if (!(value.IsNull))
+             {
+                 cart = new Oteldemo.Cart
+                 {

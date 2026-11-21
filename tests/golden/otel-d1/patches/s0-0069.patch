@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..9036ba6 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -206,7 +206,7 @@ message OrderItem {
+ }
+ 
+ message OrderResult {
+-    string   order_id = 1;
++    string   order_id = 6;
+     string   shipping_tracking_id = 2;
+     Money shipping_cost = 3;
+     Address  shipping_address = 4;
+diff --git a/src/checkout/genproto/oteldemo/demo.pb.go b/src/checkout/genproto/oteldemo/demo.pb.go
+index 181cb2a..19fcf32 100644
+--- a/src/checkout/genproto/oteldemo/demo.pb.go
++++ b/src/checkout/genproto/oteldemo/demo.pb.go
+@@ -1327,7 +1327,7 @@ func (x *OrderItem) GetCost() *Money {
+ 
+ type OrderResult struct {
+ 	state              protoimpl.MessageState `protogen:"open.v1"`
+-	OrderId            string                 `protobuf:"bytes,1,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
++	OrderId            string                 `protobuf:"bytes,6,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+ 	ShippingTrackingId string                 `protobuf:"bytes,2,opt,name=shipping_tracking_id,json=shippingTrackingId,proto3" json:"shipping_tracking_id,omitempty"`
+ 	ShippingCost       *Money                 `protobuf:"bytes,3,opt,name=shipping_cost,json=shippingCost,proto3" json:"shipping_cost,omitempty"`
+ 	ShippingAddress    *Address               `protobuf:"bytes,4,opt,name=shipping_address,json=shippingAddress,proto3" json:"shipping_address,omitempty"`
+@@ -2302,7 +2302,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\x04item\x18\x01 \x01(\v2\x12.oteldemo.CartItemR\x04item\x12#\n" +
+ 	"\x04cost\x18\x02 \x01(\v2\x0f.oteldemo.MoneyR\x04cost\"\xf9\x01\n" +
+ 	"\vOrderResult\x12\x19\n" +
+-	"\border_id\x18\x01 \x01(\tR\aorderId\x120\n" +
++	"\border_id\x18\x06 \x01(\tR\aorderId\x120\n" +
+ 	"\x14shipping_tracking_id\x18\x02 \x01(\tR\x12shippingTrackingId\x124\n" +
+ 	"\rshipping_cost\x18\x03 \x01(\v2\x0f.oteldemo.MoneyR\fshippingCost\x12<\n" +
+ 	"\x10shipping_address\x18\x04 \x01(\v2\x11.oteldemo.AddressR\x0fshippingAddress\x12)\n" +

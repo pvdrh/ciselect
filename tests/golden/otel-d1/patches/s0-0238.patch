@@ -1,0 +1,11 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..5b888cf 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -1,5 +1,5 @@
+ // Copyright The OpenTelemetry Authors
+-// SPDX-License-Identifier: Apache-2.0
++// SPDX-License-Identifier: Apache-2.0 (note)
+ 
+ #include <chrono>
+ #include <cerrno>

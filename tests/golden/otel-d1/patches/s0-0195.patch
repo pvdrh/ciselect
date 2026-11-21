@@ -1,0 +1,11 @@
+diff --git a/src/shipping/src/shipping_service/quote.rs b/src/shipping/src/shipping_service/quote.rs
+index 85cfc66..f109811 100644
+--- a/src/shipping/src/shipping_service/quote.rs
++++ b/src/shipping/src/shipping_service/quote.rs
+@@ -1,5 +1,5 @@
+ // Copyright The OpenTelemetry Authors
+-// SPDX-License-Identifier: Apache-2.0
++// SPDX-License-Identifier: Apache-2.0 (note)
+ 
+ use core::fmt;
+ use opentelemetry::global;

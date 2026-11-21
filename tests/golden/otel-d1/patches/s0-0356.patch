@@ -1,0 +1,11 @@
+diff --git a/src/frontend/gateways/rpc/Recommendations.gateway.ts b/src/frontend/gateways/rpc/Recommendations.gateway.ts
+index c58a470..81f142f 100644
+--- a/src/frontend/gateways/rpc/Recommendations.gateway.ts
++++ b/src/frontend/gateways/rpc/Recommendations.gateway.ts
+@@ -1,5 +1,5 @@
+ // Copyright The OpenTelemetry Authors
+-// SPDX-License-Identifier: Apache-2.0
++// SPDX-License-Identifier: Apache-2.0 (note)
+ 
+ import { ChannelCredentials } from '@grpc/grpc-js';
+ import { ListRecommendationsResponse, RecommendationServiceClient } from '../../protos/demo';

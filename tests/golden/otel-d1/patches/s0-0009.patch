@@ -1,0 +1,188 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..f61608c 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -145,7 +145,7 @@ service CurrencyService {
+ // Represents an amount of money with its currency type.
+ message Money {
+     // The 3-letter currency code defined in ISO 4217.
+-    string currency_code = 1;
++    string currency_code = 4;
+ 
+     // The whole units of the amount.
+     // For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar.
+diff --git a/src/currency/build/generated/proto/demo.grpc.pb.h b/src/currency/build/generated/proto/demo.grpc.pb.h
+index f6d4810..0fb39f4 100644
+--- a/src/currency/build/generated/proto/demo.grpc.pb.h
++++ b/src/currency/build/generated/proto/demo.grpc.pb.h
+@@ -3,13 +3,13 @@
+ // source: demo.proto
+ // Original file comments:
+ // Copyright 2020 Google LLC
+-//
++// 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+ // you may not use this file except in compliance with the License.
+ // You may obtain a copy of the License at
+-//
++// 
+ //      http://www.apache.org/licenses/LICENSE-2.0
+-//
++// 
+ // Unless required by applicable law or agreed to in writing, software
+ // distributed under the License is distributed on an "AS IS" BASIS,
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+diff --git a/src/currency/build/generated/proto/demo.pb.cc b/src/currency/build/generated/proto/demo.pb.cc
+index 6122cc1..2b01536 100644
+--- a/src/currency/build/generated/proto/demo.pb.cc
++++ b/src/currency/build/generated/proto/demo.pb.cc
+@@ -1569,7 +1569,7 @@ const char descriptor_table_protodef_demo_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIA
+     "id\030\001 \001(\t\"a\n\007Address\022\026\n\016street_address\030\001 "
+     "\001(\t\022\014\n\004city\030\002 \001(\t\022\r\n\005state\030\003 \001(\t\022\017\n\007coun"
+     "try\030\004 \001(\t\022\020\n\010zip_code\030\005 \001(\t\"<\n\005Money\022\025\n\r"
+-    "currency_code\030\001 \001(\t\022\r\n\005units\030\002 \001(\003\022\r\n\005na"
++    "currency_code\030\004 \001(\t\022\r\n\005units\030\002 \001(\003\022\r\n\005na"
+     "nos\030\003 \001(\005\"8\n\036GetSupportedCurrenciesRespo"
+     "nse\022\026\n\016currency_codes\030\001 \003(\t\"K\n\031CurrencyC"
+     "onversionRequest\022\035\n\004from\030\001 \001(\0132\017.oteldem"
+@@ -6960,9 +6960,9 @@ Money::_table_ = {
+   {
+     PROTOBUF_FIELD_OFFSET(Money, _impl_._has_bits_),
+     0, // no _extensions_
+-    3, 24,  // max_field_number, fast_idx_mask
++    4, 24,  // max_field_number, fast_idx_mask
+     offsetof(decltype(_table_), field_lookup_table),
+-    4294967288,  // skipmap
++    4294967281,  // skipmap
+     offsetof(decltype(_table_), field_entries),
+     3,  // num_field_entries
+     0,  // num_aux_entries
+@@ -6974,10 +6974,10 @@ Money::_table_ = {
+     ::_pbi::TcParser::GetTable<::oteldemo::Money>(),  // to_prefetch
+     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+   }, {{
+-    {::_pbi::TcParser::MiniParse, {}},
+-    // string currency_code = 1;
++    // string currency_code = 4;
+     {::_pbi::TcParser::FastUS1,
+-     {10, 0, 0, PROTOBUF_FIELD_OFFSET(Money, _impl_.currency_code_)}},
++     {34, 0, 0, PROTOBUF_FIELD_OFFSET(Money, _impl_.currency_code_)}},
++    {::_pbi::TcParser::MiniParse, {}},
+     // int64 units = 2;
+     {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(Money, _impl_.units_), 1>(),
+      {16, 1, 0, PROTOBUF_FIELD_OFFSET(Money, _impl_.units_)}},
+@@ -6987,19 +6987,19 @@ Money::_table_ = {
+   }}, {{
+     65535, 65535
+   }}, {{
+-    // string currency_code = 1;
+-    {PROTOBUF_FIELD_OFFSET(Money, _impl_.currency_code_), _Internal::kHasBitsOffset + 0, 0,
+-    (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+     // int64 units = 2;
+     {PROTOBUF_FIELD_OFFSET(Money, _impl_.units_), _Internal::kHasBitsOffset + 1, 0,
+     (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+     // int32 nanos = 3;
+     {PROTOBUF_FIELD_OFFSET(Money, _impl_.nanos_), _Internal::kHasBitsOffset + 2, 0,
+     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
++    // string currency_code = 4;
++    {PROTOBUF_FIELD_OFFSET(Money, _impl_.currency_code_), _Internal::kHasBitsOffset + 0, 0,
++    (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+   }},
+   // no aux_entries
+   {{
+-    "\16\15\0\0\0\0\0\0"
++    "\16\0\0\15\0\0\0\0"
+     "oteldemo.Money"
+     "currency_code"
+   }},
+@@ -7039,16 +7039,6 @@ PROTOBUF_NOINLINE void Money::Clear() {
+   ::uint32_t cached_has_bits = 0;
+   (void)cached_has_bits;
+ 
+-  // string currency_code = 1;
+-  if ((this_._impl_._has_bits_[0] & 0x00000001u) != 0) {
+-    if (!this_._internal_currency_code().empty()) {
+-      const ::std::string& _s = this_._internal_currency_code();
+-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "oteldemo.Money.currency_code");
+-      target = stream->WriteStringMaybeAliased(1, _s, target);
+-    }
+-  }
+-
+   // int64 units = 2;
+   if ((this_._impl_._has_bits_[0] & 0x00000002u) != 0) {
+     if (this_._internal_units() != 0) {
+@@ -7067,6 +7057,16 @@ PROTOBUF_NOINLINE void Money::Clear() {
+     }
+   }
+ 
++  // string currency_code = 4;
++  if ((this_._impl_._has_bits_[0] & 0x00000001u) != 0) {
++    if (!this_._internal_currency_code().empty()) {
++      const ::std::string& _s = this_._internal_currency_code();
++      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
++          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "oteldemo.Money.currency_code");
++      target = stream->WriteStringMaybeAliased(4, _s, target);
++    }
++  }
++
+   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+     target =
+         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+@@ -7093,7 +7093,7 @@ PROTOBUF_NOINLINE void Money::Clear() {
+   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+   cached_has_bits = this_._impl_._has_bits_[0];
+   if ((cached_has_bits & 0x00000007u) != 0) {
+-    // string currency_code = 1;
++    // string currency_code = 4;
+     if ((cached_has_bits & 0x00000001u) != 0) {
+       if (!this_._internal_currency_code().empty()) {
+         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+diff --git a/src/currency/build/generated/proto/demo.pb.h b/src/currency/build/generated/proto/demo.pb.h
+index 171d7e0..80ab8ac 100644
+--- a/src/currency/build/generated/proto/demo.pb.h
++++ b/src/currency/build/generated/proto/demo.pb.h
+@@ -1128,11 +1128,11 @@ class Money final : public ::google::protobuf::Message
+ 
+   // accessors -------------------------------------------------------
+   enum : int {
+-    kCurrencyCodeFieldNumber = 1,
++    kCurrencyCodeFieldNumber = 4,
+     kUnitsFieldNumber = 2,
+     kNanosFieldNumber = 3,
+   };
+-  // string currency_code = 1;
++  // string currency_code = 4;
+   void clear_currency_code() ;
+   const ::std::string& currency_code() const;
+   template <typename Arg_ = const ::std::string&, typename... Args_>
+@@ -11325,7 +11325,7 @@ inline void Address::set_allocated_zip_code(::std::string* PROTOBUF_NULLABLE val
+ 
+ // Money
+ 
+-// string currency_code = 1;
++// string currency_code = 4;
+ inline void Money::clear_currency_code() {
+   ::google::protobuf::internal::TSanWrite(&_impl_);
+   _impl_.currency_code_.ClearToEmpty();
+diff --git a/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h b/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
+index d00f215..1ef1f8e 100644
+--- a/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
++++ b/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
+@@ -3,13 +3,13 @@
+ // source: grpc/health/v1/health.proto
+ // Original file comments:
+ // Copyright 2015 The gRPC Authors
+-//
++// 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+ // you may not use this file except in compliance with the License.
+ // You may obtain a copy of the License at
+-//
++// 
+ //     http://www.apache.org/licenses/LICENSE-2.0
+-//
++// 
+ // Unless required by applicable law or agreed to in writing, software
+ // distributed under the License is distributed on an "AS IS" BASIS,
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.

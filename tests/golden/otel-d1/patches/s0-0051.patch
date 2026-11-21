@@ -1,0 +1,10 @@
+diff --git a/src/cart/src/services/CartService.cs b/src/cart/src/services/CartService.cs
+index 303ebf0..339967d 100644
+--- a/src/cart/src/services/CartService.cs
++++ b/src/cart/src/services/CartService.cs
+@@ -1,4 +1,4 @@
+-// Copyright The OpenTelemetry Authors
++// Copyright The OpenTelemetry Authors (note)
+ // SPDX-License-Identifier: Apache-2.0
+ using System.Diagnostics;
+ using System.Threading.Tasks;

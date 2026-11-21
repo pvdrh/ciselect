@@ -1,0 +1,13 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..d9ae884 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -179,7 +179,7 @@ service PaymentService {
+ }
+ 
+ message CreditCardInfo {
+-    string credit_card_number = 1;
++    int64 credit_card_number = 1;
+     int32 credit_card_cvv = 2;
+     int32 credit_card_expiration_year = 3;
+     int32 credit_card_expiration_month = 4;

@@ -1,0 +1,13 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..271c9d2 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -41,7 +41,7 @@ message EmptyCartRequest {
+ }
+ 
+ message GetCartRequest {
+-    string user_id = 1;
++    string user_id = 2;
+ }
+ 
+ message Cart {

@@ -1,0 +1,13 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..fa84078 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -255,7 +255,7 @@ message AdResponse {
+ 
+ message Ad {
+     // url to redirect to when an ad is clicked.
+-    string redirect_url = 1;
++    string redirect_url = 3;
+ 
+     // short advertisement text to display.
+     string text = 2;

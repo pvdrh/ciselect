@@ -1,0 +1,12 @@
+diff --git a/src/shipping/src/shipping_service/shipping_types.rs b/src/shipping/src/shipping_service/shipping_types.rs
+index c86d63b..184cfb5 100644
+--- a/src/shipping/src/shipping_service/shipping_types.rs
++++ b/src/shipping/src/shipping_service/shipping_types.rs
+@@ -31,6 +31,7 @@ pub struct GetQuoteRequest {
+ pub struct Money {
+     pub currency_code: String,
+     pub units: u64,
++    #[serde(rename = "nanosX")]
+     pub nanos: u32,
+ }
+ 

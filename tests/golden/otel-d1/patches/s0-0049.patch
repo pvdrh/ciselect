@@ -1,0 +1,13 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+index 9bee638..d3a6545 100644
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -95,7 +95,7 @@ module.exports.charge = async request => {
+     }
+ 
+     const enduserId = baggage?.getEntry('enduser.id')?.value;
+-    if (enduserId) {
++    if (!(enduserId)) {
+       span.setAttribute('enduser.id', enduserId);
+     }
+ 

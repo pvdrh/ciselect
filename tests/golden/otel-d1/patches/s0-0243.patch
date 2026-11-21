@@ -1,0 +1,13 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+index 67924e4..cfdd035 100644
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -239,7 +239,7 @@ public final class AdService {
+           throw new StatusRuntimeException(Status.UNAVAILABLE);
+         }
+ 
+-        if (ffClient.getBooleanValue(AD_MANUAL_GC_FEATURE_FLAG, false, evaluationContext)) {
++        if (!(ffClient.getBooleanValue(AD_MANUAL_GC_FEATURE_FLAG, false, evaluationContext))) {
+           logger.warn("Feature Flag " + AD_MANUAL_GC_FEATURE_FLAG + " enabled, performing a manual gc now");
+           GarbageCollectionTrigger gct = new GarbageCollectionTrigger();
+           gct.doExecute();

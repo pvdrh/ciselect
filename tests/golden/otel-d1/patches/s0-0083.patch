@@ -1,0 +1,13 @@
+diff --git a/src/cart/src/cartstore/ValkeyCartStore.cs b/src/cart/src/cartstore/ValkeyCartStore.cs
+index 1f4b903..05594e1 100644
+--- a/src/cart/src/cartstore/ValkeyCartStore.cs
++++ b/src/cart/src/cartstore/ValkeyCartStore.cs
+@@ -183,7 +183,7 @@ public class ValkeyCartStore : ICartStore
+             EnsureRedisConnected();
+             var db = _redis.GetDatabase();
+ 
+-            // Update the cache with empty cart for given user
++            // Update the cache with empty cart for given user (note)
+             await db.HashSetAsync(userId, new[] { new HashEntry(CartFieldName, _emptyCartBytes) });
+             await db.KeyExpireAsync(userId, TimeSpan.FromMinutes(60));
+         }

@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..3fd5961 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -435,7 +435,7 @@ services:
+     environment:
+       - LOCUST_WEB_PORT
+       - LOCUST_USERS
+-      - LOCUST_HOST
++      - LOCUST_HOST=http://frontend-proxy:1
+       - LOCUST_HEADLESS
+       - LOCUST_AUTOSTART
+       - LOCUST_BROWSER_TRAFFIC_ENABLED=true

@@ -1,0 +1,164 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..5afed99 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -157,7 +157,7 @@ message Money {
+     // If `units` is zero, `nanos` can be positive, zero, or negative.
+     // If `units` is negative, `nanos` must be negative or zero.
+     // For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000.
+-    int32 nanos = 3;
++    int32 nanos = 4;
+ }
+ 
+ message GetSupportedCurrenciesResponse {
+diff --git a/src/currency/build/generated/proto/demo.grpc.pb.h b/src/currency/build/generated/proto/demo.grpc.pb.h
+index f6d4810..0fb39f4 100644
+--- a/src/currency/build/generated/proto/demo.grpc.pb.h
++++ b/src/currency/build/generated/proto/demo.grpc.pb.h
+@@ -3,13 +3,13 @@
+ // source: demo.proto
+ // Original file comments:
+ // Copyright 2020 Google LLC
+-//
++// 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+ // you may not use this file except in compliance with the License.
+ // You may obtain a copy of the License at
+-//
++// 
+ //      http://www.apache.org/licenses/LICENSE-2.0
+-//
++// 
+ // Unless required by applicable law or agreed to in writing, software
+ // distributed under the License is distributed on an "AS IS" BASIS,
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+diff --git a/src/currency/build/generated/proto/demo.pb.cc b/src/currency/build/generated/proto/demo.pb.cc
+index 6122cc1..3d33b6f 100644
+--- a/src/currency/build/generated/proto/demo.pb.cc
++++ b/src/currency/build/generated/proto/demo.pb.cc
+@@ -1570,7 +1570,7 @@ const char descriptor_table_protodef_demo_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIA
+     "\001(\t\022\014\n\004city\030\002 \001(\t\022\r\n\005state\030\003 \001(\t\022\017\n\007coun"
+     "try\030\004 \001(\t\022\020\n\010zip_code\030\005 \001(\t\"<\n\005Money\022\025\n\r"
+     "currency_code\030\001 \001(\t\022\r\n\005units\030\002 \001(\003\022\r\n\005na"
+-    "nos\030\003 \001(\005\"8\n\036GetSupportedCurrenciesRespo"
++    "nos\030\004 \001(\005\"8\n\036GetSupportedCurrenciesRespo"
+     "nse\022\026\n\016currency_codes\030\001 \003(\t\"K\n\031CurrencyC"
+     "onversionRequest\022\035\n\004from\030\001 \001(\0132\017.oteldem"
+     "o.Money\022\017\n\007to_code\030\002 \001(\t\"\220\001\n\016CreditCardI"
+@@ -6960,9 +6960,9 @@ Money::_table_ = {
+   {
+     PROTOBUF_FIELD_OFFSET(Money, _impl_._has_bits_),
+     0, // no _extensions_
+-    3, 24,  // max_field_number, fast_idx_mask
++    4, 24,  // max_field_number, fast_idx_mask
+     offsetof(decltype(_table_), field_lookup_table),
+-    4294967288,  // skipmap
++    4294967284,  // skipmap
+     offsetof(decltype(_table_), field_entries),
+     3,  // num_field_entries
+     0,  // num_aux_entries
+@@ -6974,16 +6974,16 @@ Money::_table_ = {
+     ::_pbi::TcParser::GetTable<::oteldemo::Money>(),  // to_prefetch
+     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+   }, {{
+-    {::_pbi::TcParser::MiniParse, {}},
++    // int32 nanos = 4;
++    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Money, _impl_.nanos_), 2>(),
++     {32, 2, 0, PROTOBUF_FIELD_OFFSET(Money, _impl_.nanos_)}},
+     // string currency_code = 1;
+     {::_pbi::TcParser::FastUS1,
+      {10, 0, 0, PROTOBUF_FIELD_OFFSET(Money, _impl_.currency_code_)}},
+     // int64 units = 2;
+     {::_pbi::TcParser::SingularVarintNoZag1<::uint64_t, offsetof(Money, _impl_.units_), 1>(),
+      {16, 1, 0, PROTOBUF_FIELD_OFFSET(Money, _impl_.units_)}},
+-    // int32 nanos = 3;
+-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Money, _impl_.nanos_), 2>(),
+-     {24, 2, 0, PROTOBUF_FIELD_OFFSET(Money, _impl_.nanos_)}},
++    {::_pbi::TcParser::MiniParse, {}},
+   }}, {{
+     65535, 65535
+   }}, {{
+@@ -6993,7 +6993,7 @@ Money::_table_ = {
+     // int64 units = 2;
+     {PROTOBUF_FIELD_OFFSET(Money, _impl_.units_), _Internal::kHasBitsOffset + 1, 0,
+     (0 | ::_fl::kFcOptional | ::_fl::kInt64)},
+-    // int32 nanos = 3;
++    // int32 nanos = 4;
+     {PROTOBUF_FIELD_OFFSET(Money, _impl_.nanos_), _Internal::kHasBitsOffset + 2, 0,
+     (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+   }},
+@@ -7058,11 +7058,11 @@ PROTOBUF_NOINLINE void Money::Clear() {
+     }
+   }
+ 
+-  // int32 nanos = 3;
++  // int32 nanos = 4;
+   if ((this_._impl_._has_bits_[0] & 0x00000004u) != 0) {
+     if (this_._internal_nanos() != 0) {
+       target =
+-          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
++          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<4>(
+               stream, this_._internal_nanos(), target);
+     }
+   }
+@@ -7107,7 +7107,7 @@ PROTOBUF_NOINLINE void Money::Clear() {
+             this_._internal_units());
+       }
+     }
+-    // int32 nanos = 3;
++    // int32 nanos = 4;
+     if ((cached_has_bits & 0x00000004u) != 0) {
+       if (this_._internal_nanos() != 0) {
+         total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+diff --git a/src/currency/build/generated/proto/demo.pb.h b/src/currency/build/generated/proto/demo.pb.h
+index 171d7e0..b9ba6c8 100644
+--- a/src/currency/build/generated/proto/demo.pb.h
++++ b/src/currency/build/generated/proto/demo.pb.h
+@@ -1130,7 +1130,7 @@ class Money final : public ::google::protobuf::Message
+   enum : int {
+     kCurrencyCodeFieldNumber = 1,
+     kUnitsFieldNumber = 2,
+-    kNanosFieldNumber = 3,
++    kNanosFieldNumber = 4,
+   };
+   // string currency_code = 1;
+   void clear_currency_code() ;
+@@ -1157,7 +1157,7 @@ class Money final : public ::google::protobuf::Message
+   void _internal_set_units(::int64_t value);
+ 
+   public:
+-  // int32 nanos = 3;
++  // int32 nanos = 4;
+   void clear_nanos() ;
+   ::int32_t nanos() const;
+   void set_nanos(::int32_t value);
+@@ -11414,7 +11414,7 @@ inline void Money::_internal_set_units(::int64_t value) {
+   _impl_.units_ = value;
+ }
+ 
+-// int32 nanos = 3;
++// int32 nanos = 4;
+ inline void Money::clear_nanos() {
+   ::google::protobuf::internal::TSanWrite(&_impl_);
+   _impl_.nanos_ = 0;
+diff --git a/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h b/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
+index d00f215..1ef1f8e 100644
+--- a/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
++++ b/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
+@@ -3,13 +3,13 @@
+ // source: grpc/health/v1/health.proto
+ // Original file comments:
+ // Copyright 2015 The gRPC Authors
+-//
++// 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+ // you may not use this file except in compliance with the License.
+ // You may obtain a copy of the License at
+-//
++// 
+ //     http://www.apache.org/licenses/LICENSE-2.0
+-//
++// 
+ // Unless required by applicable law or agreed to in writing, software
+ // distributed under the License is distributed on an "AS IS" BASIS,
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.

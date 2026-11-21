@@ -1,0 +1,12 @@
+diff --git a/src/shipping/src/shipping_service/shipping_types.rs b/src/shipping/src/shipping_service/shipping_types.rs
+index c86d63b..2d9e261 100644
+--- a/src/shipping/src/shipping_service/shipping_types.rs
++++ b/src/shipping/src/shipping_service/shipping_types.rs
+@@ -36,6 +36,7 @@ pub struct Money {
+ 
+ #[derive(Debug, Serialize)]
+ pub struct GetQuoteResponse {
++    #[serde(rename = "cost_usdX")]
+     pub cost_usd: Option<Money>,
+ }
+ 

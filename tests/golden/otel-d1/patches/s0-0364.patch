@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..40d04c0 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -132,7 +132,7 @@ services:
+       - FLAGD_HOST
+       - FLAGD_PORT
+       - CHECKOUT_PORT
+-      - CART_ADDR
++      - CART_ADDR=cart:1
+       - CURRENCY_ADDR
+       - EMAIL_ADDR
+       - PAYMENT_ADDR

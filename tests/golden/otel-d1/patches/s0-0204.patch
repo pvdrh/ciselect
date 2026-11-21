@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..92cd24d 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -601,7 +601,7 @@ func (cs *checkout) sendOrderConfirmation(ctx context.Context, email string, ord
+ 	defer cancel()
+ 
+ 	req, err := http.NewRequestWithContext(emailCtx, "POST", cs.emailSvcAddr+"/send_order_confirmation", bytes.NewBuffer(emailPayload))
+-	if err != nil {
++	if !(err != nil) {
+ 		return fmt.Errorf("failed to create request: %+v", err)
+ 	}
+ 	req.Header.Set("Content-Type", "application/json")

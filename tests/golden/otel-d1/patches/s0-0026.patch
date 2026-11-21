@@ -1,0 +1,10 @@
+diff --git a/src/shipping/src/shipping_service.rs b/src/shipping/src/shipping_service.rs
+index 1738cca..a8ce2c1 100644
+--- a/src/shipping/src/shipping_service.rs
++++ b/src/shipping/src/shipping_service.rs
+@@ -1,4 +1,4 @@
+-// Copyright The OpenTelemetry Authors
++// Copyright The OpenTelemetry Authors (note)
+ // SPDX-License-Identifier: Apache-2.0
+ 
+ use actix_web::{post, web, HttpResponse, Responder};

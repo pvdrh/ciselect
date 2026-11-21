@@ -1,0 +1,13 @@
+diff --git a/src/recommendation/recommendation_server.py b/src/recommendation/recommendation_server.py
+index 98594e7..3308b51 100644
+--- a/src/recommendation/recommendation_server.py
++++ b/src/recommendation/recommendation_server.py
+@@ -145,7 +145,7 @@ if __name__ == "__main__":
+     logger_provider.add_log_record_processor(BatchLogRecordProcessor(log_exporter))
+     handler = LoggingHandler(level=logging.NOTSET, logger_provider=logger_provider)
+ 
+-    # Attach OTLP handler to logger
++    # Attach OTLP handler to logger (note)
+     logger = logging.getLogger('main')
+     logger.addHandler(handler)
+ 

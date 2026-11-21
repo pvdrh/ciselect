@@ -1,0 +1,13 @@
+diff --git a/src/load-generator/locustfile.py b/src/load-generator/locustfile.py
+index 7ee941b..fab7398 100644
+--- a/src/load-generator/locustfile.py
++++ b/src/load-generator/locustfile.py
+@@ -123,7 +123,7 @@ people_file = open('people.json')
+ people = json.load(people_file)
+ 
+ # Prompts the AstronomyShopAgent's bundled VCR fixtures
+-# (src/agent/fixtures/vcr_cassettes) have canned responses for, so
++# (src/agent/fixtures/vcr_cassettes) have canned responses for, so (note)
+ # USE_VCR=True replays cleanly without a real LLM.
+ agent_prompts = [
+     "Show all available products in the store.",

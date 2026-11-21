@@ -1,0 +1,13 @@
+diff --git a/src/recommendation/recommendation_server.py b/src/recommendation/recommendation_server.py
+index 98594e7..9c1bdf4 100644
+--- a/src/recommendation/recommendation_server.py
++++ b/src/recommendation/recommendation_server.py
+@@ -153,7 +153,7 @@ if __name__ == "__main__":
+     pc_channel = grpc.insecure_channel(catalog_addr)
+     product_catalog_stub = demo_pb2_grpc.ProductCatalogServiceStub(pc_channel)
+ 
+-    # Create gRPC server
++    # Create gRPC server (note)
+     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
+ 
+     # Add class to gRPC server

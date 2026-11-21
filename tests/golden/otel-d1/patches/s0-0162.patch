@@ -1,0 +1,49 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..59054cb 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -132,7 +132,7 @@ message Address {
+     string city = 2;
+     string state = 3;
+     string country = 4;
+-    string zip_code = 5;
++    int64 zip_code = 5;
+ }
+ 
+ // -----------------Currency service-----------------
+diff --git a/src/checkout/genproto/oteldemo/demo.pb.go b/src/checkout/genproto/oteldemo/demo.pb.go
+index 181cb2a..1915aa4 100644
+--- a/src/checkout/genproto/oteldemo/demo.pb.go
++++ b/src/checkout/genproto/oteldemo/demo.pb.go
+@@ -871,7 +871,7 @@ type Address struct {
+ 	City          string                 `protobuf:"bytes,2,opt,name=city,proto3" json:"city,omitempty"`
+ 	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+ 	Country       string                 `protobuf:"bytes,4,opt,name=country,proto3" json:"country,omitempty"`
+-	ZipCode       string                 `protobuf:"bytes,5,opt,name=zip_code,json=zipCode,proto3" json:"zip_code,omitempty"`
++	ZipCode       int64                  `protobuf:"varint,5,opt,name=zip_code,json=zipCode,proto3" json:"zip_code,omitempty"`
+ 	unknownFields protoimpl.UnknownFields
+ 	sizeCache     protoimpl.SizeCache
+ }
+@@ -934,11 +934,11 @@ func (x *Address) GetCountry() string {
+ 	return ""
+ }
+ 
+-func (x *Address) GetZipCode() string {
++func (x *Address) GetZipCode() int64 {
+ 	if x != nil {
+ 		return x.ZipCode
+ 	}
+-	return ""
++	return 0
+ }
+ 
+ // Represents an amount of money with its currency type.
+@@ -2277,7 +2277,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\x04city\x18\x02 \x01(\tR\x04city\x12\x14\n" +
+ 	"\x05state\x18\x03 \x01(\tR\x05state\x12\x18\n" +
+ 	"\acountry\x18\x04 \x01(\tR\acountry\x12\x19\n" +
+-	"\bzip_code\x18\x05 \x01(\tR\azipCode\"X\n" +
++	"\bzip_code\x18\x05 \x01(\x03R\azipCode\"X\n" +
+ 	"\x05Money\x12#\n" +
+ 	"\rcurrency_code\x18\x01 \x01(\tR\fcurrencyCode\x12\x14\n" +
+ 	"\x05units\x18\x02 \x01(\x03R\x05units\x12\x14\n" +

@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..174b62c 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -234,7 +234,7 @@ func loadProductsFromDB(ctx context.Context) ([]*pb.Product, error) {
+ 		FROM catalog.products p
+ 		ORDER BY p.id
+ 	`)
+-	if err != nil {
++	if !(err != nil) {
+ 		return nil, fmt.Errorf("failed to query products: %w", err)
+ 	}
+ 	defer rows.Close()

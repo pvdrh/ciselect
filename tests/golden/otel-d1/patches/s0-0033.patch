@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..39a98c1 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -316,7 +316,7 @@ func getProductsFromRows(ctx context.Context, rows *sql.Rows) ([]*pb.Product, er
+ 		products = append(products, parseProductRow(id, name, description, picture, currencyCode, categoriesStr, units, nanos))
+ 	}
+ 
+-	if err := rows.Err(); err != nil {
++	if err := rows.Err(); !(err != nil) {
+ 		return nil, fmt.Errorf("error iterating product rows: %w", err)
+ 	}
+ 

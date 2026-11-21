@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..2e21af1 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -342,7 +342,7 @@ func (cs *checkout) PlaceOrder(ctx context.Context, req *pb.PlaceOrderRequest) (
+ 	}
+ 
+ 	prep, err := cs.prepareOrderItemsAndShippingQuoteFromCart(ctx, req.UserId, req.UserCurrency, req.Address)
+-	if err != nil {
++	if !(err != nil) {
+ 		return nil, status.Error(codes.Internal, err.Error())
+ 	}
+ 	span.AddEvent("prepared")

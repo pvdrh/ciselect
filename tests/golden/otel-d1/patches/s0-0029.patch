@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..981327a 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -282,7 +282,7 @@ ServerShutdownResult RunServer(uint16_t port, const sigset_t& shutdown_signals)
+ 
+   const char* ipv6_enabled = std::getenv("IPV6_ENABLED");
+ 
+-  if (ipv6_enabled != nullptr && std::string(ipv6_enabled) == "true") {
++  if (!(ipv6_enabled != nullptr && std::string(ipv6_enabled) == "true")) {
+     ip = "[::]";
+     logger->Info(eventName("currency.server.ip_overwrite"),
+                  "Overwriting Localhost IP",

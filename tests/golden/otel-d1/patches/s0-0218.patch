@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..7b27d2e 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -94,7 +94,7 @@ services:
+       - "${CART_PORT}"
+     environment:
+       - CART_PORT
+-      - FLAGD_HOST
++      - FLAGD_HOST=flagd-x
+       - FLAGD_PORT
+       - VALKEY_ADDR
+       - OTEL_EXPORTER_OTLP_ENDPOINT

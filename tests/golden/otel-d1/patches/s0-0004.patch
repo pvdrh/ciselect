@@ -1,0 +1,12 @@
+diff --git a/src/shipping/src/shipping_service/shipping_types.rs b/src/shipping/src/shipping_service/shipping_types.rs
+index c86d63b..5ea72d2 100644
+--- a/src/shipping/src/shipping_service/shipping_types.rs
++++ b/src/shipping/src/shipping_service/shipping_types.rs
+@@ -15,6 +15,7 @@ pub struct Address {
+     #[serde(alias = "streetAddress")]
+     pub street_address: String,
+     pub city: String,
++    #[serde(rename = "stateX")]
+     pub state: String,
+     pub country: String,
+     #[serde(alias = "zipCode")]

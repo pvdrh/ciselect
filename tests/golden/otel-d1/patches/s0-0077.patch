@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..af21d69 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -428,7 +428,7 @@ func (p *productCatalog) SearchProducts(ctx context.Context, req *pb.SearchProdu
+ 	span := trace.SpanFromContext(ctx)
+ 
+ 	result, err := searchProductsFromDB(ctx, req.Query)
+-	if err != nil {
++	if !(err != nil) {
+ 		span.SetStatus(otelcodes.Error, err.Error())
+ 		return nil, status.Errorf(codes.Internal, "failed to search products: %v", err)
+ 	}

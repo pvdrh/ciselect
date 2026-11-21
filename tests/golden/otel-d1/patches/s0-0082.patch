@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..2badac4 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -149,7 +149,7 @@ message Money {
+ 
+     // The whole units of the amount.
+     // For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar.
+-    int64 units = 2;
++    int64 units = 4;
+ 
+     // Number of nano (10^-9) units of the amount.
+     // The value must be between -999,999,999 and +999,999,999 inclusive.
+diff --git a/src/checkout/genproto/oteldemo/demo.pb.go b/src/checkout/genproto/oteldemo/demo.pb.go
+index 181cb2a..b188501 100644
+--- a/src/checkout/genproto/oteldemo/demo.pb.go
++++ b/src/checkout/genproto/oteldemo/demo.pb.go
+@@ -948,7 +948,7 @@ type Money struct {
+ 	CurrencyCode string `protobuf:"bytes,1,opt,name=currency_code,json=currencyCode,proto3" json:"currency_code,omitempty"`
+ 	// The whole units of the amount.
+ 	// For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar.
+-	Units int64 `protobuf:"varint,2,opt,name=units,proto3" json:"units,omitempty"`
++	Units int64 `protobuf:"varint,4,opt,name=units,proto3" json:"units,omitempty"`
+ 	// Number of nano (10^-9) units of the amount.
+ 	// The value must be between -999,999,999 and +999,999,999 inclusive.
+ 	// If `units` is positive, `nanos` must be positive or zero.
+@@ -2280,7 +2280,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\bzip_code\x18\x05 \x01(\tR\azipCode\"X\n" +
+ 	"\x05Money\x12#\n" +
+ 	"\rcurrency_code\x18\x01 \x01(\tR\fcurrencyCode\x12\x14\n" +
+-	"\x05units\x18\x02 \x01(\x03R\x05units\x12\x14\n" +
++	"\x05units\x18\x04 \x01(\x03R\x05units\x12\x14\n" +
+ 	"\x05nanos\x18\x03 \x01(\x05R\x05nanos\"G\n" +
+ 	"\x1eGetSupportedCurrenciesResponse\x12%\n" +
+ 	"\x0ecurrency_codes\x18\x01 \x03(\tR\rcurrencyCodes\"Y\n" +

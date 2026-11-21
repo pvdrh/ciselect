@@ -1,0 +1,13 @@
+diff --git a/src/cart/src/cartstore/ValkeyCartStore.cs b/src/cart/src/cartstore/ValkeyCartStore.cs
+index 1f4b903..2a38156 100644
+--- a/src/cart/src/cartstore/ValkeyCartStore.cs
++++ b/src/cart/src/cartstore/ValkeyCartStore.cs
+@@ -91,7 +91,7 @@ public class ValkeyCartStore : ICartStore
+ 
+             _redis = ConnectionMultiplexer.Connect(_redisConnectionOptions);
+ 
+-            if (_redis == null || !_redis.IsConnected)
++            if (!(_redis == null || !_redis.IsConnected))
+             {
+                 Log.RedisConnectionFailed(_logger);
+ 

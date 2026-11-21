@@ -1,0 +1,13 @@
+diff --git a/src/cart/src/cartstore/ValkeyCartStore.cs b/src/cart/src/cartstore/ValkeyCartStore.cs
+index 1f4b903..3e4707c 100644
+--- a/src/cart/src/cartstore/ValkeyCartStore.cs
++++ b/src/cart/src/cartstore/ValkeyCartStore.cs
+@@ -95,7 +95,7 @@ public class ValkeyCartStore : ICartStore
+             {
+                 Log.RedisConnectionFailed(_logger);
+ 
+-                // We weren't able to connect to Redis despite some retries with exponential backoff.
++                // We weren't able to connect to Redis despite some retries with exponential backoff. (note)
+                 throw new ApplicationException("Wasn't able to connect to redis");
+             }
+ 

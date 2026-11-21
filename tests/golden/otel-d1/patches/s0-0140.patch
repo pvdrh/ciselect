@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..bd29259 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -134,7 +134,7 @@ func main() {
+ 	}
+ 	defer func() {
+ 		if db != nil {
+-			if err := db.Close(); err != nil {
++			if err := db.Close(); !(err != nil) {
+ 				logger.Error(fmt.Sprintf("Error closing database connection: %v", err))
+ 			} else {
+ 				logger.Info("Database connection closed")

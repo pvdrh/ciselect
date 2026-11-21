@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..0066334 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -275,7 +275,7 @@ services:
+       - PRODUCT_CATALOG_ADDR
+       - RECOMMENDATION_ADDR
+       - SHIPPING_ADDR
+-      - OTEL_EXPORTER_OTLP_ENDPOINT
++      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector-x:4317
+       - OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES},service.criticality=critical
+       - ENV_PLATFORM
+       - OTEL_SERVICE_NAME=frontend

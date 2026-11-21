@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..a7d38c9 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -273,7 +273,7 @@ services:
+       - CHECKOUT_ADDR
+       - CURRENCY_ADDR
+       - PRODUCT_CATALOG_ADDR
+-      - RECOMMENDATION_ADDR
++      - RECOMMENDATION_ADDR=recommendation:1
+       - SHIPPING_ADDR
+       - OTEL_EXPORTER_OTLP_ENDPOINT
+       - OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES},service.criticality=critical

@@ -1,0 +1,17 @@
+diff --git a/src/quote/app/routes.php b/src/quote/app/routes.php
+index beb3fb3..35022fb 100644
+--- a/src/quote/app/routes.php
++++ b/src/quote/app/routes.php
+@@ -22,10 +22,10 @@ function calculateQuote($jsonObject): float
+     $childSpan->addEvent('Calculating quote');
+ 
+     try {
+-        if (!array_key_exists('numberOfItems', $jsonObject)) {
++        if (!array_key_exists('numberOfItemsX', $jsonObject)) {
+             throw new \InvalidArgumentException('numberOfItems not provided');
+         }
+-        $numberOfItems = intval($jsonObject['numberOfItems']);
++        $numberOfItems = intval($jsonObject['numberOfItemsX']);
+         $costPerItem = 8.99;
+         $quote = round($costPerItem * $numberOfItems, 2);
+ 

@@ -1,0 +1,13 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+index 05a3169..3e92b6e 100644
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -80,7 +80,7 @@ def send_email(data)
+ 
+     # If not clearing the deliveries, the emails will accumulate in the test mailer
+     # We use this to create a memory leak.
+-    if memory_leak_multiplier < 1
++    if !(memory_leak_multiplier < 1)
+       Mail::TestMailer.deliveries.clear
+     end
+ 

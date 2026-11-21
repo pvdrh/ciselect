@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..cc65f20 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -333,7 +333,7 @@ func getProductsFromRows(ctx context.Context, rows *sql.Rows) ([]*pb.Product, er
+ func parseProductRow(id, name, description, picture, currencyCode, categoriesStr string, units int64, nanos int32) *pb.Product {
+ 	// Parse comma-delimited categories string into slice
+ 	var categories []string
+-	if categoriesStr != "" {
++	if !(categoriesStr != "") {
+ 		categories = strings.Split(categoriesStr, ",")
+ 		// Trim whitespace from each category
+ 		for i, cat := range categories {

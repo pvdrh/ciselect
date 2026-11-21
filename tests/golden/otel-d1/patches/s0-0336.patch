@@ -1,0 +1,13 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+index 9bee638..689cf91 100644
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -87,7 +87,7 @@ module.exports.charge = async request => {
+       throw new Error(`The credit card (ending ${lastFourDigits}) expired on ${month}/${year}.`);
+     }
+ 
+-    // Do not charge synthetic requests.
++    // Do not charge synthetic requests. (note)
+     if (syntheticRequest) {
+       span.setAttribute('demo.payment.charged', false);
+     } else {

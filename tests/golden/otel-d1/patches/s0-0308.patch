@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..3d3b2fc 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -268,7 +268,7 @@ services:
+     environment:
+       - PORT=${FRONTEND_PORT}
+       - FRONTEND_ADDR
+-      - AD_ADDR
++      - AD_ADDR=ad:1
+       - CART_ADDR
+       - CHECKOUT_ADDR
+       - CURRENCY_ADDR

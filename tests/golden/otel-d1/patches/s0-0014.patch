@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..a239fc7 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -257,7 +257,7 @@ func main() {
+ 	logger.Info(fmt.Sprintf("service config: %+v", svc))
+ 
+ 	lis, err := net.Listen("tcp", fmt.Sprintf(":%s", port))
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error(err.Error())
+ 	}
+ 

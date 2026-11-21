@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..c3091f4 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -83,7 +83,7 @@ message Product {
+ 
+     // Categories such as "clothing" or "kitchen" that can be used to look up
+     // other related products.
+-    repeated string categories = 6;
++    repeated string categories = 7;
+ }
+ 
+ message ListProductsResponse {
+diff --git a/src/product-catalog/genproto/oteldemo/demo.pb.go b/src/product-catalog/genproto/oteldemo/demo.pb.go
+index 181cb2a..c29c78c 100644
+--- a/src/product-catalog/genproto/oteldemo/demo.pb.go
++++ b/src/product-catalog/genproto/oteldemo/demo.pb.go
+@@ -420,7 +420,7 @@ type Product struct {
+ 	PriceUsd    *Money                 `protobuf:"bytes,5,opt,name=price_usd,json=priceUsd,proto3" json:"price_usd,omitempty"`
+ 	// Categories such as "clothing" or "kitchen" that can be used to look up
+ 	// other related products.
+-	Categories    []string `protobuf:"bytes,6,rep,name=categories,proto3" json:"categories,omitempty"`
++	Categories    []string `protobuf:"bytes,7,rep,name=categories,proto3" json:"categories,omitempty"`
+ 	unknownFields protoimpl.UnknownFields
+ 	sizeCache     protoimpl.SizeCache
+ }
+@@ -2251,7 +2251,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\apicture\x18\x04 \x01(\tR\apicture\x12,\n" +
+ 	"\tprice_usd\x18\x05 \x01(\v2\x0f.oteldemo.MoneyR\bpriceUsd\x12\x1e\n" +
+ 	"\n" +
+-	"categories\x18\x06 \x03(\tR\n" +
++	"categories\x18\a \x03(\tR\n" +
+ 	"categories\"E\n" +
+ 	"\x14ListProductsResponse\x12-\n" +
+ 	"\bproducts\x18\x01 \x03(\v2\x11.oteldemo.ProductR\bproducts\"#\n" +

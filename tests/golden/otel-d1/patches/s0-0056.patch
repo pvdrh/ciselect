@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..ba5dd24 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -235,7 +235,7 @@ message PlaceOrderRequest {
+ }
+ 
+ message PlaceOrderResponse {
+-    OrderResult order = 1;
++    OrderResult order = 2;
+ }
+ 
+ // ------------Ad service------------------
+diff --git a/src/checkout/genproto/oteldemo/demo.pb.go b/src/checkout/genproto/oteldemo/demo.pb.go
+index 181cb2a..953b88a 100644
+--- a/src/checkout/genproto/oteldemo/demo.pb.go
++++ b/src/checkout/genproto/oteldemo/demo.pb.go
+@@ -1531,7 +1531,7 @@ func (x *PlaceOrderRequest) GetCreditCard() *CreditCardInfo {
+ 
+ type PlaceOrderResponse struct {
+ 	state         protoimpl.MessageState `protogen:"open.v1"`
+-	Order         *OrderResult           `protobuf:"bytes,1,opt,name=order,proto3" json:"order,omitempty"`
++	Order         *OrderResult           `protobuf:"bytes,2,opt,name=order,proto3" json:"order,omitempty"`
+ 	unknownFields protoimpl.UnknownFields
+ 	sizeCache     protoimpl.SizeCache
+ }
+@@ -2318,7 +2318,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\vcredit_card\x18\x06 \x01(\v2\x18.oteldemo.CreditCardInfoR\n" +
+ 	"creditCard\"A\n" +
+ 	"\x12PlaceOrderResponse\x12+\n" +
+-	"\x05order\x18\x01 \x01(\v2\x15.oteldemo.OrderResultR\x05order\".\n" +
++	"\x05order\x18\x02 \x01(\v2\x15.oteldemo.OrderResultR\x05order\".\n" +
+ 	"\tAdRequest\x12!\n" +
+ 	"\fcontext_keys\x18\x01 \x03(\tR\vcontextKeys\",\n" +
+ 	"\n" +

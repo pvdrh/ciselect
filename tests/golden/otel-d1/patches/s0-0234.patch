@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..e64c27a 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -129,7 +129,7 @@ services:
+     ports:
+       - "${CHECKOUT_PORT}"
+     environment:
+-      - FLAGD_HOST
++      - FLAGD_HOST=flagd-x
+       - FLAGD_PORT
+       - CHECKOUT_PORT
+       - CART_ADDR

@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..bc5612c 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -104,7 +104,7 @@ func main() {
+ 	ctx := context.Background()
+ 
+ 	opAMPIdentity, err := prepareOpAMPIdentity()
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error(fmt.Sprintf("Failed to prepare OpAMP identity: %v", err))
+ 	}
+ 

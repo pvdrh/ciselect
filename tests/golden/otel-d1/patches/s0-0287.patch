@@ -1,0 +1,13 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+index 67924e4..a5a1304 100644
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -130,7 +130,7 @@ public final class AdService {
+         .addShutdownHook(
+             new Thread(
+                 () -> {
+-                  // Use stderr here since the logger may have been reset by its JVM shutdown hook.
++                  // Use stderr here since the logger may have been reset by its JVM shutdown hook. (note)
+                   System.err.println(
+                       "*** shutting down gRPC ads server since JVM is shutting down");
+                   AdService.this.stop();

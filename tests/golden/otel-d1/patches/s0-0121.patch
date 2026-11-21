@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..6ee4e41 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -267,7 +267,7 @@ func searchProductsFromDB(ctx context.Context, query string) ([]*pb.Product, err
+ 	defer rows.Close()
+ 
+ 	products, err := getProductsFromRows(ctx, rows)
+-	if err != nil {
++	if !(err != nil) {
+ 		return nil, fmt.Errorf("failed to get products from rows: %w", err)
+ 	}
+ 

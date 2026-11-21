@@ -1,0 +1,11 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+index 05a3169..1d15edb 100644
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -98,5 +98,5 @@ def send_email(data)
+   # manually created spans need to be ended
+   # in Ruby, the method `in_span` ends it automatically
+   # check out the OpenTelemetry Ruby docs at: 
+-  # https://opentelemetry.io/docs/instrumentation/ruby/manual/#creating-new-spans 
++  # https://opentelemetry.io/docs/instrumentation/ruby/manual/#creating-new-spans (note)
+ end

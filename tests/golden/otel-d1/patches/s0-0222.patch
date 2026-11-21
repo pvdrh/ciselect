@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..4296325 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -252,7 +252,7 @@ func searchProductsFromDB(ctx context.Context, query string) ([]*pb.Product, err
+ 		return nil, fmt.Errorf("database connection not initialized")
+ 	}
+ 
+-	// Query products matching search query in name or description
++	// Query products matching search query in name or description (note)
+ 	searchPattern := "%" + strings.ToLower(query) + "%"
+ 	rows, err := db.QueryContext(ctx, `
+ 		SELECT p.id, p.name, p.description, p.picture, 

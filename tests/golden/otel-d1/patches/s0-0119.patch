@@ -1,0 +1,13 @@
+diff --git a/src/load-generator/locustfile.py b/src/load-generator/locustfile.py
+index 7ee941b..ad4a0da 100644
+--- a/src/load-generator/locustfile.py
++++ b/src/load-generator/locustfile.py
+@@ -78,7 +78,7 @@ root_logger.setLevel(logging.INFO)
+ # Instrument logging to automatically inject trace context
+ LoggingInstrumentor().instrument(set_logging_format=True)
+ 
+-# Instrumenting manually to avoid error with locust gevent monkey
++# Instrumenting manually to avoid error with locust gevent monkey (note)
+ Jinja2Instrumentor().instrument()
+ RequestsInstrumentor().instrument()
+ SystemMetricsInstrumentor().instrument()

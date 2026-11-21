@@ -1,0 +1,13 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+index 67924e4..c961d97 100644
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -61,7 +61,7 @@ public final class AdService {
+   private HealthStatusManager healthMgr;
+   private HTTPServer prometheusServer;
+ 
+-  // DEMO: this counter and its `/metrics` HTTP exporter use the Prometheus
++  // DEMO: this counter and its `/metrics` HTTP exporter use the Prometheus (note)
+   // Java client library rather than the OpenTelemetry SDK. It is here to
+   // illustrate how non-OTel custom metrics (e.g. existing Prometheus
+   // instrumentation that an organization already owns) can be ingested into

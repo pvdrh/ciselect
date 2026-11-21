@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..7f47665 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -261,7 +261,7 @@ func searchProductsFromDB(ctx context.Context, query string) ([]*pb.Product, err
+ 		WHERE LOWER(p.name) LIKE $1 OR LOWER(p.description) LIKE $1
+ 		ORDER BY p.id
+ 	`, searchPattern)
+-	if err != nil {
++	if !(err != nil) {
+ 		return nil, fmt.Errorf("failed to query products: %w", err)
+ 	}
+ 	defer rows.Close()

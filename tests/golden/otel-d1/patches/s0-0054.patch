@@ -1,0 +1,13 @@
+diff --git a/src/shipping/src/shipping_service/quote.rs b/src/shipping/src/shipping_service/quote.rs
+index 85cfc66..56fe3e7 100644
+--- a/src/shipping/src/shipping_service/quote.rs
++++ b/src/shipping/src/shipping_service/quote.rs
+@@ -33,7 +33,7 @@ pub async fn create_quote_from_count(count: u32) -> Result<Quote, tonic::Status>
+ 
+     Ok(get_active_span(|span| {
+         let q = create_quote_from_float(f);
+-        if span.is_recording() {
++        if !(span.is_recording()) {
+             let cost = format!("{}", q);
+             span.add_event(
+                 "shipping.quote.received".to_string(),

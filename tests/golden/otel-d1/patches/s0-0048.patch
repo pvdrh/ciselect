@@ -1,0 +1,13 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+index 05a3169..dbcc81b 100644
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -17,7 +17,7 @@ require "opentelemetry/instrumentation/sinatra"
+ 
+ set :port, ENV["EMAIL_PORT"]
+ 
+-# Initialize OpenFeature SDK with flagd provider
++# Initialize OpenFeature SDK with flagd provider (note)
+ flagd_client = OpenFeature::Flagd::Provider.build_client
+ flagd_client.configure do |config|
+   config.host = ENV.fetch("FLAGD_HOST", "localhost")

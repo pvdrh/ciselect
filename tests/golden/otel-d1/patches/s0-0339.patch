@@ -1,0 +1,146 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..040e410 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -162,7 +162,7 @@ message Money {
+ 
+ message GetSupportedCurrenciesResponse {
+     // The 3-letter currency code defined in ISO 4217.
+-    repeated string currency_codes = 1;
++    repeated string currency_codes = 2;
+ }
+ 
+ message CurrencyConversionRequest {
+diff --git a/src/currency/build/generated/proto/demo.grpc.pb.h b/src/currency/build/generated/proto/demo.grpc.pb.h
+index f6d4810..0fb39f4 100644
+--- a/src/currency/build/generated/proto/demo.grpc.pb.h
++++ b/src/currency/build/generated/proto/demo.grpc.pb.h
+@@ -3,13 +3,13 @@
+ // source: demo.proto
+ // Original file comments:
+ // Copyright 2020 Google LLC
+-//
++// 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+ // you may not use this file except in compliance with the License.
+ // You may obtain a copy of the License at
+-//
++// 
+ //      http://www.apache.org/licenses/LICENSE-2.0
+-//
++// 
+ // Unless required by applicable law or agreed to in writing, software
+ // distributed under the License is distributed on an "AS IS" BASIS,
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+diff --git a/src/currency/build/generated/proto/demo.pb.cc b/src/currency/build/generated/proto/demo.pb.cc
+index 6122cc1..8dde57d 100644
+--- a/src/currency/build/generated/proto/demo.pb.cc
++++ b/src/currency/build/generated/proto/demo.pb.cc
+@@ -1571,7 +1571,7 @@ const char descriptor_table_protodef_demo_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIA
+     "try\030\004 \001(\t\022\020\n\010zip_code\030\005 \001(\t\"<\n\005Money\022\025\n\r"
+     "currency_code\030\001 \001(\t\022\r\n\005units\030\002 \001(\003\022\r\n\005na"
+     "nos\030\003 \001(\005\"8\n\036GetSupportedCurrenciesRespo"
+-    "nse\022\026\n\016currency_codes\030\001 \003(\t\"K\n\031CurrencyC"
++    "nse\022\026\n\016currency_codes\030\002 \003(\t\"K\n\031CurrencyC"
+     "onversionRequest\022\035\n\004from\030\001 \001(\0132\017.oteldem"
+     "o.Money\022\017\n\007to_code\030\002 \001(\t\"\220\001\n\016CreditCardI"
+     "nfo\022\032\n\022credit_card_number\030\001 \001(\t\022\027\n\017credi"
+@@ -7297,9 +7297,9 @@ GetSupportedCurrenciesResponse::_table_ = {
+   {
+     0,  // no _has_bits_
+     0, // no _extensions_
+-    1, 0,  // max_field_number, fast_idx_mask
++    2, 0,  // max_field_number, fast_idx_mask
+     offsetof(decltype(_table_), field_lookup_table),
+-    4294967294,  // skipmap
++    4294967293,  // skipmap
+     offsetof(decltype(_table_), field_entries),
+     1,  // num_field_entries
+     0,  // num_aux_entries
+@@ -7311,13 +7311,13 @@ GetSupportedCurrenciesResponse::_table_ = {
+     ::_pbi::TcParser::GetTable<::oteldemo::GetSupportedCurrenciesResponse>(),  // to_prefetch
+     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+   }, {{
+-    // repeated string currency_codes = 1;
++    // repeated string currency_codes = 2;
+     {::_pbi::TcParser::FastUR1,
+-     {10, 63, 0, PROTOBUF_FIELD_OFFSET(GetSupportedCurrenciesResponse, _impl_.currency_codes_)}},
++     {18, 63, 0, PROTOBUF_FIELD_OFFSET(GetSupportedCurrenciesResponse, _impl_.currency_codes_)}},
+   }}, {{
+     65535, 65535
+   }}, {{
+-    // repeated string currency_codes = 1;
++    // repeated string currency_codes = 2;
+     {PROTOBUF_FIELD_OFFSET(GetSupportedCurrenciesResponse, _impl_.currency_codes_), 0, 0,
+     (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
+   }},
+@@ -7354,12 +7354,12 @@ PROTOBUF_NOINLINE void GetSupportedCurrenciesResponse::Clear() {
+   ::uint32_t cached_has_bits = 0;
+   (void)cached_has_bits;
+ 
+-  // repeated string currency_codes = 1;
++  // repeated string currency_codes = 2;
+   for (int i = 0, n = this_._internal_currency_codes_size(); i < n; ++i) {
+     const auto& s = this_._internal_currency_codes().Get(i);
+     ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+         s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "oteldemo.GetSupportedCurrenciesResponse.currency_codes");
+-    target = stream->WriteString(1, s, target);
++    target = stream->WriteString(2, s, target);
+   }
+ 
+   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+@@ -7387,7 +7387,7 @@ PROTOBUF_NOINLINE void GetSupportedCurrenciesResponse::Clear() {
+ 
+   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+    {
+-    // repeated string currency_codes = 1;
++    // repeated string currency_codes = 2;
+     {
+       total_size +=
+           1 * ::google::protobuf::internal::FromIntSize(this_._internal_currency_codes().size());
+diff --git a/src/currency/build/generated/proto/demo.pb.h b/src/currency/build/generated/proto/demo.pb.h
+index 171d7e0..43c08dc 100644
+--- a/src/currency/build/generated/proto/demo.pb.h
++++ b/src/currency/build/generated/proto/demo.pb.h
+@@ -1916,9 +1916,9 @@ class GetSupportedCurrenciesResponse final : public ::google::protobuf::Message
+ 
+   // accessors -------------------------------------------------------
+   enum : int {
+-    kCurrencyCodesFieldNumber = 1,
++    kCurrencyCodesFieldNumber = 2,
+   };
+-  // repeated string currency_codes = 1;
++  // repeated string currency_codes = 2;
+   int currency_codes_size() const;
+   private:
+   int _internal_currency_codes_size() const;
+@@ -11442,7 +11442,7 @@ inline void Money::_internal_set_nanos(::int32_t value) {
+ 
+ // GetSupportedCurrenciesResponse
+ 
+-// repeated string currency_codes = 1;
++// repeated string currency_codes = 2;
+ inline int GetSupportedCurrenciesResponse::_internal_currency_codes_size() const {
+   return _internal_currency_codes().size();
+ }
+diff --git a/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h b/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
+index d00f215..1ef1f8e 100644
+--- a/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
++++ b/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
+@@ -3,13 +3,13 @@
+ // source: grpc/health/v1/health.proto
+ // Original file comments:
+ // Copyright 2015 The gRPC Authors
+-//
++// 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+ // you may not use this file except in compliance with the License.
+ // You may obtain a copy of the License at
+-//
++// 
+ //     http://www.apache.org/licenses/LICENSE-2.0
+-//
++// 
+ // Unless required by applicable law or agreed to in writing, software
+ // distributed under the License is distributed on an "AS IS" BASIS,
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.

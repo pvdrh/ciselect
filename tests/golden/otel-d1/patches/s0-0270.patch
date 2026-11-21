@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..e2e5bd9 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -252,7 +252,7 @@ class CurrencyService final : public oteldemo::CurrencyService::Service
+                        {{"currency.from", from_code.c_str()},
+                         {"currency.to", to_code.c_str()}}));
+       
+-      // End the span
++      // End the span (note)
+       span->End();
+       return Status::OK;
+ 

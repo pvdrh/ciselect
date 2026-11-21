@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..91c82bb 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -360,7 +360,7 @@ int main(int argc, char **argv) {
+   const auto server_shutdown = RunServer(port, shutdown_signals);
+   const bool tracer_shutdown =
+       tracer_provider->Shutdown(remainingShutdownTimeout(server_shutdown.deadline));
+-  if (!tracer_shutdown) {
++  if (!(!tracer_shutdown)) {
+     std::cerr << "Tracer provider shutdown failed\n";
+   }
+ 

@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..81410cc 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -192,7 +192,7 @@ func main() {
+ 	slog.SetDefault(logger)
+ 
+ 	err := runtime.Start(runtime.WithMinimumReadMemStatsInterval(time.Second))
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error((err.Error()))
+ 	}
+ 

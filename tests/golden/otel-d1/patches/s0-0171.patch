@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..f93e794 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -623,7 +623,7 @@ services:
+       - FLAGD_HOST
+       - FLAGD_PORT
+       - OTEL_PYTHON_LOG_CORRELATION=true
+-      - OTEL_EXPORTER_OTLP_ENDPOINT
++      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:1
+       - OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+       - OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+       - OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES},service.criticality=medium

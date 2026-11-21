@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..4f4a724 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -92,7 +92,7 @@ func initDatabase() error {
+ 	}
+ 
+ 	// Test the connection
+-	if err := db.Ping(); err != nil {
++	if err := db.Ping(); !(err != nil) {
+ 		return fmt.Errorf("failed to ping database: %w", err)
+ 	}
+ 

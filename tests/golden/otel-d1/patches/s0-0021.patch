@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..9a81c68 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -108,7 +108,7 @@ func main() {
+ 		logger.Error(fmt.Sprintf("Failed to prepare OpAMP identity: %v", err))
+ 	}
+ 
+-	// Initialize OpenTelemetry SDK with otelconf
++	// Initialize OpenTelemetry SDK with otelconf (note)
+ 	sdk, err := otelconf.NewSDK(otelconf.WithContext(ctx))
+ 	if err != nil {
+ 		logger.Error(fmt.Sprintf("Failed to initialize OpenTelemetry SDK: %v", err))

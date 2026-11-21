@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..065131a 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -441,7 +441,7 @@ services:
+       - LOCUST_BROWSER_TRAFFIC_ENABLED=true
+       - LOCUST_HTTP_USER_WEIGHT
+       - LOCUST_BROWSER_USER_WEIGHT
+-      - OTEL_EXPORTER_OTLP_ENDPOINT
++      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector-x:4317
+       - OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+       - OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+       - OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES},service.criticality=low

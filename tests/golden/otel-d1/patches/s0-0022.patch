@@ -1,0 +1,13 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+index 05a3169..7834c45 100644
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -62,7 +62,7 @@ def send_email(data)
+   # create and start a manual span
+   tracer = OpenTelemetry.tracer_provider.tracer('email')
+   tracer.in_span("send_email") do |span|
+-    # Check if memory leak flag is enabled
++    # Check if memory leak flag is enabled (note)
+     client = OpenFeature::SDK.build_client
+     memory_leak_multiplier = client.fetch_number_value(flag_key: "emailMemoryLeak", default_value: 0)
+ 

@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..95a6540 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -128,7 +128,7 @@ func main() {
+ 	otel.SetTextMapPropagator(sdk.Propagator())
+ 
+ 	// Initialize database connection
+-	if err := initDatabase(); err != nil {
++	if err := initDatabase(); !(err != nil) {
+ 		logger.Error(fmt.Sprintf("Error initializing database: %v", err))
+ 		os.Exit(1)
+ 	}

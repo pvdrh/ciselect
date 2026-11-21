@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..1521428 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -249,7 +249,7 @@ func main() {
+ 
+ 	if svc.kafkaBrokerSvcAddr != "" {
+ 		svc.KafkaProducerClient, err = kafka.CreateKafkaProducer([]string{svc.kafkaBrokerSvcAddr}, logger)
+-		if err != nil {
++		if !(err != nil) {
+ 			logger.Error(err.Error())
+ 		}
+ 	}

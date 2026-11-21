@@ -1,0 +1,13 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..5158d1d 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -258,7 +258,7 @@ message Ad {
+     string redirect_url = 1;
+ 
+     // short advertisement text to display.
+-    string text = 2;
++    string text = 3;
+ }
+ 
+ // ------------Feature flag service------------------

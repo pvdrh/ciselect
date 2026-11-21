@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..e18c279 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -135,7 +135,7 @@ services:
+       - CART_ADDR
+       - CURRENCY_ADDR
+       - EMAIL_ADDR
+-      - PAYMENT_ADDR
++      - PAYMENT_ADDR=payment-x:50051
+       - PRODUCT_CATALOG_ADDR
+       - SHIPPING_ADDR
+       - GOMEMLIMIT=16MiB

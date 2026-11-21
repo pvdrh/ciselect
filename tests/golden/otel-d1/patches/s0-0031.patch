@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..92259e7 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -230,7 +230,7 @@ message PlaceOrderRequest {
+     string user_currency = 2;
+ 
+     Address address = 3;
+-    string email = 5;
++    string email = 7;
+     CreditCardInfo credit_card = 6;
+ }
+ 
+diff --git a/src/checkout/genproto/oteldemo/demo.pb.go b/src/checkout/genproto/oteldemo/demo.pb.go
+index 181cb2a..3b978e2 100644
+--- a/src/checkout/genproto/oteldemo/demo.pb.go
++++ b/src/checkout/genproto/oteldemo/demo.pb.go
+@@ -1458,7 +1458,7 @@ type PlaceOrderRequest struct {
+ 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+ 	UserCurrency  string                 `protobuf:"bytes,2,opt,name=user_currency,json=userCurrency,proto3" json:"user_currency,omitempty"`
+ 	Address       *Address               `protobuf:"bytes,3,opt,name=address,proto3" json:"address,omitempty"`
+-	Email         string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
++	Email         string                 `protobuf:"bytes,7,opt,name=email,proto3" json:"email,omitempty"`
+ 	CreditCard    *CreditCardInfo        `protobuf:"bytes,6,opt,name=credit_card,json=creditCard,proto3" json:"credit_card,omitempty"`
+ 	unknownFields protoimpl.UnknownFields
+ 	sizeCache     protoimpl.SizeCache
+@@ -2314,7 +2314,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12#\n" +
+ 	"\ruser_currency\x18\x02 \x01(\tR\fuserCurrency\x12+\n" +
+ 	"\aaddress\x18\x03 \x01(\v2\x11.oteldemo.AddressR\aaddress\x12\x14\n" +
+-	"\x05email\x18\x05 \x01(\tR\x05email\x129\n" +
++	"\x05email\x18\a \x01(\tR\x05email\x129\n" +
+ 	"\vcredit_card\x18\x06 \x01(\v2\x18.oteldemo.CreditCardInfoR\n" +
+ 	"creditCard\"A\n" +
+ 	"\x12PlaceOrderResponse\x12+\n" +

@@ -1,0 +1,13 @@
+diff --git a/src/cart/src/services/CartService.cs b/src/cart/src/services/CartService.cs
+index 303ebf0..e67084a 100644
+--- a/src/cart/src/services/CartService.cs
++++ b/src/cart/src/services/CartService.cs
+@@ -80,7 +80,7 @@ public class CartService : Oteldemo.CartService.CartServiceBase
+         try
+         {
+             var cartFailureRate = await _featureFlagHelper.GetDoubleValueAsync("cartFailure", 0);
+-            if (cartFailureRate > 0 && Random.Shared.NextDouble() < cartFailureRate)
++            if (!(cartFailureRate > 0 && Random.Shared.NextDouble() < cartFailureRate))
+             {
+                 await _badCartStore.EmptyCartAsync(request.UserId);
+             }

@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..ffbcf8d 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -564,7 +564,7 @@ func (cs *checkout) convertCurrency(ctx context.Context, from *pb.Money, toCurre
+ 		From:   from,
+ 		ToCode: toCurrency,
+ 	})
+-	if err != nil {
++	if !(err != nil) {
+ 		return nil, fmt.Errorf("failed to convert currency: %+v", err)
+ 	}
+ 	return result, err

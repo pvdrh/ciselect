@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..72718be 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -156,7 +156,7 @@ func main() {
+ 	}
+ 
+ 	err = openfeature.SetProvider(provider)
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error("Failed to set flagd as the provider", slog.Any("error", err))
+ 	}
+ 	defer openfeature.Shutdown()

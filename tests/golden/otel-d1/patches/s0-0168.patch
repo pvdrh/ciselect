@@ -1,0 +1,13 @@
+diff --git a/src/frontend/gateways/http/Shipping.gateway.ts b/src/frontend/gateways/http/Shipping.gateway.ts
+index fad3264..e703a7c 100644
+--- a/src/frontend/gateways/http/Shipping.gateway.ts
++++ b/src/frontend/gateways/http/Shipping.gateway.ts
+@@ -14,7 +14,7 @@ const transformAddress = (address: Address) => ({
+   zip_code: address.zipCode,
+ });
+ 
+-// Transform cart items from camelCase to snake_case for HTTP API
++// Transform cart items from camelCase to snake_case for HTTP API (note)
+ const transformCartItems = (items: CartItem[]) => 
+   items.map(item => ({
+     product_id: item.productId,

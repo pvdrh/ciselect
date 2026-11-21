@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..836cef1 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -78,7 +78,7 @@ message Product {
+     string id = 1;
+     string name = 2;
+     string description = 3;
+-    string picture = 4;
++    string picture = 7;
+     Money price_usd = 5;
+ 
+     // Categories such as "clothing" or "kitchen" that can be used to look up
+diff --git a/src/product-catalog/genproto/oteldemo/demo.pb.go b/src/product-catalog/genproto/oteldemo/demo.pb.go
+index 181cb2a..eef91a9 100644
+--- a/src/product-catalog/genproto/oteldemo/demo.pb.go
++++ b/src/product-catalog/genproto/oteldemo/demo.pb.go
+@@ -416,7 +416,7 @@ type Product struct {
+ 	Id          string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+ 	Name        string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+ 	Description string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+-	Picture     string                 `protobuf:"bytes,4,opt,name=picture,proto3" json:"picture,omitempty"`
++	Picture     string                 `protobuf:"bytes,7,opt,name=picture,proto3" json:"picture,omitempty"`
+ 	PriceUsd    *Money                 `protobuf:"bytes,5,opt,name=price_usd,json=priceUsd,proto3" json:"price_usd,omitempty"`
+ 	// Categories such as "clothing" or "kitchen" that can be used to look up
+ 	// other related products.
+@@ -2248,7 +2248,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+ 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
+ 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x18\n" +
+-	"\apicture\x18\x04 \x01(\tR\apicture\x12,\n" +
++	"\apicture\x18\a \x01(\tR\apicture\x12,\n" +
+ 	"\tprice_usd\x18\x05 \x01(\v2\x0f.oteldemo.MoneyR\bpriceUsd\x12\x1e\n" +
+ 	"\n" +
+ 	"categories\x18\x06 \x03(\tR\n" +

@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..a556d43 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -466,7 +466,7 @@ func triggerLockContentionLoop(ctx context.Context) {
+ 
+ func triggerLockContention(ctx context.Context) {
+ 	tx, err := db.BeginTx(ctx, nil)
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error("failed to begin lock contention transaction", slog.Any("error", err))
+ 		return
+ 	}

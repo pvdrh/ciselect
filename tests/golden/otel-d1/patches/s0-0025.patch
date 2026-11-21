@@ -1,0 +1,13 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+index 9bee638..566f053 100644
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -75,7 +75,7 @@ module.exports.charge = async request => {
+       })
+     });
+ 
+-    if (!valid) {
++    if (!(!valid)) {
+       throw new Error('Credit card info is invalid.');
+     }
+ 

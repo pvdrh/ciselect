@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..16d0cf5 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -337,7 +337,7 @@ func (cs *checkout) PlaceOrder(ctx context.Context, req *pb.PlaceOrderRequest) (
+ 	}()
+ 
+ 	orderID, err := uuid.NewUUID()
+-	if err != nil {
++	if !(err != nil) {
+ 		return nil, status.Errorf(codes.Internal, "failed to generate order uuid")
+ 	}
+ 

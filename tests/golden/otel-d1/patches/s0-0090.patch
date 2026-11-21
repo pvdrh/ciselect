@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..dc6d0a0 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -345,7 +345,7 @@ services:
+       - JAEGER_HOST
+       - OPAMP_SERVER_HOST
+       - OPAMP_SERVER_UI_PORT
+-      - OTEL_COLLECTOR_HOST
++      - OTEL_COLLECTOR_HOST=otel-collector-x
+       - IMAGE_PROVIDER_HOST
+       - IMAGE_PROVIDER_PORT
+       - OTEL_COLLECTOR_PORT_GRPC

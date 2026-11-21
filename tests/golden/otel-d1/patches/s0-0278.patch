@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..bb03e8d 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -514,7 +514,7 @@ func (cs *checkout) quoteShipping(ctx context.Context, address *pb.Address, item
+ 	var quoteResp struct {
+ 		CostUsd *pb.Money `json:"cost_usd"`
+ 	}
+-	if err := json.Unmarshal(shippingQuoteBytes, &quoteResp); err != nil {
++	if err := json.Unmarshal(shippingQuoteBytes, &quoteResp); !(err != nil) {
+ 		return nil, fmt.Errorf("failed to unmarshal shipping quote: %+v", err)
+ 	}
+ 	if quoteResp.CostUsd == nil {

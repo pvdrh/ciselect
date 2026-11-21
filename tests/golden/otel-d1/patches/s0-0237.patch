@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..a490366 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -197,7 +197,7 @@ func main() {
+ 	}
+ 
+ 	provider, err := flagd.NewProvider()
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error("Error creating flagd provider", slog.Any("error", err))
+ 	}
+ 

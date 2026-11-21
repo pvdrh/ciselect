@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..0f936b6 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -82,7 +82,7 @@ func initDatabase() error {
+ 			OmitConnResetSession: true,
+ 			OmitRows:             true,
+ 		}))
+-	if err != nil {
++	if !(err != nil) {
+ 		return fmt.Errorf("failed to open database connection: %w", err)
+ 	}
+ 

@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..796c987 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -378,7 +378,7 @@ int main(int argc, char **argv) {
+ 
+   const bool logger_shutdown =
+       logger_provider->Shutdown(remainingShutdownTimeout(server_shutdown.deadline));
+-  if (!logger_shutdown) {
++  if (!(!logger_shutdown)) {
+     std::cerr << "Logger provider shutdown failed\n";
+   }
+ 

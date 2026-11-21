@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..037057f 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -270,7 +270,7 @@ services:
+       - FRONTEND_ADDR
+       - AD_ADDR
+       - CART_ADDR
+-      - CHECKOUT_ADDR
++      - CHECKOUT_ADDR=checkout:1
+       - CURRENCY_ADDR
+       - PRODUCT_CATALOG_ADDR
+       - RECOMMENDATION_ADDR

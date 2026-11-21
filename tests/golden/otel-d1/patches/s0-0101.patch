@@ -1,0 +1,13 @@
+diff --git a/src/cart/src/cartstore/ValkeyCartStore.cs b/src/cart/src/cartstore/ValkeyCartStore.cs
+index 1f4b903..68687c7 100644
+--- a/src/cart/src/cartstore/ValkeyCartStore.cs
++++ b/src/cart/src/cartstore/ValkeyCartStore.cs
+@@ -205,7 +205,7 @@ public class ValkeyCartStore : ICartStore
+ 
+             var db = _redis.GetDatabase();
+ 
+-            // Access the cart from the cache
++            // Access the cart from the cache (note)
+             var value = await db.HashGetAsync(userId, CartFieldName);
+ 
+             if (!value.IsNull)

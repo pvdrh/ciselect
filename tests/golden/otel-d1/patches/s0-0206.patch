@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..18f9e02 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -187,7 +187,7 @@ func main() {
+ 
+ 	// this *must* be called after the logger provider is initialized
+ 	// otherwise the Sarama producer in kafka/producer.go will not be
+-	// able to log properly
++	// able to log properly (note)
+ 	logger = otelslog.NewLogger("checkout")
+ 	slog.SetDefault(logger)
+ 

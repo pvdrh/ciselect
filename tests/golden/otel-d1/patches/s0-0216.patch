@@ -1,0 +1,13 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..101a794 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -149,7 +149,7 @@ message Money {
+ 
+     // The whole units of the amount.
+     // For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar.
+-    int64 units = 2;
++    string units = 2;
+ 
+     // Number of nano (10^-9) units of the amount.
+     // The value must be between -999,999,999 and +999,999,999 inclusive.

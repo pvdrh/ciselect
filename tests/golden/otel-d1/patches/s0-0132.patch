@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..1fd81ae 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -714,7 +714,7 @@ func (cs *checkout) sendToPostProcessor(ctx context.Context, result *pb.OrderRes
+ 	}
+ 
+ 	ffValue := flags.KafkaQueueProblems.Value(ctx, openfeature.EvaluationContext{})
+-	if ffValue > 0 {
++	if !(ffValue > 0) {
+ 		logger.Info("Warning: FeatureFlag 'kafkaQueueProblems' is activated, overloading queue now.")
+ 		for range ffValue {
+ 			go func(msg sarama.ProducerMessage) {

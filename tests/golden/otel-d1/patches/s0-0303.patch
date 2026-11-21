@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..fb50728 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -110,7 +110,7 @@ func main() {
+ 
+ 	// Initialize OpenTelemetry SDK with otelconf
+ 	sdk, err := otelconf.NewSDK(otelconf.WithContext(ctx))
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error(fmt.Sprintf("Failed to initialize OpenTelemetry SDK: %v", err))
+ 		os.Exit(1)
+ 	}

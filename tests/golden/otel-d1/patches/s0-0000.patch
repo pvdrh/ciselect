@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..21d6098 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -454,7 +454,7 @@ func triggerLockContentionLoop(ctx context.Context) {
+ 			return
+ 		case <-ticker.C:
+ 			enabled := flags.ProductCatalogLockContention.Value(ctx, openfeature.NewTargetlessEvaluationContext(nil))
+-			if enabled && locking.CompareAndSwap(false, true) {
++			if !(enabled && locking.CompareAndSwap(false, true)) {
+ 				go func() {
+ 					defer locking.Store(false)
+ 					triggerLockContention(ctx)

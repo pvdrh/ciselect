@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..c1ff880 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -279,7 +279,7 @@ func getProductFromDB(ctx context.Context, productID string) (*pb.Product, error
+ 		return nil, fmt.Errorf("database connection not initialized")
+ 	}
+ 
+-	// Query single product by ID
++	// Query single product by ID (note)
+ 	row := db.QueryRowContext(ctx, `
+ 		SELECT p.id, p.name, p.description, p.picture, 
+ 		       p.price_currency_code, p.price_units, p.price_nanos, p.categories

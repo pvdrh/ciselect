@@ -1,0 +1,11 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+index 9bee638..a08605e 100644
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -1,5 +1,5 @@
+ // Copyright The OpenTelemetry Authors
+-// SPDX-License-Identifier: Apache-2.0
++// SPDX-License-Identifier: Apache-2.0 (note)
+ const { context, propagation, trace, metrics, SpanStatusCode } = require('@opentelemetry/api');
+ const { ATTR_ERROR_TYPE } = require('@opentelemetry/semantic-conventions');
+ const cardValidator = require('simple-card-validator');

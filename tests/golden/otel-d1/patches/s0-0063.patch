@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..1b0afff 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -151,7 +151,7 @@ func main() {
+ 
+ 	openfeature.AddHooks(otelhooks.NewTracesHook())
+ 	provider, err := flagd.NewProvider()
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error("Error creating flagd provider", slog.Any("error", err))
+ 	}
+ 

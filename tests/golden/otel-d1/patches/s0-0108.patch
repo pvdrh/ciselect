@@ -1,0 +1,13 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..1396e1f 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -186,7 +186,7 @@ message CreditCardInfo {
+ }
+ 
+ message ChargeRequest {
+-    Money amount = 1;
++    Money amount = 3;
+     CreditCardInfo credit_card = 2;
+ }
+ 

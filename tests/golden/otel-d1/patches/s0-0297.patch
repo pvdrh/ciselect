@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..971172b 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -248,7 +248,7 @@ func loadProductsFromDB(ctx context.Context) ([]*pb.Product, error) {
+ }
+ 
+ func searchProductsFromDB(ctx context.Context, query string) ([]*pb.Product, error) {
+-	if db == nil {
++	if !(db == nil) {
+ 		return nil, fmt.Errorf("database connection not initialized")
+ 	}
+ 

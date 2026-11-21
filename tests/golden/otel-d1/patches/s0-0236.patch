@@ -1,0 +1,13 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+index 67924e4..acc5707 100644
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -300,7 +300,7 @@ public final class AdService {
+ 
+   /** Await termination on the main thread since the grpc library uses daemon threads. */
+   private void blockUntilShutdown() throws InterruptedException {
+-    if (server != null) {
++    if (!(server != null)) {
+       server.awaitTermination();
+     }
+   }

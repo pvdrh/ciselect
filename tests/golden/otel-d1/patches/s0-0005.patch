@@ -1,0 +1,13 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+index 9bee638..a1f3cc6 100644
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -31,7 +31,7 @@ module.exports.charge = async request => {
+     const baggage = propagation.getBaggage(context.active());
+     const syntheticRequest = baggage?.getEntry('synthetic_request')?.value === 'true';
+ 
+-    if (syntheticRequest) {
++    if (!(syntheticRequest)) {
+       span.setAttribute('user_agent.synthetic.type', 'test');
+     }
+ 

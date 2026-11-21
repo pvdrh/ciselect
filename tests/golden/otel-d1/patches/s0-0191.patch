@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..449896a 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -638,7 +638,7 @@ func (cs *checkout) shipOrder(ctx context.Context, address *pb.Address, items []
+ 	}
+ 	defer resp.Body.Close()
+ 
+-	if resp.StatusCode != http.StatusOK {
++	if !(resp.StatusCode != http.StatusOK) {
+ 		return "", fmt.Errorf("failed POST to shipping service: expected 200, got %d", resp.StatusCode)
+ 	}
+ 

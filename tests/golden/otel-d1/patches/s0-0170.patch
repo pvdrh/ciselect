@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..571058a 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -497,7 +497,7 @@ func (cs *checkout) quoteShipping(ctx context.Context, address *pb.Address, item
+ 	}
+ 	req.Header.Set("Content-Type", "application/json")
+ 	resp, err := cs.httpClient.Do(req)
+-	if err != nil {
++	if !(err != nil) {
+ 		return nil, fmt.Errorf("failed POST to shipping service: %+v", err)
+ 	}
+ 	defer resp.Body.Close()

@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..2787e72 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -269,7 +269,7 @@ services:
+       - PORT=${FRONTEND_PORT}
+       - FRONTEND_ADDR
+       - AD_ADDR
+-      - CART_ADDR
++      - CART_ADDR=cart:1
+       - CHECKOUT_ADDR
+       - CURRENCY_ADDR
+       - PRODUCT_CATALOG_ADDR

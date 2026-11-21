@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..809f092 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -357,7 +357,7 @@ func parseProductRow(id, name, description, picture, currencyCode, categoriesStr
+ 
+ func mustMapEnv(target *string, key string) {
+ 	value, present := os.LookupEnv(key)
+-	if !present {
++	if !(!present) {
+ 		logger.Error(fmt.Sprintf("Environment Variable Not Set: %q", key))
+ 	}
+ 	*target = value

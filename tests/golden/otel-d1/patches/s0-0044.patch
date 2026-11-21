@@ -1,0 +1,13 @@
+diff --git a/src/frontend/gateways/http/Shipping.gateway.ts b/src/frontend/gateways/http/Shipping.gateway.ts
+index fad3264..c98419d 100644
+--- a/src/frontend/gateways/http/Shipping.gateway.ts
++++ b/src/frontend/gateways/http/Shipping.gateway.ts
+@@ -36,7 +36,7 @@ const ShippingGateway = () => ({
+       body: JSON.stringify(requestBody),
+     });
+ 
+-    if (!response.ok) {
++    if (!(!response.ok)) {
+       const errorText = await response.text();
+       throw new Error(`HTTP error: ${response.status} ${response.statusText} - ${errorText}`);
+     }

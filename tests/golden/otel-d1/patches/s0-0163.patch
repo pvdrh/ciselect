@@ -1,0 +1,42 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+index 05a3169..fe76094 100644
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -46,7 +46,7 @@ post "/send_order_confirmation" do
+   # get the current auto-instrumented span
+   current_span = OpenTelemetry::Trace.current_span
+   current_span.add_attributes({
+-    "demo.order.id" => data.order.order_id,
++    "demo.order.id" => data.orderX.order_id,
+   })
+ 
+   $confirmation_counter.add(1)
+@@ -67,7 +67,7 @@ def send_email(data)
+     memory_leak_multiplier = client.fetch_number_value(flag_key: "emailMemoryLeak", default_value: 0)
+ 
+     # To speed up the memory leak we create a long email body
+-    confirmation_content = erb(:confirmation, locals: { order: data.order })
++    confirmation_content = erb(:confirmation, locals: { order: data.orderX })
+     whitespace_length = [0, confirmation_content.length * (memory_leak_multiplier-1)].max
+ 
+     Pony.mail(
+@@ -84,16 +84,16 @@ def send_email(data)
+       Mail::TestMailer.deliveries.clear
+     end
+ 
+-    span.set_attribute("demo.order.id", data.order.order_id)
++    span.set_attribute("demo.order.id", data.orderX.order_id)
+     $logger.on_emit(
+       timestamp: Time.now,
+       severity_text: 'INFO',
+       body: 'Order confirmation email sent',
+-      attributes: { 'demo.order.id' => data.order.order_id },
++      attributes: { 'demo.order.id' => data.orderX.order_id },
+       event_name: 'email.confirmation_sent',
+     )
+ 
+-    puts "Order confirmation email sent for order #{data.order.order_id}"
++    puts "Order confirmation email sent for order #{data.orderX.order_id}"
+   end
+   # manually created spans need to be ended
+   # in Ruby, the method `in_span` ends it automatically

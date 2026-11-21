@@ -1,0 +1,13 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+index 9bee638..e24a00d 100644
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -42,7 +42,7 @@ module.exports.charge = async request => {
+ 
+     if (numberVariant > 0) {
+       // n% chance to fail with demo.user_context.loyalty_level=gold
+-      if (Math.random() < numberVariant) {
++      if (!(Math.random() < numberVariant)) {
+         span.setAttributes({'demo.user_context.loyalty_level': 'gold' });
+ 
+         throw new Error('Payment request failed. Invalid token. demo.user_context.loyalty_level=gold');

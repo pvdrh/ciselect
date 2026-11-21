@@ -1,0 +1,13 @@
+diff --git a/src/quote/app/routes.php b/src/quote/app/routes.php
+index beb3fb3..f863dd7 100644
+--- a/src/quote/app/routes.php
++++ b/src/quote/app/routes.php
+@@ -63,7 +63,7 @@ return function (App $app) {
+         $span->addEvent('Quote processed, response sent back', [
+             'demo.shipping.quote.cost.total' => $data
+         ]);
+-        //exported as an opentelemetry log (see dependencies.php)
++        //exported as an opentelemetry log (see dependencies.php) (note)
+         $logger->info('Calculated quote', [
+             'total' => $data,
+         ]);

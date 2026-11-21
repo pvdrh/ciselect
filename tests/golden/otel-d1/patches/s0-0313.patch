@@ -1,0 +1,13 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+index 05a3169..545aa6e 100644
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -59,7 +59,7 @@ error do
+ end
+ 
+ def send_email(data)
+-  # create and start a manual span
++  # create and start a manual span (note)
+   tracer = OpenTelemetry.tracer_provider.tracer('email')
+   tracer.in_span("send_email") do |span|
+     # Check if memory leak flag is enabled

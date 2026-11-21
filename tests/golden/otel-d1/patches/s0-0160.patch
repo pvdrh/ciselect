@@ -1,0 +1,13 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+index 9bee638..d8722bc 100644
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -88,7 +88,7 @@ module.exports.charge = async request => {
+     }
+ 
+     // Do not charge synthetic requests.
+-    if (syntheticRequest) {
++    if (!(syntheticRequest)) {
+       span.setAttribute('demo.payment.charged', false);
+     } else {
+       span.setAttribute('demo.payment.charged', true);

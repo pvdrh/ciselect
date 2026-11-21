@@ -1,0 +1,13 @@
+diff --git a/src/recommendation/recommendation_server.py b/src/recommendation/recommendation_server.py
+index 98594e7..c367c80 100644
+--- a/src/recommendation/recommendation_server.py
++++ b/src/recommendation/recommendation_server.py
+@@ -131,7 +131,7 @@ if __name__ == "__main__":
+     api.set_provider(FlagdProvider(host=os.environ.get('FLAGD_HOST', 'flagd'), port=os.environ.get('FLAGD_PORT', 8013)))
+     api.add_hooks([TracingHook()])
+ 
+-    # Initialize Traces and Metrics
++    # Initialize Traces and Metrics (note)
+     tracer = trace.get_tracer_provider().get_tracer(service_name)
+     meter = metrics.get_meter_provider().get_meter(service_name)
+     rec_svc_metrics = init_metrics(meter)

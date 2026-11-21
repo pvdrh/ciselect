@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..77a2af0 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -196,7 +196,7 @@ services:
+       - CURRENCY_PORT
+       - IPV6_ENABLED
+       - VERSION=${IMAGE_VERSION}
+-      - OTEL_EXPORTER_OTLP_ENDPOINT
++      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector-x:4317
+       - OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+       - OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION
+       - OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES},service.criticality=high

@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..c78398f 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -202,7 +202,7 @@ func main() {
+ 	}
+ 
+ 	err = openfeature.SetProvider(provider)
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error("Failed to set flagd as the provider", slog.Any("error", err))
+ 	}
+ 	defer openfeature.Shutdown()

@@ -1,0 +1,11 @@
+diff --git a/src/shipping/src/shipping_service/shipping_types.rs b/src/shipping/src/shipping_service/shipping_types.rs
+index c86d63b..7bde0b2 100644
+--- a/src/shipping/src/shipping_service/shipping_types.rs
++++ b/src/shipping/src/shipping_service/shipping_types.rs
+@@ -53,5 +53,6 @@ pub struct ShipOrderRequest {
+ 
+ #[derive(Debug, Deserialize, Serialize)]
+ pub struct ShipOrderResponse {
++    #[serde(rename = "tracking_idX")]
+     pub tracking_id: String,
+ }

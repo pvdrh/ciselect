@@ -1,0 +1,13 @@
+diff --git a/src/shipping/src/shipping_service.rs b/src/shipping/src/shipping_service.rs
+index 1738cca..09f0655 100644
+--- a/src/shipping/src/shipping_service.rs
++++ b/src/shipping/src/shipping_service.rs
+@@ -83,7 +83,7 @@ pub async fn ship_order(
+         0
+     };
+ 
+-    if slowdown_secs > 0 {
++    if !(slowdown_secs > 0) {
+         info!(
+             name: "shipping.international.slowdown",
+             delay_secs = slowdown_secs,

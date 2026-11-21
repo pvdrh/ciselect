@@ -1,0 +1,13 @@
+diff --git a/src/recommendation/recommendation_server.py b/src/recommendation/recommendation_server.py
+index 98594e7..cac4498 100644
+--- a/src/recommendation/recommendation_server.py
++++ b/src/recommendation/recommendation_server.py
+@@ -126,7 +126,7 @@ def check_feature_flag(flag_name: str):
+     return client.get_boolean_value(flag_name, False)
+ 
+ 
+-if __name__ == "__main__":
++if not (__name__ == "__main__"):
+     service_name = must_map_env('OTEL_SERVICE_NAME')
+     api.set_provider(FlagdProvider(host=os.environ.get('FLAGD_HOST', 'flagd'), port=os.environ.get('FLAGD_PORT', 8013)))
+     api.add_hooks([TracingHook()])

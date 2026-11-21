@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..bb092e5 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -344,7 +344,7 @@ int main(int argc, char **argv) {
+     return 1;
+   }
+ 
+-  if (argc < 2) {
++  if (!(argc < 2)) {
+     std::cout << "Usage: currency <port>";
+     return 0;
+   }

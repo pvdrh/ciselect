@@ -1,0 +1,12 @@
+diff --git a/src/shipping/src/shipping_service/shipping_types.rs b/src/shipping/src/shipping_service/shipping_types.rs
+index c86d63b..e5b9259 100644
+--- a/src/shipping/src/shipping_service/shipping_types.rs
++++ b/src/shipping/src/shipping_service/shipping_types.rs
+@@ -47,6 +47,7 @@ pub struct Quote {
+ 
+ #[derive(Debug, Deserialize, Serialize)]
+ pub struct ShipOrderRequest {
++    #[serde(rename = "addressX")]
+     pub address: Option<Address>,
+     pub items: Vec<CartItem>,
+ }

@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..b5dd75e 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -667,7 +667,7 @@ services:
+       - QUOTE_ADDR
+       - FLAGD_HOST
+       - FLAGD_PORT
+-      - OTEL_EXPORTER_OTLP_ENDPOINT=http://${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_HTTP}
++      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector-x:4318
+       - OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+       - OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES},service.criticality=high
+       - OTEL_SERVICE_NAME=shipping

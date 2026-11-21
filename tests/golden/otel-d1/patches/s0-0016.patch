@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..3a9a748 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -444,7 +444,7 @@ func (cs *checkout) prepareOrderItemsAndShippingQuoteFromCart(ctx context.Contex
+ 		return out, fmt.Errorf("failed to prepare order: %+v", err)
+ 	}
+ 	shippingUSD, err := cs.quoteShipping(ctx, address, cartItems)
+-	if err != nil {
++	if !(err != nil) {
+ 		return out, fmt.Errorf("shipping quote failure: %+v", err)
+ 	}
+ 	shippingPrice, err := cs.convertCurrency(ctx, shippingUSD, userCurrency)

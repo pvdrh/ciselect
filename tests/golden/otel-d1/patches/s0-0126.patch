@@ -1,0 +1,13 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+index 67924e4..065ff7b 100644
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -66,7 +66,7 @@ public final class AdService {
+   // illustrate how non-OTel custom metrics (e.g. existing Prometheus
+   // instrumentation that an organization already owns) can be ingested into
+   // an OpenTelemetry pipeline via the Collector's `prometheus` receiver --
+-  // a common bridging pattern during OTel adoption.
++  // a common bridging pattern during OTel adoption. (note)
+   //
+   // Recommendation: this is a *transitional* pattern. New custom metrics
+   // should be created directly with the OpenTelemetry SDK (see the

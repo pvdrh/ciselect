@@ -1,0 +1,13 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..584e0d9 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -250,7 +250,7 @@ message AdRequest {
+ }
+ 
+ message AdResponse {
+-    repeated Ad ads = 1;
++    repeated Ad ads = 2;
+ }
+ 
+ message Ad {

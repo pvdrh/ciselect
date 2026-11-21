@@ -1,0 +1,184 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..7b8b9b2 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -166,7 +166,7 @@ message GetSupportedCurrenciesResponse {
+ }
+ 
+ message CurrencyConversionRequest {
+-    Money from = 1;
++    Money from = 3;
+ 
+     // The 3-letter currency code defined in ISO 4217.
+     string to_code = 2;
+diff --git a/src/currency/build/generated/proto/demo.grpc.pb.h b/src/currency/build/generated/proto/demo.grpc.pb.h
+index f6d4810..0fb39f4 100644
+--- a/src/currency/build/generated/proto/demo.grpc.pb.h
++++ b/src/currency/build/generated/proto/demo.grpc.pb.h
+@@ -3,13 +3,13 @@
+ // source: demo.proto
+ // Original file comments:
+ // Copyright 2020 Google LLC
+-//
++// 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+ // you may not use this file except in compliance with the License.
+ // You may obtain a copy of the License at
+-//
++// 
+ //      http://www.apache.org/licenses/LICENSE-2.0
+-//
++// 
+ // Unless required by applicable law or agreed to in writing, software
+ // distributed under the License is distributed on an "AS IS" BASIS,
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+diff --git a/src/currency/build/generated/proto/demo.pb.cc b/src/currency/build/generated/proto/demo.pb.cc
+index 6122cc1..68767bf 100644
+--- a/src/currency/build/generated/proto/demo.pb.cc
++++ b/src/currency/build/generated/proto/demo.pb.cc
+@@ -1572,7 +1572,7 @@ const char descriptor_table_protodef_demo_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIA
+     "currency_code\030\001 \001(\t\022\r\n\005units\030\002 \001(\003\022\r\n\005na"
+     "nos\030\003 \001(\005\"8\n\036GetSupportedCurrenciesRespo"
+     "nse\022\026\n\016currency_codes\030\001 \003(\t\"K\n\031CurrencyC"
+-    "onversionRequest\022\035\n\004from\030\001 \001(\0132\017.oteldem"
++    "onversionRequest\022\035\n\004from\030\003 \001(\0132\017.oteldem"
+     "o.Money\022\017\n\007to_code\030\002 \001(\t\"\220\001\n\016CreditCardI"
+     "nfo\022\032\n\022credit_card_number\030\001 \001(\t\022\027\n\017credi"
+     "t_card_cvv\030\002 \001(\005\022#\n\033credit_card_expirati"
+@@ -7548,9 +7548,9 @@ CurrencyConversionRequest::_table_ = {
+   {
+     PROTOBUF_FIELD_OFFSET(CurrencyConversionRequest, _impl_._has_bits_),
+     0, // no _extensions_
+-    2, 8,  // max_field_number, fast_idx_mask
++    3, 8,  // max_field_number, fast_idx_mask
+     offsetof(decltype(_table_), field_lookup_table),
+-    4294967292,  // skipmap
++    4294967289,  // skipmap
+     offsetof(decltype(_table_), field_entries),
+     2,  // num_field_entries
+     1,  // num_aux_entries
+@@ -7565,24 +7565,24 @@ CurrencyConversionRequest::_table_ = {
+     // string to_code = 2;
+     {::_pbi::TcParser::FastUS1,
+      {18, 0, 0, PROTOBUF_FIELD_OFFSET(CurrencyConversionRequest, _impl_.to_code_)}},
+-    // .oteldemo.Money from = 1;
++    // .oteldemo.Money from = 3;
+     {::_pbi::TcParser::FastMtS1,
+-     {10, 1, 0, PROTOBUF_FIELD_OFFSET(CurrencyConversionRequest, _impl_.from_)}},
++     {26, 1, 0, PROTOBUF_FIELD_OFFSET(CurrencyConversionRequest, _impl_.from_)}},
+   }}, {{
+     65535, 65535
+   }}, {{
+-    // .oteldemo.Money from = 1;
+-    {PROTOBUF_FIELD_OFFSET(CurrencyConversionRequest, _impl_.from_), _Internal::kHasBitsOffset + 1, 0,
+-    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+     // string to_code = 2;
+     {PROTOBUF_FIELD_OFFSET(CurrencyConversionRequest, _impl_.to_code_), _Internal::kHasBitsOffset + 0, 0,
+     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
++    // .oteldemo.Money from = 3;
++    {PROTOBUF_FIELD_OFFSET(CurrencyConversionRequest, _impl_.from_), _Internal::kHasBitsOffset + 1, 0,
++    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+   }},
+   {{
+       {::_pbi::TcParser::GetTable<::oteldemo::Money>()},
+   }},
+   {{
+-    "\42\0\7\0\0\0\0\0"
++    "\42\7\0\0\0\0\0\0"
+     "oteldemo.CurrencyConversionRequest"
+     "to_code"
+   }},
+@@ -7623,16 +7623,8 @@ PROTOBUF_NOINLINE void CurrencyConversionRequest::Clear() {
+   ::uint32_t cached_has_bits = 0;
+   (void)cached_has_bits;
+ 
+-  cached_has_bits = this_._impl_._has_bits_[0];
+-  // .oteldemo.Money from = 1;
+-  if ((cached_has_bits & 0x00000002u) != 0) {
+-    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+-        1, *this_._impl_.from_, this_._impl_.from_->GetCachedSize(), target,
+-        stream);
+-  }
+-
+   // string to_code = 2;
+-  if ((cached_has_bits & 0x00000001u) != 0) {
++  if ((this_._impl_._has_bits_[0] & 0x00000001u) != 0) {
+     if (!this_._internal_to_code().empty()) {
+       const ::std::string& _s = this_._internal_to_code();
+       ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+@@ -7641,6 +7633,14 @@ PROTOBUF_NOINLINE void CurrencyConversionRequest::Clear() {
+     }
+   }
+ 
++  cached_has_bits = this_._impl_._has_bits_[0];
++  // .oteldemo.Money from = 3;
++  if ((cached_has_bits & 0x00000002u) != 0) {
++    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
++        3, *this_._impl_.from_, this_._impl_.from_->GetCachedSize(), target,
++        stream);
++  }
++
+   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+     target =
+         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+@@ -7674,7 +7674,7 @@ PROTOBUF_NOINLINE void CurrencyConversionRequest::Clear() {
+                                         this_._internal_to_code());
+       }
+     }
+-    // .oteldemo.Money from = 1;
++    // .oteldemo.Money from = 3;
+     if ((cached_has_bits & 0x00000002u) != 0) {
+       total_size += 1 +
+                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.from_);
+diff --git a/src/currency/build/generated/proto/demo.pb.h b/src/currency/build/generated/proto/demo.pb.h
+index 171d7e0..320629d 100644
+--- a/src/currency/build/generated/proto/demo.pb.h
++++ b/src/currency/build/generated/proto/demo.pb.h
+@@ -6940,7 +6940,7 @@ class CurrencyConversionRequest final : public ::google::protobuf::Message
+   // accessors -------------------------------------------------------
+   enum : int {
+     kToCodeFieldNumber = 2,
+-    kFromFieldNumber = 1,
++    kFromFieldNumber = 3,
+   };
+   // string to_code = 2;
+   void clear_to_code() ;
+@@ -6957,7 +6957,7 @@ class CurrencyConversionRequest final : public ::google::protobuf::Message
+   ::std::string* PROTOBUF_NONNULL _internal_mutable_to_code();
+ 
+   public:
+-  // .oteldemo.Money from = 1;
++  // .oteldemo.Money from = 3;
+   bool has_from() const;
+   void clear_from() ;
+   const ::oteldemo::Money& from() const;
+@@ -11510,7 +11510,7 @@ GetSupportedCurrenciesResponse::_internal_mutable_currency_codes() {
+ 
+ // CurrencyConversionRequest
+ 
+-// .oteldemo.Money from = 1;
++// .oteldemo.Money from = 3;
+ inline bool CurrencyConversionRequest::has_from() const {
+   bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+   PROTOBUF_ASSUME(!value || _impl_.from_ != nullptr);
+diff --git a/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h b/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
+index d00f215..1ef1f8e 100644
+--- a/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
++++ b/src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h
+@@ -3,13 +3,13 @@
+ // source: grpc/health/v1/health.proto
+ // Original file comments:
+ // Copyright 2015 The gRPC Authors
+-//
++// 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+ // you may not use this file except in compliance with the License.
+ // You may obtain a copy of the License at
+-//
++// 
+ //     http://www.apache.org/licenses/LICENSE-2.0
+-//
++// 
+ // Unless required by applicable law or agreed to in writing, software
+ // distributed under the License is distributed on an "AS IS" BASIS,
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.

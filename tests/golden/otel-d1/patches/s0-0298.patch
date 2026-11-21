@@ -1,0 +1,35 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..9ff2ddf 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -209,7 +209,7 @@ message OrderResult {
+     string   order_id = 1;
+     string   shipping_tracking_id = 2;
+     Money shipping_cost = 3;
+-    Address  shipping_address = 4;
++    Address  shipping_address = 6;
+     repeated OrderItem items = 5;
+ }
+ 
+diff --git a/src/checkout/genproto/oteldemo/demo.pb.go b/src/checkout/genproto/oteldemo/demo.pb.go
+index 181cb2a..8702faa 100644
+--- a/src/checkout/genproto/oteldemo/demo.pb.go
++++ b/src/checkout/genproto/oteldemo/demo.pb.go
+@@ -1330,7 +1330,7 @@ type OrderResult struct {
+ 	OrderId            string                 `protobuf:"bytes,1,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+ 	ShippingTrackingId string                 `protobuf:"bytes,2,opt,name=shipping_tracking_id,json=shippingTrackingId,proto3" json:"shipping_tracking_id,omitempty"`
+ 	ShippingCost       *Money                 `protobuf:"bytes,3,opt,name=shipping_cost,json=shippingCost,proto3" json:"shipping_cost,omitempty"`
+-	ShippingAddress    *Address               `protobuf:"bytes,4,opt,name=shipping_address,json=shippingAddress,proto3" json:"shipping_address,omitempty"`
++	ShippingAddress    *Address               `protobuf:"bytes,6,opt,name=shipping_address,json=shippingAddress,proto3" json:"shipping_address,omitempty"`
+ 	Items              []*OrderItem           `protobuf:"bytes,5,rep,name=items,proto3" json:"items,omitempty"`
+ 	unknownFields      protoimpl.UnknownFields
+ 	sizeCache          protoimpl.SizeCache
+@@ -2305,7 +2305,7 @@ const file_demo_proto_rawDesc = "" +
+ 	"\border_id\x18\x01 \x01(\tR\aorderId\x120\n" +
+ 	"\x14shipping_tracking_id\x18\x02 \x01(\tR\x12shippingTrackingId\x124\n" +
+ 	"\rshipping_cost\x18\x03 \x01(\v2\x0f.oteldemo.MoneyR\fshippingCost\x12<\n" +
+-	"\x10shipping_address\x18\x04 \x01(\v2\x11.oteldemo.AddressR\x0fshippingAddress\x12)\n" +
++	"\x10shipping_address\x18\x06 \x01(\v2\x11.oteldemo.AddressR\x0fshippingAddress\x12)\n" +
+ 	"\x05items\x18\x05 \x03(\v2\x13.oteldemo.OrderItemR\x05items\"a\n" +
+ 	"\x1cSendOrderConfirmationRequest\x12\x14\n" +
+ 	"\x05email\x18\x01 \x01(\tR\x05email\x12+\n" +

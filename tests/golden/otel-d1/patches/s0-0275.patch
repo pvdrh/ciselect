@@ -1,0 +1,13 @@
+diff --git a/src/payment/index.js b/src/payment/index.js
+index 960d4c4..557c2e2 100644
+--- a/src/payment/index.js
++++ b/src/payment/index.js
+@@ -50,7 +50,7 @@ let ip = "0.0.0.0";
+ 
+ const ipv6_enabled = process.env.IPV6_ENABLED;
+ 
+-if (ipv6_enabled == "true") {
++if (!(ipv6_enabled == "true")) {
+   ip = "[::]";
+   logger.info(`Overwriting Localhost IP: ${ip}`)
+ }

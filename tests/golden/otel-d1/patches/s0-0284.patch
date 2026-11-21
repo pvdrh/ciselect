@@ -1,0 +1,10 @@
+diff --git a/src/payment/charge.js b/src/payment/charge.js
+index 9bee638..46f53c5 100644
+--- a/src/payment/charge.js
++++ b/src/payment/charge.js
+@@ -1,4 +1,4 @@
+-// Copyright The OpenTelemetry Authors
++// Copyright The OpenTelemetry Authors (note)
+ // SPDX-License-Identifier: Apache-2.0
+ const { context, propagation, trace, metrics, SpanStatusCode } = require('@opentelemetry/api');
+ const { ATTR_ERROR_TYPE } = require('@opentelemetry/semantic-conventions');

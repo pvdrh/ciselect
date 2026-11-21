@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..10babca 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -311,7 +311,7 @@ ServerShutdownResult RunServer(uint16_t port, const sigset_t& shutdown_signals)
+ 
+   int received_signal = 0;
+   const int signal_error = sigwait(&shutdown_signals, &received_signal);
+-  if (signal_error != 0) {
++  if (!(signal_error != 0)) {
+     std::cerr << "Failed to wait for shutdown signal: " << std::strerror(signal_error) << "\n";
+   } else {
+     const char* signal_name = received_signal == SIGTERM ? "SIGTERM" : "SIGINT";

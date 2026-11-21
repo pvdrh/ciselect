@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..3d4306e 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -96,7 +96,7 @@ services:
+       - CART_PORT
+       - FLAGD_HOST
+       - FLAGD_PORT
+-      - VALKEY_ADDR
++      - VALKEY_ADDR=valkey-cart-x:6379
+       - OTEL_EXPORTER_OTLP_ENDPOINT
+       - OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+       - OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION

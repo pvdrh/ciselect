@@ -1,0 +1,12 @@
+diff --git a/src/shipping/src/shipping_service/shipping_types.rs b/src/shipping/src/shipping_service/shipping_types.rs
+index c86d63b..dd5feec 100644
+--- a/src/shipping/src/shipping_service/shipping_types.rs
++++ b/src/shipping/src/shipping_service/shipping_types.rs
+@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
+ pub struct CartItem {
+     #[serde(alias = "productId")]
+     pub product_id: String,
++    #[serde(rename = "quantityX")]
+     pub quantity: u32,
+ }
+ 

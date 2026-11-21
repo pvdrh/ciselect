@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..6ec9f72 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -401,7 +401,7 @@ func (p *productCatalog) GetProduct(ctx context.Context, req *pb.GetProductReque
+ 	}
+ 
+ 	found, err := getProductFromDB(ctx, req.Id)
+-	if err != nil {
++	if !(err != nil) {
+ 		msg := fmt.Sprintf("Product Not Found: %s", req.Id)
+ 		span.SetStatus(otelcodes.Error, msg)
+ 		span.AddEvent(msg)

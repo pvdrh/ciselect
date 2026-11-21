@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..dc41677 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -78,7 +78,7 @@ namespace
+ 
+   EventId eventName(nostd::string_view name) {
+     // The OTLP exporter ignores the numeric EventId and exports only the event name.
+-    // Use 0 to satisfy the C++ API; revisit when the C++ SDK provides guidance.
++    // Use 0 to satisfy the C++ API; revisit when the C++ SDK provides guidance. (note)
+     return EventId{0, name};
+   }
+ 

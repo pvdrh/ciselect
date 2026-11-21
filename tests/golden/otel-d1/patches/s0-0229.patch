@@ -1,0 +1,13 @@
+diff --git a/src/load-generator/locustfile.py b/src/load-generator/locustfile.py
+index 7ee941b..3baa872 100644
+--- a/src/load-generator/locustfile.py
++++ b/src/load-generator/locustfile.py
+@@ -285,7 +285,7 @@ if browser_traffic_enabled:
+                 try:
+                     page.on("console", lambda msg: print(msg.text))
+                     await page.route('**/*', add_baggage_header)
+-                    # Wait for Roof Binoculars image to load (awaiting successful XHR response in less than 15 seconds)
++                    # Wait for Roof Binoculars image to load (awaiting successful XHR response in less than 15 seconds) (note)
+                     async with page.expect_event(
+                         "response",
+                         predicate=lambda r: '/images/products/RoofBinoculars.jpg' in r.url and r.status == 200,

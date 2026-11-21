@@ -1,0 +1,13 @@
+diff --git a/src/quote/app/routes.php b/src/quote/app/routes.php
+index beb3fb3..a5b2b24 100644
+--- a/src/quote/app/routes.php
++++ b/src/quote/app/routes.php
+@@ -34,7 +34,7 @@ function calculateQuote($jsonObject): float
+ 
+         $childSpan->addEvent('Quote calculated, returning its value');
+ 
+-        //manual metrics
++        //manual metrics (note)
+         static $counter;
+         $counter ??= Globals::meterProvider()
+             ->getMeter('quotes')

@@ -1,0 +1,13 @@
+diff --git a/src/load-generator/locustfile.py b/src/load-generator/locustfile.py
+index 7ee941b..26127c6 100644
+--- a/src/load-generator/locustfile.py
++++ b/src/load-generator/locustfile.py
+@@ -257,7 +257,7 @@ class WebsiteUser(HttpUser):
+ 
+ browser_traffic_enabled = os.environ.get("LOCUST_BROWSER_TRAFFIC_ENABLED", "").lower() in ("true", "yes", "on")
+ 
+-if browser_traffic_enabled:
++if not (browser_traffic_enabled):
+     class WebsiteBrowserUser(PlaywrightUser):
+         weight = int(os.environ.get("LOCUST_BROWSER_USER_WEIGHT", "1"))
+         headless = True  # to use a headless browser, without a GUI

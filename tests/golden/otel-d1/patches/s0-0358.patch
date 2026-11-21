@@ -1,0 +1,13 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+index 67924e4..7f7152c 100644
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -277,7 +277,7 @@ public final class AdService {
+     // create and start a new span manually
+     Span span = tracer.spanBuilder("getRandomAds").startSpan();
+ 
+-    // put the span into context, so if any child span is started the parent will be set properly
++    // put the span into context, so if any child span is started the parent will be set properly (note)
+     try (Scope ignored = span.makeCurrent()) {
+ 
+       Collection<Ad> allAds = adsMap.values();

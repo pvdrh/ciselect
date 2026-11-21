@@ -1,0 +1,12 @@
+diff --git a/src/quote/app/routes.php b/src/quote/app/routes.php
+index beb3fb3..eda5ad4 100644
+--- a/src/quote/app/routes.php
++++ b/src/quote/app/routes.php
+@@ -1,6 +1,6 @@
+ <?php
+ // Copyright The OpenTelemetry Authors
+-// SPDX-License-Identifier: Apache-2.0
++// SPDX-License-Identifier: Apache-2.0 (note)
+ 
+ 
+ 

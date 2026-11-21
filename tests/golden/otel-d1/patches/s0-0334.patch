@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..e4f1299 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -372,7 +372,7 @@ int main(int argc, char **argv) {
+ 
+   const bool meter_shutdown =
+       meter_provider->Shutdown(remainingShutdownTimeout(server_shutdown.deadline));
+-  if (!meter_shutdown) {
++  if (!(!meter_shutdown)) {
+     std::cerr << "Meter provider shutdown failed\n";
+   }
+ 

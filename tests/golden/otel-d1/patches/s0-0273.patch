@@ -1,0 +1,13 @@
+diff --git a/src/cart/src/cartstore/ValkeyCartStore.cs b/src/cart/src/cartstore/ValkeyCartStore.cs
+index 1f4b903..dec5c8b 100644
+--- a/src/cart/src/cartstore/ValkeyCartStore.cs
++++ b/src/cart/src/cartstore/ValkeyCartStore.cs
+@@ -152,7 +152,7 @@ public class ValkeyCartStore : ICartStore
+             {
+                 cart = Oteldemo.Cart.Parser.ParseFrom((byte[])value);
+                 var existingItem = cart.Items.SingleOrDefault(i => i.ProductId == productId);
+-                if (existingItem == null)
++                if (!(existingItem == null))
+                 {
+                     cart.Items.Add(new Oteldemo.CartItem { ProductId = productId, Quantity = quantity });
+                 }

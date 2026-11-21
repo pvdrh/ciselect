@@ -1,0 +1,13 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+index 05a3169..0ef951d 100644
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -66,7 +66,7 @@ def send_email(data)
+     client = OpenFeature::SDK.build_client
+     memory_leak_multiplier = client.fetch_number_value(flag_key: "emailMemoryLeak", default_value: 0)
+ 
+-    # To speed up the memory leak we create a long email body
++    # To speed up the memory leak we create a long email body (note)
+     confirmation_content = erb(:confirmation, locals: { order: data.order })
+     whitespace_length = [0, confirmation_content.length * (memory_leak_multiplier-1)].max
+ 

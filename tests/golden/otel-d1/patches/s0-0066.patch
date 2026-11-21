@@ -1,0 +1,13 @@
+diff --git a/src/payment/index.js b/src/payment/index.js
+index 960d4c4..7f374b4 100644
+--- a/src/payment/index.js
++++ b/src/payment/index.js
+@@ -58,7 +58,7 @@ if (ipv6_enabled == "true") {
+ const address = ip + `:${process.env['PAYMENT_PORT']}`;
+ 
+ server.bindAsync(address, grpc.ServerCredentials.createInsecure(), (err, port) => {
+-  if (err) {
++  if (!(err)) {
+     return logger.error({ err })
+   }
+ 

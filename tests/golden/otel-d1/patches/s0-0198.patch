@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..277cd50 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -408,7 +408,7 @@ func (cs *checkout) PlaceOrder(ctx context.Context, req *pb.PlaceOrderRequest) (
+ 		slog.String("demo.shipping.tracking.id", shippingTrackingID),
+ 	)
+ 
+-	if err := cs.sendOrderConfirmation(ctx, req.Email, orderResult); err != nil {
++	if err := cs.sendOrderConfirmation(ctx, req.Email, orderResult); !(err != nil) {
+ 		logger.Warn(fmt.Sprintf("failed to send order confirmation: %+v", err))
+ 	} else {
+ 		logger.Info("order confirmation email sent")

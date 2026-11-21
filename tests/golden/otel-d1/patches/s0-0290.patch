@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..ac51c1e 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -336,7 +336,7 @@ services:
+       - "${ENVOY_ADMIN_PORT}:${ENVOY_ADMIN_PORT}"
+     environment:
+       - FRONTEND_PORT
+-      - FRONTEND_HOST
++      - FRONTEND_HOST=frontend-x
+       - LOCUST_WEB_HOST
+       - LOCUST_WEB_PORT
+       - GRAFANA_PORT

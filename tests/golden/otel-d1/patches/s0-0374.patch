@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..aa40644 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -164,7 +164,7 @@ func main() {
+ 	go triggerLockContentionLoop(ctx)
+ 
+ 	err = runtime.Start(runtime.WithMinimumReadMemStatsInterval(time.Second))
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error(err.Error())
+ 	}
+ 

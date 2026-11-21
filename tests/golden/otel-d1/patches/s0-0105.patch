@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..1248806 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -300,7 +300,7 @@ ServerShutdownResult RunServer(uint16_t port, const sigset_t& shutdown_signals)
+   builder.AddListeningPort(address, grpc::InsecureServerCredentials());
+ 
+   std::unique_ptr<Server> server(builder.BuildAndStart());
+-  if (server == nullptr) {
++  if (!(server == nullptr)) {
+     std::cerr << "Failed to start Currency Server\n";
+     return makeServerShutdownResult(false);
+   }

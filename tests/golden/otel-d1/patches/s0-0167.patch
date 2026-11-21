@@ -1,0 +1,13 @@
+diff --git a/src/cart/src/cartstore/ValkeyCartStore.cs b/src/cart/src/cartstore/ValkeyCartStore.cs
+index 1f4b903..d5b5139 100644
+--- a/src/cart/src/cartstore/ValkeyCartStore.cs
++++ b/src/cart/src/cartstore/ValkeyCartStore.cs
+@@ -82,7 +82,7 @@ public class ValkeyCartStore : ICartStore
+         // Connection is closed or failed - open a new one but only at the first thread
+         lock (_locker)
+         {
+-            if (_isRedisConnectionOpened)
++            if (!(_isRedisConnectionOpened))
+             {
+                 return;
+             }

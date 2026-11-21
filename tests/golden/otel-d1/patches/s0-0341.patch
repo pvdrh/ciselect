@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..aff5524 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -339,7 +339,7 @@ int main(int argc, char **argv) {
+   }
+ 
+   const int signal_mask_error = pthread_sigmask(SIG_BLOCK, &shutdown_signals, nullptr);
+-  if (signal_mask_error != 0) {
++  if (!(signal_mask_error != 0)) {
+     std::cerr << "Failed to block shutdown signals: " << std::strerror(signal_mask_error) << "\n";
+     return 1;
+   }

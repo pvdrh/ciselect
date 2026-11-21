@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..0ed681f 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -475,7 +475,7 @@ func mustCreateClient(svcAddr string) *grpc.ClientConn {
+ 		grpc.WithTransportCredentials(insecure.NewCredentials()),
+ 		grpc.WithStatsHandler(otelgrpc.NewClientHandler()),
+ 	)
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error(fmt.Sprintf("could not connect to %s service, err: %+v", svcAddr, err))
+ 	}
+ 

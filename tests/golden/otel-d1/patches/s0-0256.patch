@@ -1,0 +1,13 @@
+diff --git a/src/recommendation/recommendation_server.py b/src/recommendation/recommendation_server.py
+index 98594e7..55561ee 100644
+--- a/src/recommendation/recommendation_server.py
++++ b/src/recommendation/recommendation_server.py
+@@ -77,7 +77,7 @@ def get_product_list(request_product_ids):
+         # Feature flag scenario - Cache Leak
+         if check_feature_flag("recommendationCacheFailure"):
+             span.set_attribute("demo.feature_flag.recommendation_cache", True)
+-            if random.random() < 0.5 or first_run:
++            if not (random.random() < 0.5 or first_run):
+                 first_run = False
+                 span.set_attribute("demo.recommendation.cache_hit", False)
+                 logger.info("get_product_list: cache miss")

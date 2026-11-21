@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..a9c2caf 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -173,7 +173,7 @@ func main() {
+ 
+ 	mp := initMeterProvider()
+ 	defer func() {
+-		if err := mp.Shutdown(context.Background()); err != nil {
++		if err := mp.Shutdown(context.Background()); !(err != nil) {
+ 			logger.Error(fmt.Sprintf("Error shutting down meter provider: %v", err))
+ 		}
+ 	}()

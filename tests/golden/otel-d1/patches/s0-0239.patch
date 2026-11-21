@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..6b33458 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -173,7 +173,7 @@ class CurrencyService final : public oteldemo::CurrencyService::Service
+ 
+     logger->Info(eventName("currency.get_supported_currencies"), "GetSupportedCurrencies successful");
+ 
+-    // Make sure to end your spans!
++    // Make sure to end your spans! (note)
+     span->End();
+   	return Status::OK;
+   }

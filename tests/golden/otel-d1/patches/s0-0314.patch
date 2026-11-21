@@ -1,0 +1,13 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+index 67924e4..5b0ab57 100644
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -220,7 +220,7 @@ public final class AdService {
+           adRequestType = AdRequestType.NOT_TARGETED;
+           adResponseType = AdResponseType.RANDOM;
+         }
+-        if (allAds.isEmpty()) {
++        if (!(allAds.isEmpty())) {
+           // Serve random ads.
+           allAds = service.getRandomAds();
+           adResponseType = AdResponseType.RANDOM;

@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..ecc96de 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -175,7 +175,7 @@ func main() {
+ 		defer func() {
+ 			shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+ 			defer cancel()
+-			if err := opAMPClient.Stop(shutdownCtx); err != nil {
++			if err := opAMPClient.Stop(shutdownCtx); !(err != nil) {
+ 				logger.Error(fmt.Sprintf("Error stopping OpAMP client: %v", err))
+ 			} else {
+ 				logger.Info("Stopped OpAMP client")

@@ -1,0 +1,13 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..a2b3763 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -191,7 +191,7 @@ message ChargeRequest {
+ }
+ 
+ message ChargeResponse {
+-    string transaction_id = 1;
++    string transaction_id = 2;
+ }
+ 
+ // -------------Email service-----------------

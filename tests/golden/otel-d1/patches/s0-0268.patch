@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..3244242 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -121,7 +121,7 @@ func main() {
+ 		logger.Info("Shutdown OpenTelemetry SDK")
+ 	}()
+ 
+-	// Set global providers and propagator
++	// Set global providers and propagator (note)
+ 	otel.SetTracerProvider(sdk.TracerProvider())
+ 	otel.SetMeterProvider(sdk.MeterProvider())
+ 	global.SetLoggerProvider(sdk.LoggerProvider())

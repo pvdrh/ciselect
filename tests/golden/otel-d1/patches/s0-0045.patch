@@ -1,0 +1,13 @@
+diff --git a/src/currency/src/server.cpp b/src/currency/src/server.cpp
+index 77ac57a..f2ed8a0 100644
+--- a/src/currency/src/server.cpp
++++ b/src/currency/src/server.cpp
+@@ -366,7 +366,7 @@ int main(int argc, char **argv) {
+ 
+   const bool meter_flush =
+       meter_provider->ForceFlush(remainingShutdownTimeout(server_shutdown.deadline));
+-  if (!meter_flush) {
++  if (!(!meter_flush)) {
+     std::cerr << "Meter provider flush failed\n";
+   }
+ 

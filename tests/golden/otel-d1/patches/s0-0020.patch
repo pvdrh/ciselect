@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..572e272 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -533,7 +533,7 @@ func (cs *checkout) getUserCart(ctx context.Context, userID string) ([]*pb.CartI
+ }
+ 
+ func (cs *checkout) emptyUserCart(ctx context.Context, userID string) error {
+-	if _, err := cs.cartSvcClient.EmptyCart(ctx, &pb.EmptyCartRequest{UserId: userID}); err != nil {
++	if _, err := cs.cartSvcClient.EmptyCart(ctx, &pb.EmptyCartRequest{UserId: userID}); !(err != nil) {
+ 		return fmt.Errorf("failed to empty user cart during checkout: %+v", err)
+ 	}
+ 	return nil

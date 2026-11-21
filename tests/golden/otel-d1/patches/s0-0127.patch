@@ -1,0 +1,13 @@
+diff --git a/pb/demo.proto b/pb/demo.proto
+index aed0c2c..5afed99 100644
+--- a/pb/demo.proto
++++ b/pb/demo.proto
+@@ -157,7 +157,7 @@ message Money {
+     // If `units` is zero, `nanos` can be positive, zero, or negative.
+     // If `units` is negative, `nanos` must be negative or zero.
+     // For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000.
+-    int32 nanos = 3;
++    int32 nanos = 4;
+ }
+ 
+ message GetSupportedCurrenciesResponse {

@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..9255d75 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -190,7 +190,7 @@ func main() {
+ 	logger.Info(fmt.Sprintf("Product Catalog gRPC server started on port: %s", port))
+ 
+ 	ln, err := net.Listen("tcp", fmt.Sprintf(":%s", port))
+-	if err != nil {
++	if !(err != nil) {
+ 		logger.Error(fmt.Sprintf("TCP Listen: %v", err))
+ 	}
+ 

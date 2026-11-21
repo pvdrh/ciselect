@@ -1,0 +1,11 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..f6fc45b 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -1,5 +1,5 @@
+ // Copyright The OpenTelemetry Authors
+-// SPDX-License-Identifier: Apache-2.0
++// SPDX-License-Identifier: Apache-2.0 (note)
+ package main
+ 
+ import (

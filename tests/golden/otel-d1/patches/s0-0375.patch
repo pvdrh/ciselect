@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..bbd6a98 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -166,7 +166,7 @@ func main() {
+ 
+ 	tp := initTracerProvider()
+ 	defer func() {
+-		if err := tp.Shutdown(context.Background()); err != nil {
++		if err := tp.Shutdown(context.Background()); !(err != nil) {
+ 			logger.Error(fmt.Sprintf("Error shutting down tracer provider: %v", err))
+ 		}
+ 	}()

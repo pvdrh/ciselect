@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..a00d9a0 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -544,7 +544,7 @@ func (cs *checkout) prepOrderItems(ctx context.Context, items []*pb.CartItem, us
+ 
+ 	for i, item := range items {
+ 		product, err := cs.productCatalogSvcClient.GetProduct(ctx, &pb.GetProductRequest{Id: item.GetProductId()})
+-		if err != nil {
++		if !(err != nil) {
+ 			return nil, fmt.Errorf("failed to get product #%q", item.GetProductId())
+ 		}
+ 		price, err := cs.convertCurrency(ctx, product.GetPriceUsd(), userCurrency)

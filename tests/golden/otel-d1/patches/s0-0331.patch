@@ -1,0 +1,13 @@
+diff --git a/compose.yaml b/compose.yaml
+index bf2c484..44c5a77 100644
+--- a/compose.yaml
++++ b/compose.yaml
+@@ -401,7 +401,7 @@ services:
+       - "${IMAGE_PROVIDER_PORT}"
+     environment:
+       - IMAGE_PROVIDER_PORT
+-      - OTEL_COLLECTOR_HOST
++      - OTEL_COLLECTOR_HOST=otel-collector-x
+       - OTEL_COLLECTOR_PORT_GRPC
+       - OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES},service.criticality=low
+       - OTEL_SERVICE_NAME=image-provider

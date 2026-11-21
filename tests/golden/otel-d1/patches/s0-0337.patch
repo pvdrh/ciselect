@@ -1,0 +1,13 @@
+diff --git a/src/product-catalog/main.go b/src/product-catalog/main.go
+index f3bc057..497d97d 100644
+--- a/src/product-catalog/main.go
++++ b/src/product-catalog/main.go
+@@ -211,7 +211,7 @@ func main() {
+ 	defer cancel()
+ 
+ 	go func() {
+-		if err := srv.Serve(ln); err != nil {
++		if err := srv.Serve(ln); !(err != nil) {
+ 			logger.Error(fmt.Sprintf("Failed to serve gRPC server, err: %v", err))
+ 		}
+ 	}()

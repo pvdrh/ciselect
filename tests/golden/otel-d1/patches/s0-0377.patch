@@ -1,0 +1,10 @@
+diff --git a/src/email/email_server.rb b/src/email/email_server.rb
+index 05a3169..9d7dee4 100644
+--- a/src/email/email_server.rb
++++ b/src/email/email_server.rb
+@@ -1,4 +1,4 @@
+-# Copyright The OpenTelemetry Authors
++# Copyright The OpenTelemetry Authors (note)
+ # SPDX-License-Identifier: Apache-2.0
+ 
+ require "ostruct"

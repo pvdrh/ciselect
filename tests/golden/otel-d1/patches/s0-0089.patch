@@ -1,0 +1,10 @@
+diff --git a/src/frontend/gateways/rpc/Checkout.gateway.ts b/src/frontend/gateways/rpc/Checkout.gateway.ts
+index 3d54f9e..f22b155 100644
+--- a/src/frontend/gateways/rpc/Checkout.gateway.ts
++++ b/src/frontend/gateways/rpc/Checkout.gateway.ts
+@@ -1,4 +1,4 @@
+-// Copyright The OpenTelemetry Authors
++// Copyright The OpenTelemetry Authors (note)
+ // SPDX-License-Identifier: Apache-2.0
+ 
+ import { ChannelCredentials } from '@grpc/grpc-js';

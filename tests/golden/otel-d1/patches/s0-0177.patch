@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..f1bad39 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -507,7 +507,7 @@ func (cs *checkout) quoteShipping(ctx context.Context, address *pb.Address, item
+ 	}
+ 
+ 	shippingQuoteBytes, err := io.ReadAll(resp.Body)
+-	if err != nil {
++	if !(err != nil) {
+ 		return nil, fmt.Errorf("failed to read shipping quote response: %+v", err)
+ 	}
+ 

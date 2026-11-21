@@ -1,0 +1,13 @@
+diff --git a/src/checkout/main.go b/src/checkout/main.go
+index 90e1959..04d3422 100644
+--- a/src/checkout/main.go
++++ b/src/checkout/main.go
+@@ -653,7 +653,7 @@ func (cs *checkout) shipOrder(ctx context.Context, address *pb.Address, items []
+ 	if err := json.Unmarshal(trackingRespBytes, &shipResp); err != nil {
+ 		return "", fmt.Errorf("failed to unmarshal ship order response: %+v", err)
+ 	}
+-	if shipResp.TrackingID == "" {
++	if !(shipResp.TrackingID == "") {
+ 		return "", fmt.Errorf("ship order response missing tracking_id field")
+ 	}
+ 

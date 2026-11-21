@@ -1,0 +1,13 @@
+diff --git a/src/ad/src/main/java/oteldemo/AdService.java b/src/ad/src/main/java/oteldemo/AdService.java
+index 67924e4..e4cee05 100644
+--- a/src/ad/src/main/java/oteldemo/AdService.java
++++ b/src/ad/src/main/java/oteldemo/AdService.java
+@@ -235,7 +235,7 @@ public final class AdService {
+                 adRequestTypeKey, adRequestType.name(), adResponseTypeKey, adResponseType.name()));
+ 
+         // Throw 1/10 of the time to simulate a failure when the feature flag is enabled
+-        if (ffClient.getBooleanValue(AD_FAILURE, false, evaluationContext) && random.nextInt(10) == 0) {
++        if (!(ffClient.getBooleanValue(AD_FAILURE, false, evaluationContext) && random.nextInt(10) == 0)) {
+           throw new StatusRuntimeException(Status.UNAVAILABLE);
+         }
+ 
