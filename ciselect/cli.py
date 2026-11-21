@@ -42,6 +42,9 @@ def _emit(o, fmt, out):
     if fmt == "json":
         return
     kv = outputs(o)
+    for k, v in kv.items():  # xuống dòng trong giá trị sẽ chèn thêm khoá vào $GITHUB_OUTPUT / dotenv
+        if "\n" in v or "\r" in v:
+            raise C.ConfigError(f"giá trị output chứa ký tự xuống dòng: {k}")
     if fmt == "github":
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
             f.write("".join(f"{k}={v}\n" for k, v in kv.items()))

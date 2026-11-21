@@ -123,3 +123,17 @@ def test_formats(repo, capsys, tmp_path, monkeypatch):
     main(["select", "--repo", str(repo), "--base", base, "--head", head, "--format", "dotenv", "--out", str(env)])
     assert "CISELECT_E2E=true" in env.read_text() and "TESTS" not in env.read_text()  # dotenv của GitLab ≤ 5 KB
     assert (tmp_path / "ciselect-tests.txt").read_text() == "a.js\nc.js\n"
+
+
+@pytest.mark.parametrize("fmt", ["github", "dotenv"])
+def test_newline_in_service_name_is_error(repo, capsys, tmp_path, monkeypatch, fmt):
+    head = repo.commit({"src/web/x.py": "1", "e2e/a.js": ""})
+    f = tmp_path / "c.yml"
+    f.write_text(CFG.replace("web:", '"we\\nb=1":').replace("[web]", '["we\\nb=1"]'), encoding="utf-8")
+    gh = tmp_path / "gh"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(gh))
+    out = tmp_path / "o.env"
+    rc = main(["select", "--repo", str(repo), "--base", ZERO, "--head", head, "--config-file", str(f),
+               "--format", fmt, "--out", str(out)])
+    assert rc == 2 and "xuống dòng" in capsys.readouterr().err
+    assert not gh.exists() and not out.exists() and not (tmp_path / "ciselect-tests.txt").exists()

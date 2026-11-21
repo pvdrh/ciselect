@@ -26,6 +26,7 @@ def test_minimal_ok():
     (BASE.replace('glob: "e2e/*.js", ', ""), "đúng một trong glob, list"),
     (BASE.replace("mode: b1", "mode: b2"), "cần graph"),
     (BASE.replace("e2e/a.js:", "e2e/a b.js:"), "dấu cách hoặc dấu phẩy"),
+    (BASE.replace("e2e/a.js:", '"a\\nb":'), "dấu cách hoặc dấu phẩy"),
     (BASE + "graph: {k8s: k/, edges: []}\n", "đúng một trong"),
     (BASE + "b2: {direction: up}\n", "direction"),
     ("version: 1\nmode: b1\nservices: {a: x/, b: x/}\ntests: {list: [t]}\n", "trùng tiền tố"),

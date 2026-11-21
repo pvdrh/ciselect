@@ -79,7 +79,7 @@ def load(text):
     if bad := [s for s in used if s not in services]:
         raise ConfigError(f"service lạ: {bad[0]}")
     ids = list(t.get("list") or []) + list(touches)
-    if bad := [i for i in ids if " " in i or "," in i]:
+    if bad := [i for i in ids if "," in i or any(c.isspace() for c in i)]:
         raise ConfigError(f"ID test có dấu cách hoặc dấu phẩy: {bad[0]}")
     g = raw.get("graph")
     if g is not None:
