@@ -154,13 +154,19 @@ Bốn nguồn đồ thị, luôn đọc ở commit base:
 
 Tên nút phải trùng tên service. Nút không có trong `services` bị bỏ qua.
 
+Giới hạn: với `b2`, nếu đồ thị đọc được nhưng không có nút cho service bị đổi, lựa chọn âm thầm thu hẹp như `b1`. Ví dụ manifest đã chuyển vào thư mục con mà `k8s` không đọc, hay service không có cạnh nào. Công cụ trong luận văn cũng hành xử như vậy. `ciselect check` báo service thiếu trong đồ thị là lỗi, nên hãy chạy nó trong CI:
+
+```
+ciselect check
+```
+
 Cấu hình đầy đủ của hai repo thật nằm ở `examples/otel-demo/.ciselect.yml` và `examples/bank-of-anthos/.ciselect.yml`. Cách lập `touches` cho Bank of Anthos ghi trong `examples/bank-of-anthos/mapping.md`.
 
 ## Hành vi an toàn
 
 Cấu hình và đồ thị đọc ở commit base. Danh sách test lấy theo `glob` của cấu hình base nhưng áp lên cây ở commit head.
 
-Đồ thị chỉ được đọc khi cần, tức khi `mode: b2` và diff nằm trong phạm vi. Tệp `compose_env` chỉ được đọc khi diff chạm tới nó. Nhờ vậy, đổi tên tệp compose không làm PR sửa cấu hình sau đó bị đỏ.
+Đồ thị chỉ được đọc khi cần, tức khi `mode: b2` và diff nằm trong phạm vi và không chỉ là tài liệu. Tệp `compose_env` chỉ được đọc khi diff chạm tới nó. Nhờ vậy, đổi tên tệp compose không làm PR sửa cấu hình sau đó bị đỏ.
 
 | Tình huống | Kết quả | `reason` |
 |---|---|---|
@@ -180,12 +186,12 @@ Cấu hình và đồ thị đọc ở commit base. Danh sách test lấy theo `
 | sửa hợp đồng mà thiếu mã sinh tương ứng | B0 | `proto_without_stub` |
 | vượt `max_lines` | B0 | `too_large` |
 | thay đổi không quy được về service nào, ví dụ chỉ đổi quyền tệp `compose_env` | B0 | `no_service` |
-| `mode: b2`, diff trong phạm vi mà đồ thị không đọc được ở base | thoát mã 2 | |
+| `mode: b2`, diff trong phạm vi và không chỉ là tài liệu, mà đồ thị không đọc được ở base | thoát mã 2 | |
 | giá trị output chứa ký tự xuống dòng, với định dạng `github` hay `dotenv` | thoát mã 2 | |
 
 B0 là build mọi service trong `services` và chạy mọi test.
 
-Đổi tên hay chuyển thư mục test cần hai PR, vì `glob` của cấu hình base được áp lên cây ở head. PR làm cả hai việc cùng lúc không còn test nào khớp và thoát mã 2. PR đầu chỉ sửa `tests` để khớp cả chỗ cũ lẫn chỗ mới, ví dụ thêm mẫu mới vào `glob`. Nếu chỗ mới nằm ngoài `root` thì hạ `root` về thư mục cha chung. ID test tính từ `root`, nên sửa khoá trong `touches` theo. PR sau mới chuyển tệp.
+Đổi tên hay chuyển thư mục test cần hai PR, vì `glob` của cấu hình base được áp lên cây ở head. PR làm cả hai việc cùng lúc không còn test nào khớp và thoát mã 2. PR đầu chỉ sửa `tests` để khớp cả chỗ cũ lẫn chỗ mới, ví dụ thêm mẫu mới vào `glob`. Nếu chỗ mới nằm ngoài `root` thì hạ `root` về thư mục cha chung. ID test tính từ `root`, nên PR sau đổi tên các khoá trong `touches` theo chỗ mới, rồi mới chuyển tệp.
 
 Thư mục test thường nằm ngoài mọi service. Khi đó PR thêm hay sửa một spec chạm tệp ngoài phạm vi và rơi về B0. Vì vậy luật "test chưa khai trong `touches` là `*`" có tác dụng ở các PR sau. Một spec đã merge mà chưa ai thêm vào `touches` vẫn chạy với mọi thay đổi, thay vì bị bỏ quên.
 

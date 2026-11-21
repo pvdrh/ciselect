@@ -404,7 +404,7 @@ ciselect select --base <sha>^1 --head <sha> --config-file .ciselect.yml
 
 Cần `--config-file`, vì các commit cũ chưa có `.ciselect.yml`. Không có cờ này thì lệnh không tìm thấy cấu hình ở base lẫn head và thoát mã 2. Cờ này đọc tệp trên đĩa và bỏ qua luật đọc cấu hình ở base.
 
-Đồ thị của `b2` và tệp `compose_env` vẫn đọc ở commit base cũ. Danh sách test vẫn lấy từ cây của commit head cũ. Nếu lúc đó nguồn đồ thị hay thư mục test chưa tồn tại, lệnh thoát mã 2. Khi đó chọn commit mới hơn. Nếu buộc phải dùng commit đó thì thêm `--mode b1` và ghi lại.
+Đồ thị của `b2` và tệp `compose_env` vẫn đọc ở commit base cũ. Danh sách test vẫn lấy từ cây của commit head cũ. Nếu lúc đó thư mục test chưa tồn tại, hay mode là `b2` và thay đổi nằm trong phạm vi mà nguồn đồ thị chưa tồn tại, lệnh thoát mã 2. Thiếu tệp `compose_env` không bao giờ thoát mã 2, lệnh rơi về an toàn. Khi đó chọn commit mới hơn. Nếu buộc phải dùng commit đó thì thêm `--mode b1` và ghi lại.
 
 Đọc kết quả theo `reason`:
 

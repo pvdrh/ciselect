@@ -66,6 +66,8 @@ def _load(text):
     svc = raw.get("services")
     if not isinstance(svc, dict) or not svc:
         raise ConfigError("services phải là mapping tên → tiền tố, không rỗng")
+    if bad := [n for n in svc if not isinstance(n, str)]:
+        raise ConfigError(f"tên service phải là chuỗi, gặp {bad[0]!r}; đặt trong dấu nháy nếu YAML hiểu thành số hay true/false")
     services = {n: list(_tup(p or [])) for n, p in svc.items()}
     seen = {}
     for n, ps in services.items():
@@ -82,8 +84,8 @@ def _load(text):
     _keys(t, {"root", "glob", "list", "touches"}, "tests.")
     if ("glob" in t) == ("list" in t):
         raise ConfigError("tests cần đúng một trong glob, list")
-    if t.get("root") and not t["root"].endswith("/"):
-        raise ConfigError(f"tests.root phải kết thúc bằng /: {t['root']}")
+    if "root" in t and not (isinstance(t["root"], str) and t["root"].endswith("/")):
+        raise ConfigError(f"tests.root phải kết thúc bằng / (chuỗi không rỗng), hoặc bỏ khoá này: {t['root']!r}")
     touches = {i: "*" if v == "*" else set(_tup(v)) for i, v in (t.get("touches") or {}).items()}
     used = [f["service"] for f in files.values()] + [s for v in touches.values() if v != "*" for s in v]
     if bad := [s for s in used if s not in services]:

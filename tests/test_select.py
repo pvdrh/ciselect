@@ -44,6 +44,12 @@ def test_non_ascii_paths(repo, capsys):  # git mặc định quotePath=true: tê
     assert run(capsys, "--repo", str(repo), "--base", head, "--head", head2)[1]["service"] == "web"
 
 
+def test_root_null_at_base_is_config_invalid_base(repo, capsys):
+    base = repo.commit({".ciselect.yml": CFG.replace("root: e2e/", "root: null"), "src/web/x.py": "1", "e2e/a.js": ""})
+    head = repo.commit({".ciselect.yml": CFG})
+    assert run(capsys, "--repo", str(repo), "--base", base, "--head", head)[1]["reason"] == "config_invalid_base"
+
+
 def test_invalid_config_at_base_is_b0_when_head_valid(repo, capsys):
     base = repo.commit({".ciselect.yml": CFG + "khoa_la: 1\n", "src/web/x.py": "1", "e2e/a.js": ""})
     head = repo.commit({".ciselect.yml": CFG})

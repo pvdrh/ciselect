@@ -31,6 +31,11 @@ def test_minimal_ok():
     (BASE + "b2: {direction: up}\n", "direction"),
     ("version: 1\nmode: b1\nservices: {a: x/, b: x/}\ntests: {list: [t]}\n", "trùng tiền tố"),
     (BASE.replace('glob: "e2e/*.js"', 'root: e2e, glob: "*.js"'), "tests.root phải kết thúc bằng /"),
+    (BASE.replace('glob: "e2e/*.js"', 'root: null, glob: "*.js"'), "tests.root"),
+    (BASE.replace('glob: "e2e/*.js"', 'root: 0, glob: "*.js"'), "tests.root"),
+    (BASE.replace('glob: "e2e/*.js"', 'root: false, glob: "*.js"'), "tests.root"),
+    (BASE.replace("{web:", "{5:"), "tên service"),
+    (BASE.replace("{web:", "{on:"), "tên service"),
 ])
 def test_errors(text, msg):
     with pytest.raises(ConfigError, match=msg):
