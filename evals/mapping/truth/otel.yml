@@ -1,0 +1,293 @@
+# Sinh bằng tool/pack/otel_config.py của repo luận văn từ release/model (OTel Demo 3.1.0)
+version: 1
+mode: b2
+services:
+  ad: []
+  cart: []
+  checkout: []
+  currency: []
+  email: []
+  frontend: []
+  frontend-proxy: []
+  image-provider: []
+  load-generator: []
+  payment: []
+  product-catalog: []
+  quote: []
+  recommendation: []
+  shipping: []
+docs:
+- '*.md'
+- .chloggen/*
+- .lychee.toml
+files:
+  src/ad/src/main/java/oteldemo/AdService.java:
+    service: ad
+    generated: false
+  src/cart/src/cartstore/ValkeyCartStore.cs:
+    service: cart
+    generated: false
+  src/cart/src/services/CartService.cs:
+    service: cart
+    generated: false
+  src/checkout/genproto/oteldemo/demo.pb.go:
+    service: checkout
+    generated: true
+  src/checkout/main.go:
+    service: checkout
+    generated: false
+  src/currency/build/generated/proto/demo.grpc.pb.h:
+    service: currency
+    generated: true
+  src/currency/build/generated/proto/demo.pb.cc:
+    service: currency
+    generated: true
+  src/currency/build/generated/proto/demo.pb.h:
+    service: currency
+    generated: true
+  src/currency/build/generated/proto/grpc/health/v1/health.grpc.pb.h:
+    service: currency
+    generated: true
+  src/currency/src/server.cpp:
+    service: currency
+    generated: false
+  src/email/email_server.rb:
+    service: email
+    generated: false
+  src/frontend/gateways/http/Shipping.gateway.ts:
+    service: frontend
+    generated: false
+  src/frontend/gateways/rpc/Cart.gateway.ts:
+    service: frontend
+    generated: false
+  src/frontend/gateways/rpc/Checkout.gateway.ts:
+    service: frontend
+    generated: false
+  src/frontend/gateways/rpc/ProductCatalog.gateway.ts:
+    service: frontend
+    generated: false
+  src/frontend/gateways/rpc/Recommendations.gateway.ts:
+    service: frontend
+    generated: false
+  src/load-generator/locustfile.py:
+    service: load-generator
+    generated: false
+  src/payment/charge.js:
+    service: payment
+    generated: false
+  src/payment/index.js:
+    service: payment
+    generated: false
+  src/product-catalog/genproto/oteldemo/demo.pb.go:
+    service: product-catalog
+    generated: true
+  src/product-catalog/main.go:
+    service: product-catalog
+    generated: false
+  src/quote/app/routes.php:
+    service: quote
+    generated: false
+  src/recommendation/demo_pb2.py:
+    service: recommendation
+    generated: true
+  src/recommendation/recommendation_server.py:
+    service: recommendation
+    generated: false
+  src/shipping/src/shipping_service.rs:
+    service: shipping
+    generated: false
+  src/shipping/src/shipping_service/quote.rs:
+    service: shipping
+    generated: false
+  src/shipping/src/shipping_service/shipping_types.rs:
+    service: shipping
+    generated: false
+contracts:
+- pb/demo.proto
+compose_env: compose.yaml
+tests:
+  list:
+  - test_collector::test_collector_healthy
+  - test_logs::test_service_has_logs[ad]
+  - test_logs::test_service_has_logs[cart]
+  - test_logs::test_service_has_logs[checkout]
+  - test_logs::test_service_has_logs[currency]
+  - test_logs::test_service_has_logs[email]
+  - test_logs::test_service_has_logs[frontend-proxy]
+  - test_logs::test_service_has_logs[frontend]
+  - test_logs::test_service_has_logs[load-generator]
+  - test_logs::test_service_has_logs[payment]
+  - test_logs::test_service_has_logs[product-catalog]
+  - test_logs::test_service_has_logs[quote]
+  - test_logs::test_service_has_logs[recommendation]
+  - test_logs::test_service_has_logs[shipping]
+  - test_metrics::test_service_has_metrics[ad]
+  - test_metrics::test_service_has_metrics[cart]
+  - test_metrics::test_service_has_metrics[checkout]
+  - test_metrics::test_service_has_metrics[currency]
+  - test_metrics::test_service_has_metrics[email]
+  - test_metrics::test_service_has_metrics[frontend-proxy]
+  - test_metrics::test_service_has_metrics[frontend]
+  - test_metrics::test_service_has_metrics[image-provider]
+  - test_metrics::test_service_has_metrics[load-generator]
+  - test_metrics::test_service_has_metrics[payment]
+  - test_metrics::test_service_has_metrics[product-catalog]
+  - test_metrics::test_service_has_metrics[quote]
+  - test_metrics::test_service_has_metrics[recommendation]
+  - test_metrics::test_service_has_metrics[shipping]
+  - test_traces::test_service_has_traces[ad]
+  - test_traces::test_service_has_traces[cart]
+  - test_traces::test_service_has_traces[checkout]
+  - test_traces::test_service_has_traces[currency]
+  - test_traces::test_service_has_traces[email]
+  - test_traces::test_service_has_traces[frontend-proxy]
+  - test_traces::test_service_has_traces[frontend]
+  - test_traces::test_service_has_traces[image-provider]
+  - test_traces::test_service_has_traces[load-generator]
+  - test_traces::test_service_has_traces[payment]
+  - test_traces::test_service_has_traces[product-catalog]
+  - test_traces::test_service_has_traces[quote]
+  - test_traces::test_service_has_traces[recommendation]
+  - test_traces::test_service_has_traces[shipping]
+  - test_traces_edges::test_service_edge_exists[checkout->cart]
+  - test_traces_edges::test_service_edge_exists[checkout->currency]
+  - test_traces_edges::test_service_edge_exists[checkout->email]
+  - test_traces_edges::test_service_edge_exists[checkout->payment]
+  - test_traces_edges::test_service_edge_exists[checkout->product-catalog]
+  - test_traces_edges::test_service_edge_exists[checkout->shipping]
+  - test_traces_edges::test_service_edge_exists[frontend->ad]
+  - test_traces_edges::test_service_edge_exists[frontend->cart]
+  - test_traces_edges::test_service_edge_exists[frontend->checkout]
+  - test_traces_edges::test_service_edge_exists[frontend->product-catalog]
+  - test_traces_edges::test_service_edge_exists[frontend->recommendation]
+  - test_traces_edges::test_service_edge_exists[recommendation->product-catalog]
+  - test_traces_edges::test_service_edge_exists[shipping->quote]
+  touches:
+    test_collector::test_collector_healthy: '*'
+    test_logs::test_service_has_logs[ad]:
+    - ad
+    test_logs::test_service_has_logs[cart]:
+    - cart
+    test_logs::test_service_has_logs[checkout]:
+    - checkout
+    test_logs::test_service_has_logs[currency]:
+    - currency
+    test_logs::test_service_has_logs[email]:
+    - email
+    test_logs::test_service_has_logs[frontend-proxy]:
+    - frontend-proxy
+    test_logs::test_service_has_logs[frontend]:
+    - frontend
+    test_logs::test_service_has_logs[load-generator]:
+    - load-generator
+    test_logs::test_service_has_logs[payment]:
+    - payment
+    test_logs::test_service_has_logs[product-catalog]:
+    - product-catalog
+    test_logs::test_service_has_logs[quote]:
+    - quote
+    test_logs::test_service_has_logs[recommendation]:
+    - recommendation
+    test_logs::test_service_has_logs[shipping]:
+    - shipping
+    test_metrics::test_service_has_metrics[ad]:
+    - ad
+    test_metrics::test_service_has_metrics[cart]:
+    - cart
+    test_metrics::test_service_has_metrics[checkout]:
+    - checkout
+    test_metrics::test_service_has_metrics[currency]:
+    - currency
+    test_metrics::test_service_has_metrics[email]:
+    - email
+    test_metrics::test_service_has_metrics[frontend-proxy]:
+    - frontend-proxy
+    test_metrics::test_service_has_metrics[frontend]:
+    - frontend
+    test_metrics::test_service_has_metrics[image-provider]:
+    - image-provider
+    test_metrics::test_service_has_metrics[load-generator]:
+    - load-generator
+    test_metrics::test_service_has_metrics[payment]:
+    - payment
+    test_metrics::test_service_has_metrics[product-catalog]:
+    - product-catalog
+    test_metrics::test_service_has_metrics[quote]:
+    - quote
+    test_metrics::test_service_has_metrics[recommendation]:
+    - recommendation
+    test_metrics::test_service_has_metrics[shipping]:
+    - shipping
+    test_traces::test_service_has_traces[ad]:
+    - ad
+    test_traces::test_service_has_traces[cart]:
+    - cart
+    test_traces::test_service_has_traces[checkout]:
+    - checkout
+    test_traces::test_service_has_traces[currency]:
+    - currency
+    test_traces::test_service_has_traces[email]:
+    - email
+    test_traces::test_service_has_traces[frontend-proxy]:
+    - frontend-proxy
+    test_traces::test_service_has_traces[frontend]:
+    - frontend
+    test_traces::test_service_has_traces[image-provider]:
+    - image-provider
+    test_traces::test_service_has_traces[load-generator]:
+    - load-generator
+    test_traces::test_service_has_traces[payment]:
+    - payment
+    test_traces::test_service_has_traces[product-catalog]:
+    - product-catalog
+    test_traces::test_service_has_traces[quote]:
+    - quote
+    test_traces::test_service_has_traces[recommendation]:
+    - recommendation
+    test_traces::test_service_has_traces[shipping]:
+    - shipping
+    test_traces_edges::test_service_edge_exists[checkout->cart]:
+    - cart
+    - checkout
+    test_traces_edges::test_service_edge_exists[checkout->currency]:
+    - checkout
+    - currency
+    test_traces_edges::test_service_edge_exists[checkout->email]:
+    - checkout
+    - email
+    test_traces_edges::test_service_edge_exists[checkout->payment]:
+    - checkout
+    - payment
+    test_traces_edges::test_service_edge_exists[checkout->product-catalog]:
+    - checkout
+    - product-catalog
+    test_traces_edges::test_service_edge_exists[checkout->shipping]:
+    - checkout
+    - shipping
+    test_traces_edges::test_service_edge_exists[frontend->ad]:
+    - ad
+    - frontend
+    test_traces_edges::test_service_edge_exists[frontend->cart]:
+    - cart
+    - frontend
+    test_traces_edges::test_service_edge_exists[frontend->checkout]:
+    - checkout
+    - frontend
+    test_traces_edges::test_service_edge_exists[frontend->product-catalog]:
+    - frontend
+    - product-catalog
+    test_traces_edges::test_service_edge_exists[frontend->recommendation]:
+    - frontend
+    - recommendation
+    test_traces_edges::test_service_edge_exists[recommendation->product-catalog]:
+    - product-catalog
+    - recommendation
+    test_traces_edges::test_service_edge_exists[shipping->quote]:
+    - quote
+    - shipping
+graph:
+  compose: compose.yaml
+  env_file: .env
+b2:
+  k: 1
+  direction: undirected

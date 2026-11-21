@@ -1,0 +1,29 @@
+# CHƯA DUYỆT: chờ user rà mapping.md (U1) trước khi chạy eval (Task 21).
+# Cấu hình mẫu cho Bank of Anthos (v0.6.11), chuyển từ tool/repos/bank-of-anthos của repo luận văn.
+version: 1
+mode: b2
+services:
+  frontend: [src/frontend/]
+  userservice: [src/accounts/userservice/]
+  contacts: [src/accounts/contacts/]
+  accounts-db: [src/accounts/accounts-db/]
+  balancereader: [src/ledger/balancereader/]
+  ledgerwriter: [src/ledger/ledgerwriter/]
+  transactionhistory: [src/ledger/transactionhistory/]
+  ledger-db: [src/ledger/ledger-db/]
+  loadgenerator: [src/loadgenerator/]
+source_suffixes: [.py, .java, .html, .js, .css, .sql, .sh]
+tests:
+  root: .github/workflows/ui-tests/
+  glob: cypress/integration/*_spec.js
+  touches:
+    cypress/integration/create_spec.js: [frontend, userservice, balancereader, transactionhistory, contacts]
+    cypress/integration/deposit_spec.js: [frontend, userservice, balancereader, transactionhistory, contacts, ledgerwriter]
+    cypress/integration/home_page_spec.js: [frontend]
+    cypress/integration/login_spec.js: [frontend, userservice, balancereader, transactionhistory, contacts]
+    cypress/integration/transfer_spec.js: [frontend, userservice, balancereader, transactionhistory, contacts, ledgerwriter]
+graph:
+  k8s: kubernetes-manifests
+b2:
+  k: 1
+  direction: undirected
