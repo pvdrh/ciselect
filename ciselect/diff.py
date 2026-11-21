@@ -47,7 +47,30 @@ def parse(text):
     return out
 
 
+def _git(repo, *a):
+    return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, encoding="utf-8",
+                          errors="replace", check=True).stdout
+
+
 def changes(repo, base, head):
-    r = subprocess.run(["git", "-C", str(repo), "diff", "--no-renames", "--no-color", "-U0", base, head],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
-    return parse(r.stdout)
+    # quotePath=false: tên tệp có dấu không bị đặt trong ngoặc kép, nếu không parse sập ở split(" b/")
+    return parse(_git(repo, "-c", "core.quotePath=false", "diff", "--no-renames", "--no-color", "-U0", base, head))
+
+
+def show(repo, ref, path):
+    return _git(repo, "show", f"{ref}:{path}")
+
+
+def ls(repo, ref, path="", recursive=False):
+    if recursive:  # pathspec rỗng là lỗi của git, nên bỏ hẳn "-- path" khi liệt kê cả cây
+        return _git(repo, "ls-tree", "-r", "--name-only", ref, *(["--", path] if path else [])).splitlines()
+    return _git(repo, "ls-tree", "--name-only", f"{ref}:{path}").splitlines()
+
+
+def has_commit(repo, ref):
+    return subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{ref}^{{commit}}"],
+                          capture_output=True).returncode == 0
+
+
+def is_shallow(repo):
+    return _git(repo, "rev-parse", "--is-shallow-repository").strip() == "true"

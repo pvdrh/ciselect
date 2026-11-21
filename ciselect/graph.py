@@ -8,11 +8,15 @@ Proto không cho thêm cạnh: mọi service dùng chung pb/demo.proto (b0-notes
 Chạy: python extract.py DEMO_DIR OUT_DIR → OUT_DIR/table.csv (precision/recall so với SERVICE_EDGES scope minimal).
 """
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
 
 import yaml
+
+from .diff import _git, ls, show
 
 
 def load_env(path):
@@ -70,3 +74,39 @@ def k8s_edges(docs):
     return edges
 
 
+class GraphError(Exception):
+    pass
+
+
+def compose_edges(compose_text, env_text):
+    """Như extract_edges của luận văn nhưng nhận nội dung tệp. Chỉ trả cạnh env (B2 dùng cạnh env, C3)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        c, e = Path(tmp, "compose.yaml"), Path(tmp, ".env")
+        c.write_text(compose_text, encoding="utf-8")
+        e.write_text(env_text, encoding="utf-8")
+        return extract_edges(c, e)["env"]
+
+
+def edges_at(repo, ref, g):
+    """Đồ thị ở commit ref (#40: luôn là base)."""
+    if "edges" in g:
+        return {tuple(x) for x in g["edges"]}
+    if "compose" in g:
+        return compose_edges(show(repo, ref, g["compose"]), show(repo, ref, g["env_file"]) if "env_file" in g else "")
+    if "k8s" in g:
+        d = g["k8s"].rstrip("/")
+        return k8s_edges([x for n in ls(repo, ref, d) if n.endswith((".yaml", ".yml"))
+                          for x in yaml.safe_load_all(show(repo, ref, f"{d}/{n}"))])
+    with tempfile.TemporaryDirectory() as tmp:
+        wt = Path(tmp, "wt")
+        _git(repo, "worktree", "add", "-q", "--detach", str(wt), ref)
+        try:
+            r = subprocess.run(g["render"], shell=True, cwd=wt, capture_output=True, text=True, encoding="utf-8")
+        finally:
+            _git(repo, "worktree", "remove", "--force", str(wt))
+    if r.returncode:
+        raise GraphError(f"lệnh render lỗi (mã {r.returncode}): {r.stderr.strip()[:500]}")
+    docs = [x for x in yaml.safe_load_all(r.stdout) if x]
+    if not docs:
+        raise GraphError("lệnh render in rỗng")
+    return k8s_edges(docs)
