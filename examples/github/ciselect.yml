@@ -1,0 +1,77 @@
+# ciselect: chọn service cần build lại và test e2e cần chạy theo diff của PR.
+# Chép vào .github/workflows/, đặt .ciselect.yml ở gốc repo. Điền hai chỗ "Thay bằng" bên dưới.
+name: ciselect
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: commit base để so diff
+        required: true
+      head:
+        description: commit head
+        default: HEAD
+      mode:
+        description: mode của ciselect (để trống thì dùng mode trong cấu hình)
+        default: ""
+  pull_request:
+  merge_group:  # repo dùng merge queue: thiếu trigger này thì required check không được báo
+    types: [checks_requested]
+
+permissions:
+  contents: read
+
+concurrency:  # lượt mới của cùng PR (hay ref) huỷ lượt cũ
+  group: ciselect-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.sel.outputs.build }}
+      e2e: ${{ steps.sel.outputs.e2e }}
+      tests: ${{ steps.sel.outputs.tests }}
+      tests_csv: ${{ steps.sel.outputs.tests_csv }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: sel
+        uses: pvdrh/ciselect@v1
+        with:
+          base: ${{ inputs.base }}
+          head: ${{ inputs.head }}
+          mode: ${{ inputs.mode }}
+
+  build:
+    needs: select
+    if: needs.select.outputs.build != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: ${{ fromJSON(needs.select.outputs.build) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - run: echo "build ${{ matrix.service }}"  # Thay bằng lệnh build của repo, ví dụ docker compose build "${{ matrix.service }}"
+
+  e2e:
+    needs: [select, build]
+    if: needs.select.outputs.e2e == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - run: echo "test ${{ needs.select.outputs.tests_csv }}"  # Thay bằng lệnh test của repo, ví dụ npx cypress run --spec "${{ needs.select.outputs.tests_csv }}"
+
+  gate:  # required check đặt trên job này: job bị bỏ do if báo Success, kể cả khi job nó cần bị lỗi
+    needs: [select, build, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

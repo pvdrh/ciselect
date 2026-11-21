@@ -1,0 +1,31 @@
+name: selftest
+on: [push, pull_request]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash  # act self-hosted trên Windows mặc định PowerShell; trên ubuntu không đổi gì
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {python: ["3.10", "3.12"]}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with: {python-version: "${{ matrix.python }}"}
+      - run: python -m pip install -q -e . pytest && python -m pytest -q
+        env: {PYTHONUTF8: "1"}
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with: {persist-credentials: false}
+      - run: bash tests/fixtures/make_repo.sh "$RUNNER_TEMP/fx"
+      - id: sel
+        uses: ./
+        with: {repo: "${{ runner.temp }}/fx", base: "HEAD~1", head: HEAD}
+      - shell: bash
+        env: {BUILD: "${{ steps.sel.outputs.build }}", E2E: "${{ steps.sel.outputs.e2e }}", T: "${{ steps.sel.outputs.tests_csv }}"}
+        run: test "$BUILD" = '["api"]' && test "$E2E" = true && test "$T" = b.js
