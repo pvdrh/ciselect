@@ -1,0 +1,6 @@
+diff --git a/src/accounts/userservice/__init__.py b/src/accounts/userservice/__init__.py
+index ddd71c00..b8c02fe8 100644
+--- a/src/accounts/userservice/__init__.py
++++ b/src/accounts/userservice/__init__.py
+@@ -13,0 +14 @@
++# ciselect-synth

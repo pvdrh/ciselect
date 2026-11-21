@@ -1,0 +1,6 @@
+diff --git a/src/frontend/Dockerfile b/src/frontend/Dockerfile
+index 0507f80f..43fd7669 100644
+--- a/src/frontend/Dockerfile
++++ b/src/frontend/Dockerfile
+@@ -49,0 +50 @@ CMD gunicorn -b :$PORT --threads 4 --log-config logging.conf --log-level=$LOG_LE
++# ciselect-synth

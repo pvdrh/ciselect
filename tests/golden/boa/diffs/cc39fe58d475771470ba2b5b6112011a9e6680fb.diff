@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/Dockerfile b/src/accounts/contacts/Dockerfile
+index 895c2b2a..67728e48 100644
+--- a/src/accounts/contacts/Dockerfile
++++ b/src/accounts/contacts/Dockerfile
+@@ -16 +16 @@
+-FROM python:3.14.6-slim@sha256:44dd04494ee8f3b538294360e7c4b3acb87c8268e4d0a4828a6500b1eff50061 AS base
++FROM python:3.14.7-slim@sha256:cad9a2c871761c413caa6fdd6441c783451e740a48aaeba60ae62a8b53525ef6 AS base
+diff --git a/src/accounts/userservice/Dockerfile b/src/accounts/userservice/Dockerfile
+index 90b2b9df..ea2686e9 100644
+--- a/src/accounts/userservice/Dockerfile
++++ b/src/accounts/userservice/Dockerfile
+@@ -16 +16 @@
+-FROM python:3.14.6-slim@sha256:44dd04494ee8f3b538294360e7c4b3acb87c8268e4d0a4828a6500b1eff50061 AS base
++FROM python:3.14.7-slim@sha256:cad9a2c871761c413caa6fdd6441c783451e740a48aaeba60ae62a8b53525ef6 AS base
+diff --git a/src/frontend/Dockerfile b/src/frontend/Dockerfile
+index caa5cf48..0507f80f 100644
+--- a/src/frontend/Dockerfile
++++ b/src/frontend/Dockerfile
+@@ -16 +16 @@
+-FROM python:3.14.6-slim@sha256:44dd04494ee8f3b538294360e7c4b3acb87c8268e4d0a4828a6500b1eff50061 AS base
++FROM python:3.14.7-slim@sha256:cad9a2c871761c413caa6fdd6441c783451e740a48aaeba60ae62a8b53525ef6 AS base
+diff --git a/src/loadgenerator/Dockerfile b/src/loadgenerator/Dockerfile
+index 222ab4bf..211e8a1a 100644
+--- a/src/loadgenerator/Dockerfile
++++ b/src/loadgenerator/Dockerfile
+@@ -16 +16 @@
+-FROM python:3.14.6-slim@sha256:44dd04494ee8f3b538294360e7c4b3acb87c8268e4d0a4828a6500b1eff50061 AS base
++FROM python:3.14.7-slim@sha256:cad9a2c871761c413caa6fdd6441c783451e740a48aaeba60ae62a8b53525ef6 AS base

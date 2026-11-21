@@ -1,0 +1,28 @@
+diff --git a/extras/cloudsql/populate-jobs/populate-accounts-db.yaml b/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
+index dffdcf2f..0f4458c5 100644
+--- a/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
++++ b/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
+@@ -261 +261 @@ spec:
+-        image: bash@sha256:fb4ac9e54f174c450081c911885765a60db34a99fdd6b8522953341afc88c006
++        image: bash@sha256:acbac47fb9ea642a211c35013f50481bec20bd23db852c9c2634a4d153e631f1
+diff --git a/extras/cloudsql/populate-jobs/populate-ledger-db.yaml b/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
+index b038f340..96c7994c 100644
+--- a/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
++++ b/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
+@@ -258 +258 @@ spec:
+-        image: bash@sha256:fb4ac9e54f174c450081c911885765a60db34a99fdd6b8522953341afc88c006
++        image: bash@sha256:acbac47fb9ea642a211c35013f50481bec20bd23db852c9c2634a4d153e631f1
+diff --git a/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml b/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
+index 31dc60a9..9edaab21 100644
+--- a/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
++++ b/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
+@@ -264 +264 @@ spec:
+-        image: bash@sha256:fb4ac9e54f174c450081c911885765a60db34a99fdd6b8522953341afc88c006
++        image: bash@sha256:acbac47fb9ea642a211c35013f50481bec20bd23db852c9c2634a4d153e631f1
+diff --git a/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml b/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
+index 9e5212ed..a88bf95f 100644
+--- a/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
++++ b/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
+@@ -261 +261 @@ spec:
+-        image: bash@sha256:fb4ac9e54f174c450081c911885765a60db34a99fdd6b8522953341afc88c006
++        image: bash@sha256:acbac47fb9ea642a211c35013f50481bec20bd23db852c9c2634a4d153e631f1

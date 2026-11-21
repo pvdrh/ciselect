@@ -1,0 +1,18 @@
+diff --git a/src/accounts/cloudbuild.yaml b/src/accounts/cloudbuild.yaml
+index c246dfb6..4117bca2 100644
+--- a/src/accounts/cloudbuild.yaml
++++ b/src/accounts/cloudbuild.yaml
+@@ -57 +56,0 @@ steps:
+-      - "--skaffold-version=skaffold_preview"
+diff --git a/src/frontend/cloudbuild.yaml b/src/frontend/cloudbuild.yaml
+index c7d99397..de078126 100644
+--- a/src/frontend/cloudbuild.yaml
++++ b/src/frontend/cloudbuild.yaml
+@@ -52 +51,0 @@ steps:
+-      - "--skaffold-version=skaffold_preview"
+diff --git a/src/ledger/cloudbuild.yaml b/src/ledger/cloudbuild.yaml
+index 57bd7198..bbdcf769 100644
+--- a/src/ledger/cloudbuild.yaml
++++ b/src/ledger/cloudbuild.yaml
+@@ -51 +50,0 @@ steps:
+-      - "--skaffold-version=skaffold_preview"

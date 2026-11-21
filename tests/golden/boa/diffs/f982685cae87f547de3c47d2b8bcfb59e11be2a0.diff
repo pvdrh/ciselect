@@ -1,0 +1,28 @@
+diff --git a/extras/cloudsql/populate-jobs/populate-accounts-db.yaml b/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
+index d5234f01..b487ce4d 100644
+--- a/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
++++ b/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
+@@ -272 +272 @@ spec:
+-        image: postgres:16-alpine@sha256:acf5271bbecd4b8733f4e93959a8d2b536a57aeee6cc4b6a71890aaf646425b8
++        image: postgres:16-alpine@sha256:c6799f4b7e44d814c5c59f7c47fcc1351e856d097e971a345b4ea236acd45cca
+diff --git a/extras/cloudsql/populate-jobs/populate-ledger-db.yaml b/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
+index b86ca7a4..be95ba3d 100644
+--- a/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
++++ b/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
+@@ -269 +269 @@ spec:
+-        image: postgres:16-alpine@sha256:acf5271bbecd4b8733f4e93959a8d2b536a57aeee6cc4b6a71890aaf646425b8
++        image: postgres:16-alpine@sha256:c6799f4b7e44d814c5c59f7c47fcc1351e856d097e971a345b4ea236acd45cca
+diff --git a/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml b/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
+index e155d835..7c35d991 100644
+--- a/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
++++ b/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
+@@ -275 +275 @@ spec:
+-        image: postgres:16-alpine@sha256:acf5271bbecd4b8733f4e93959a8d2b536a57aeee6cc4b6a71890aaf646425b8
++        image: postgres:16-alpine@sha256:c6799f4b7e44d814c5c59f7c47fcc1351e856d097e971a345b4ea236acd45cca
+diff --git a/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml b/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
+index 98863e19..9cc33734 100644
+--- a/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
++++ b/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
+@@ -272 +272 @@ spec:
+-        image: postgres:16-alpine@sha256:acf5271bbecd4b8733f4e93959a8d2b536a57aeee6cc4b6a71890aaf646425b8
++        image: postgres:16-alpine@sha256:c6799f4b7e44d814c5c59f7c47fcc1351e856d097e971a345b4ea236acd45cca

@@ -1,0 +1,7 @@
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 4c5db6a9..377d26b7 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -34 +34 @@ gevent==23.9.1
+-geventhttpclient==2.0.10
++geventhttpclient==2.0.11

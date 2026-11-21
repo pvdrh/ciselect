@@ -1,0 +1,14 @@
+diff --git a/extras/cloudsql/populate-jobs/populate-accounts-db.yaml b/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
+index 7cc8bbed..3fbfdc03 100644
+--- a/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
++++ b/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
+@@ -261 +261 @@ spec:
+-        image: bash@sha256:1e84f232e7f18c2f3997751ce620a9bc79ddb1aa78df24b6f5383b21167b828c
++        image: bash@sha256:6b7a52601cb4a02a370b394858eb609e701bf221920a259ecb5a933c6d5b3d2e
+diff --git a/extras/cloudsql/populate-jobs/populate-ledger-db.yaml b/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
+index eff612e5..959b5951 100644
+--- a/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
++++ b/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
+@@ -258 +258 @@ spec:
+-        image: bash@sha256:1e84f232e7f18c2f3997751ce620a9bc79ddb1aa78df24b6f5383b21167b828c
++        image: bash@sha256:6b7a52601cb4a02a370b394858eb609e701bf221920a259ecb5a933c6d5b3d2e

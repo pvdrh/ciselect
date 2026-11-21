@@ -1,0 +1,67 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 1058d0e7..6137b888 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -12 +12 @@ google-api-core==2.19.1
+-google-auth==2.30.0
++google-auth==2.31.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index db3171e8..df8302ba 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.5.4
++coverage[toml]==7.6.0
+@@ -48 +48 @@ google-api-core[grpc]==2.19.1
+-google-auth==2.30.0
++google-auth==2.31.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 1058d0e7..6137b888 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -12 +12 @@ google-api-core==2.19.1
+-google-auth==2.30.0
++google-auth==2.31.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index db3171e8..df8302ba 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.5.4
++coverage[toml]==7.6.0
+@@ -48 +48 @@ google-api-core[grpc]==2.19.1
+-google-auth==2.30.0
++google-auth==2.31.0
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 7e8a3748..c8c588bb 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -7 +7 @@ gunicorn==22.0.0
+-google-auth==2.30.0
++google-auth==2.31.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 60229dfe..a8a167cc 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -11 +11 @@ cachetools==5.3.3
+-certifi==2024.6.2
++certifi==2024.7.4
+@@ -27 +27 @@ google-api-core[grpc]==2.19.1
+-google-auth==2.30.0
++google-auth==2.31.0
+@@ -32 +32 @@ google-auth==2.30.0
+-google-cloud-trace==1.13.3
++google-cloud-trace==1.13.4
+@@ -42 +42 @@ grpcio==1.64.1
+-grpcio-status==1.62.2
++grpcio-status==1.64.1
+@@ -116 +116 @@ proto-plus==1.24.0
+-protobuf==4.25.3
++protobuf==5.27.2
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index e0bd88ca..5a6af77a 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -11 +11 @@ brotli==1.1.0
+-certifi==2024.6.2
++certifi==2024.7.4

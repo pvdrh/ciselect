@@ -1,0 +1,9 @@
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 4e04fcc8..d8c30d4c 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -26 +26 @@ flask==3.0.3
+-flask-cors==5.0.0
++flask-cors==6.0.0
+@@ -64,0 +65 @@ werkzeug==3.0.4
++    #   flask-cors

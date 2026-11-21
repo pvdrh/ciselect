@@ -1,0 +1,42 @@
+diff --git a/src/accounts/accounts-db/Dockerfile b/src/accounts/accounts-db/Dockerfile
+index 1550a267..b01657b3 100644
+--- a/src/accounts/accounts-db/Dockerfile
++++ b/src/accounts/accounts-db/Dockerfile
+@@ -15 +15 @@
+-FROM postgres:16.13-alpine@sha256:93d55776e04376e19adb2733e3ccebb4392ee7dd86d8ff238503b30fe719c84f
++FROM postgres:16.13-alpine@sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50
+diff --git a/src/accounts/contacts/Dockerfile b/src/accounts/contacts/Dockerfile
+index 8d5338ed..37f15345 100644
+--- a/src/accounts/contacts/Dockerfile
++++ b/src/accounts/contacts/Dockerfile
+@@ -16 +16 @@
+-FROM python:3.14.4-slim@sha256:538a18f1db92b4210a0b71aca2d14c156a96dedbe8867465c8ff4dce04d2ec39 AS base
++FROM python:3.14.4-slim@sha256:c11aee3b3cae066f55d1e9318fc812673aa6557073b0db0d792b59491b262e0c AS base
+diff --git a/src/accounts/userservice/Dockerfile b/src/accounts/userservice/Dockerfile
+index bfe1a42f..2230ef41 100644
+--- a/src/accounts/userservice/Dockerfile
++++ b/src/accounts/userservice/Dockerfile
+@@ -16 +16 @@
+-FROM python:3.14.4-slim@sha256:538a18f1db92b4210a0b71aca2d14c156a96dedbe8867465c8ff4dce04d2ec39 AS base
++FROM python:3.14.4-slim@sha256:c11aee3b3cae066f55d1e9318fc812673aa6557073b0db0d792b59491b262e0c AS base
+diff --git a/src/frontend/Dockerfile b/src/frontend/Dockerfile
+index b6b6c05b..15db58e0 100644
+--- a/src/frontend/Dockerfile
++++ b/src/frontend/Dockerfile
+@@ -16 +16 @@
+-FROM python:3.14.4-slim@sha256:538a18f1db92b4210a0b71aca2d14c156a96dedbe8867465c8ff4dce04d2ec39 AS base
++FROM python:3.14.4-slim@sha256:c11aee3b3cae066f55d1e9318fc812673aa6557073b0db0d792b59491b262e0c AS base
+diff --git a/src/ledger/ledger-db/Dockerfile b/src/ledger/ledger-db/Dockerfile
+index fda4d7c1..b9fcff59 100644
+--- a/src/ledger/ledger-db/Dockerfile
++++ b/src/ledger/ledger-db/Dockerfile
+@@ -15 +15 @@
+-FROM postgres:16.13-alpine@sha256:93d55776e04376e19adb2733e3ccebb4392ee7dd86d8ff238503b30fe719c84f
++FROM postgres:16.13-alpine@sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50
+diff --git a/src/loadgenerator/Dockerfile b/src/loadgenerator/Dockerfile
+index 160e7422..950f60ed 100644
+--- a/src/loadgenerator/Dockerfile
++++ b/src/loadgenerator/Dockerfile
+@@ -16 +16 @@
+-FROM python:3.14.4-slim@sha256:538a18f1db92b4210a0b71aca2d14c156a96dedbe8867465c8ff4dce04d2ec39 AS base
++FROM python:3.14.4-slim@sha256:c11aee3b3cae066f55d1e9318fc812673aa6557073b0db0d792b59491b262e0c AS base

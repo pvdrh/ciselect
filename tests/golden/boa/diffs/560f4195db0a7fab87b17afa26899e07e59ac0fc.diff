@@ -1,0 +1,6 @@
+diff --git a/src/frontend/__init__.py b/src/frontend/__init__.py
+index 6913f02e..29475970 100644
+--- a/src/frontend/__init__.py
++++ b/src/frontend/__init__.py
+@@ -13,0 +14 @@
++ciselect_synth = 1

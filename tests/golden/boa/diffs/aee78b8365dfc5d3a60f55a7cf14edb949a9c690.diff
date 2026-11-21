@@ -1,0 +1,7 @@
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/network.tf b/iac/tf-multienv-cicd-anthos-autopilot/network.tf
+index 2ca0d652..14e9978c 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/network.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/network.tf
+@@ -18 +18 @@ module "network" {
+-  version = "~> 8.0.0"
++  version = "~> 8.1.0"

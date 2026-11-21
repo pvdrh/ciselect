@@ -1,0 +1,98 @@
+diff --git a/iac/tf-anthos-gke/terraform.tfvars b/iac/tf-anthos-gke/terraform.tfvars
+index c4a06dcc..6ccc4cd7 100644
+--- a/iac/tf-anthos-gke/terraform.tfvars
++++ b/iac/tf-anthos-gke/terraform.tfvars
+@@ -21 +21 @@ sync_repo    = "https://github.com/GoogleCloudPlatform/bank-of-anthos"
+-sync_branch  = "release/v0.6.4"
++sync_branch  = "release/v0.6.5"
+diff --git a/kubernetes-manifests/accounts-db.yaml b/kubernetes-manifests/accounts-db.yaml
+index 9a220cb4..aca74d69 100644
+--- a/kubernetes-manifests/accounts-db.yaml
++++ b/kubernetes-manifests/accounts-db.yaml
+@@ -90 +90 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.4@sha256:efb7d4519d4195ace5c66c6983bb36119904b5219f77eda37dbaa83e75b7057d
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.5@sha256:abb955756a82b115e0fd9c5fa1527ae1a744b398b357fd6d7a26348feccad181
+@@ -110 +109,0 @@ spec:
+-
+diff --git a/kubernetes-manifests/balance-reader.yaml b/kubernetes-manifests/balance-reader.yaml
+index 12e9de0f..1ec724bc 100644
+--- a/kubernetes-manifests/balance-reader.yaml
++++ b/kubernetes-manifests/balance-reader.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.4
++              value: v0.6.5
+@@ -92 +92 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.4@sha256:1e19d767c220d8296cc43483cb351f80bec19bfe55dff59bac18ab9687590d56
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.5@sha256:de01f16554ae2d0b49ac85116e6307da8c0f8a35f50a0cf25e1e4a4fe18dca83
+diff --git a/kubernetes-manifests/config.yaml b/kubernetes-manifests/config.yaml
+index af026dd3..cdd5bb51 100644
+--- a/kubernetes-manifests/config.yaml
++++ b/kubernetes-manifests/config.yaml
+@@ -49 +49 @@ metadata:
+-  name: bank-of-anthos
++  name: bank-of-anthos
+\ No newline at end of file
+diff --git a/kubernetes-manifests/contacts.yaml b/kubernetes-manifests/contacts.yaml
+index 25e393f1..f9485924 100644
+--- a/kubernetes-manifests/contacts.yaml
++++ b/kubernetes-manifests/contacts.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.4
++              value: v0.6.5
+@@ -80 +80 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/contacts:v0.6.4@sha256:246f141aa3947412d8067ef796a4e2223cb03075fc958aa3fedc2066f03a6921
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/contacts:v0.6.5@sha256:e451dcac7d34a7bde979c7f02d4c7ebd83a77aff373e1131ce3a2bba2f7fdc1a
+diff --git a/kubernetes-manifests/frontend.yaml b/kubernetes-manifests/frontend.yaml
+index aeb90e6d..b6d04cac 100644
+--- a/kubernetes-manifests/frontend.yaml
++++ b/kubernetes-manifests/frontend.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.4
++              value: v0.6.5
+@@ -104 +104 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.4@sha256:f25db63509515fb6caf98c8c76e906f3c2868e345767d12565ab3750e52963f0
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.5@sha256:d72050f70d12383e4434ad04d189b681dc625f696087ddf0b5df641645c9dafa
+diff --git a/kubernetes-manifests/ledger-db.yaml b/kubernetes-manifests/ledger-db.yaml
+index 2a716f3e..ff575865 100644
+--- a/kubernetes-manifests/ledger-db.yaml
++++ b/kubernetes-manifests/ledger-db.yaml
+@@ -91 +91 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.4@sha256:f30e64b9cc30b25beea6eda54ffef5e3fcba7af72a8dca78f05c81af378f4553
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.5@sha256:cc4fd25f301ab6d46b1312244d6931babc4c6cb66c5cb6d31d4a1adfa318a321
+diff --git a/kubernetes-manifests/ledger-writer.yaml b/kubernetes-manifests/ledger-writer.yaml
+index 1f30c762..ebb85b58 100644
+--- a/kubernetes-manifests/ledger-writer.yaml
++++ b/kubernetes-manifests/ledger-writer.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.4
++              value: v0.6.5
+@@ -90 +90 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.4@sha256:b163fe9c1e2d8afe2de7d736bf878ed88100941515a581e7a2b5688a44a9da81
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.5@sha256:5b66d6888b87993c8ebe260fe33005c4e4bc2bdae4b5682874e1a078d37ff3b2
+diff --git a/kubernetes-manifests/loadgenerator.yaml b/kubernetes-manifests/loadgenerator.yaml
+index b4e50859..fc81a9da 100644
+--- a/kubernetes-manifests/loadgenerator.yaml
++++ b/kubernetes-manifests/loadgenerator.yaml
+@@ -49 +49 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/loadgenerator:v0.6.4@sha256:ace9a24d816c61756d82f7d67f9cfd0ebcff54e25052fb5a2185f4c05637baa0
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/loadgenerator:v0.6.5@sha256:24369e6b21c773d6afc016997d805b08b1a3ec1c5a6e1d281298180f2f45e0b5
+diff --git a/kubernetes-manifests/transaction-history.yaml b/kubernetes-manifests/transaction-history.yaml
+index 85880eef..46dfe2fe 100644
+--- a/kubernetes-manifests/transaction-history.yaml
++++ b/kubernetes-manifests/transaction-history.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.4
++              value: v0.6.5
+@@ -96 +96 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/transactionhistory:v0.6.4@sha256:6493c1d12ca8c947eede704016053a41f9da9b70397f00b2ee7d74b8c6586aa3
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/transactionhistory:v0.6.5@sha256:54a2b0866df44a50832e71b130f3e069fe8bbce71309fb6cf390b19f64d92c09
+diff --git a/kubernetes-manifests/userservice.yaml b/kubernetes-manifests/userservice.yaml
+index 00a2ba97..c80f02ed 100644
+--- a/kubernetes-manifests/userservice.yaml
++++ b/kubernetes-manifests/userservice.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.4
++              value: v0.6.5
+@@ -84 +84 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.4@sha256:b4e6a9aef67f66aa38ee3d8193586dc2ab7bed9c2f95da5bee9e27dd8ec7cc13
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.5@sha256:f91e0e5bd6cdb16f6b867b2e3e874b23dd01f11592de006776f1dfb136702941

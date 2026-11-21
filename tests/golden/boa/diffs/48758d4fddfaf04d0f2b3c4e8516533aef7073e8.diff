@@ -1,0 +1,14 @@
+diff --git a/.github/renovate.json5 b/.github/renovate.json5
+index ff5bed88..324f84ae 100644
+--- a/.github/renovate.json5
++++ b/.github/renovate.json5
+@@ -10,2 +10,2 @@
+-    fileMatch: [
+-      '(^|/)requirements\\.txt$',
++    managerFilePatterns: [
++      '/(^|/)requirements\\.txt$/',
+@@ -21,2 +21,2 @@
+-    fileMatch: [
+-      '\\.yaml$',
++    managerFilePatterns: [
++      '/\\.yaml$/',

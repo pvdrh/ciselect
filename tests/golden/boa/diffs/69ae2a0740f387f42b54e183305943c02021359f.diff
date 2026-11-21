@@ -1,0 +1,7 @@
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 97d76a4f..b6637036 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -6 +6 @@
+-*                        @GoogleCloudPlatform/dee-platform-ops @yoshi-approver
++* @GoogleCloudPlatform/devrel-flagship-app-maintainers @yoshi-approver

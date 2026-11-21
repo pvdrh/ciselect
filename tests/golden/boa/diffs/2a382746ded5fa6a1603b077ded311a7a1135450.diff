@@ -1,0 +1,1230 @@
+diff --git a/docs/development.md b/docs/development.md
+index 6d538988..5de60dbd 100644
+--- a/docs/development.md
++++ b/docs/development.md
+@@ -16 +16 @@ required tools built-in.
+-1. [Docker Desktop](https://www.docker.com/products/docker-desktop)
++1. [Docker Engine or Docker Desktop](https://www.docker.com/)
+@@ -18,4 +18,4 @@ required tools built-in.
+-1. [skaffold **2.2+**](https://skaffold.dev/docs/install/) (latest version recommended)
+-1. [OpenJDK **17**](https://openjdk.java.net/projects/jdk/17/) (newer versions not tested)
+-1. [Maven **3.8**](https://downloads.apache.org/maven/maven-3/) (newer versions not tested)
+-1. [Python **3.7+**](https://www.python.org/downloads/)
++1. [skaffold **2.9+**](https://skaffold.dev/docs/install/) (latest version recommended)
++1. [OpenJDK **21+**](https://openjdk.java.net/projects/jdk/21/) (newer versions not tested)
++1. [Maven **3.9+**](https://downloads.apache.org/maven/maven-3/) (newer versions not tested)
++1. [Python **3.12+**](https://www.python.org/downloads/)
+@@ -24 +24 @@ required tools built-in.
+-### Installing JDK 17 and Maven 3.8
++### Installing JDK 21 and Maven 3.9
+@@ -28 +28 @@ If your package manager doesn't allow you to install JDK 17 or Maven 3.8 (for ex
+-Find the [latest release of JDK 17](https://jdk.java.net/17/) and extract it to the `/opt` directory:
++Find the [latest release of JDK 21](https://jdk.java.net/21/) and extract it to the `/opt` directory:
+@@ -30,3 +30,3 @@ Find the [latest release of JDK 17](https://jdk.java.net/17/) and extract it to
+-wget https://download.java.net/java/GA/jdk17.0.1/2a2082e5a09d4267845be086888add4f/12/GPL/openjdk-17.0.1_linux-x64_bin.tar.gz
+-tar xvf openjdk-17.0.1_linux-x64_bin.tar.gz
+-sudo mv jdk-17*/ /opt/jdk17
++wget https://download.java.net/java/GA/jdk21.0.1/415e3f918a1f4062a0074a2794853d0d/12/GPL/openjdk-21.0.1_linux-x64_bin.tar.gz
++tar xvf openjdk-21.0.1_linux-x64_bin.tar.gz
++sudo mv jdk-21.*/ /opt/jdk21
+@@ -35 +35 @@ sudo mv jdk-17*/ /opt/jdk17
+-Find the [latest release of Maven 3.8](https://maven.apache.org/download.cgi) and
++Find the [latest release of Maven 3.9](https://maven.apache.org/download.cgi) and
+@@ -38 +38 @@ extract it to the `/opt` directory:
+-wget https://dlcdn.apache.org/maven/maven-3/3.8.8/binaries/apache-maven-3.8.8-bin.tar.gz
++wget https://dlcdn.apache.org/maven/maven-3/3.9.5/binaries/apache-maven-3.9.5-bin.tar.gz
+@@ -45,3 +45,3 @@ sudo tee /etc/profile.d/java.sh <<EOF
+-export JAVA_HOME=/opt/jdk17
+-export M2_HOME=/opt/apache-maven-3.8.8
+-export MAVEN_HOME=/opt/apache-maven-3.8.8
++export JAVA_HOME=/opt/jdk21
++export M2_HOME=/opt/apache-maven-3.9.5
++export MAVEN_HOME=/opt/apache-maven-3.9.5
+diff --git a/docs/releasing/make-release.sh b/docs/releasing/make-release.sh
+index a65455ff..8538e679 100755
+--- a/docs/releasing/make-release.sh
++++ b/docs/releasing/make-release.sh
+@@ -76 +76 @@ find "${REPO_ROOT}/${RELEASE_DIR}" -name '*.yaml' -exec sed -i -e "s'value: dev'
+-rm ${REPO_ROOT}/${RELEASE_DIR}/*-e
++rm ${REPO_ROOT}/${RELEASE_DIR}/*-e || true
+@@ -80 +80 @@ sed -i -e "s@sync_branch  = .*@sync_branch  = \"release/${NEW_VERSION}\"@g" ${RE
+-rm ${REPO_ROOT}/iac/tf-anthos-gke/terraform.tfvars-e
++rm ${REPO_ROOT}/iac/tf-anthos-gke/terraform.tfvars-e || true
+diff --git a/iac/tf-anthos-gke/terraform.tfvars b/iac/tf-anthos-gke/terraform.tfvars
+index 450f6bd0..9dbbc1b0 100644
+--- a/iac/tf-anthos-gke/terraform.tfvars
++++ b/iac/tf-anthos-gke/terraform.tfvars
+@@ -21 +21 @@ sync_repo    = "https://github.com/GoogleCloudPlatform/bank-of-anthos"
+-sync_branch  = "release/v0.6.1"
++sync_branch  = "release/v0.6.2"
+diff --git a/kubernetes-manifests/accounts-db.yaml b/kubernetes-manifests/accounts-db.yaml
+index 07762ab1..55d47bd1 100644
+--- a/kubernetes-manifests/accounts-db.yaml
++++ b/kubernetes-manifests/accounts-db.yaml
+@@ -34,0 +35 @@ metadata:
++    application: bank-of-anthos
+@@ -35,0 +37,2 @@ metadata:
++    team: accounts
++    tier: db
+@@ -39,4 +42,4 @@ spec:
+-  - name: tcp
+-    port: 5432
+-    protocol: TCP
+-    targetPort: 5432
++    - name: tcp
++      port: 5432
++      protocol: TCP
++      targetPort: 5432
+@@ -44,0 +48 @@ spec:
++    application: bank-of-anthos
+@@ -45,0 +50,2 @@ spec:
++    team: accounts
++    tier: db
+@@ -51,0 +58 @@ metadata:
++    application: bank-of-anthos
+@@ -52,0 +60,2 @@ metadata:
++    team: accounts
++    tier: db
+@@ -58,0 +68 @@ spec:
++      application: bank-of-anthos
+@@ -59,0 +70,2 @@ spec:
++      team: accounts
++      tier: db
+@@ -64,0 +77 @@ spec:
++        application: bank-of-anthos
+@@ -65,0 +79,2 @@ spec:
++        team: accounts
++        tier: db
+@@ -68,22 +83,23 @@ spec:
+-      - envFrom:
+-        - configMapRef:
+-            name: environment-config
+-        - configMapRef:
+-            name: accounts-db-config
+-        - configMapRef:
+-            name: demo-data-config
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.1@sha256:7c4cf161904b4ef869cc8796d7b5bcde1dda6f861898c0cfed6afd4e4affe659
+-        name: accounts-db
+-        ports:
+-        - containerPort: 5432
+-        resources:
+-          limits:
+-            cpu: 250m
+-            memory: 512Mi
+-          requests:
+-            cpu: 100m
+-            memory: 128Mi
+-        volumeMounts:
+-        - mountPath: /var/lib/postgresql/data
+-          name: postgresdb
+-          subPath: postgres
++        - envFrom:
++            - configMapRef:
++                name: environment-config
++            - configMapRef:
++                name: accounts-db-config
++            - configMapRef:
++                name: demo-data-config
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.2@sha256:c55f28a015c77b6701d9e32c53fb63c11268df0f2eca7a490f0faa6be427bb62
++          name: accounts-db
++          ports:
++            - containerPort: 5432
++          resources:
++            limits:
++              cpu: 250m
++              memory: 512Mi
++            requests:
++              cpu: 100m
++              memory: 128Mi
++          volumeMounts:
++            - mountPath: /var/lib/postgresql/data
++              name: postgresdb
++              subPath: postgres
++      serviceAccount: bank-of-anthos
+@@ -92,2 +108,2 @@ spec:
+-      - emptyDir: {}
+-        name: postgresdb
++        - emptyDir: {}
++          name: postgresdb
+\ No newline at end of file
+diff --git a/kubernetes-manifests/balance-reader.yaml b/kubernetes-manifests/balance-reader.yaml
+index 269d806d..db4c5d01 100644
+--- a/kubernetes-manifests/balance-reader.yaml
++++ b/kubernetes-manifests/balance-reader.yaml
+@@ -26,3 +26,3 @@ spec:
+-  - name: http
+-    port: 8080
+-    targetPort: 8080
++    - name: http
++      port: 8080
++      targetPort: 8080
+@@ -66,71 +66,70 @@ spec:
+-      - env:
+-        - name: VERSION
+-          value: v0.6.1
+-        - name: PORT
+-          value: "8080"
+-        - name: ENABLE_TRACING
+-          value: "true"
+-        - name: ENABLE_METRICS
+-          value: "true"
+-        - name: POLL_MS
+-          value: "100"
+-        - name: CACHE_SIZE
+-          value: "1000000"
+-        - name: JVM_OPTS
+-          value: -XX:+UnlockExperimentalVMOptions -XX:+UseCGroupMemoryLimitForHeap
+-            -Xms256m -Xmx512m
+-        - name: LOG_LEVEL
+-          value: info
+-        - name: NAMESPACE
+-          valueFrom:
+-            fieldRef:
+-              fieldPath: metadata.namespace
+-        envFrom:
+-        - configMapRef:
+-            name: environment-config
+-        - configMapRef:
+-            name: ledger-db-config
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.1@sha256:100dabaeec6e8975a3a459b709a316178c3125301d164e1a1c861bd4a217bc8e
+-        livenessProbe:
+-          httpGet:
+-            path: /healthy
+-            port: 8080
+-          initialDelaySeconds: 120
+-          periodSeconds: 5
+-          timeoutSeconds: 10
+-        name: balancereader
+-        readinessProbe:
+-          httpGet:
+-            path: /ready
+-            port: 8080
+-          initialDelaySeconds: 60
+-          periodSeconds: 5
+-          timeoutSeconds: 10
+-        resources:
+-          limits:
+-            cpu: 500m
+-            ephemeral-storage: 0.5Gi
+-            memory: 512Mi
+-          requests:
+-            cpu: 100m
+-            ephemeral-storage: 0.5Gi
+-            memory: 256Mi
+-        securityContext:
+-          allowPrivilegeEscalation: false
+-          capabilities:
+-            drop:
+-            - all
+-          privileged: false
+-          readOnlyRootFilesystem: true
+-        startupProbe:
+-          failureThreshold: 30
+-          httpGet:
+-            path: /healthy
+-            port: 8080
+-          periodSeconds: 10
+-        volumeMounts:
+-        - mountPath: /tmp
+-          name: tmp
+-        - mountPath: /tmp/.ssh
+-          name: publickey
+-          readOnly: true
++        - env:
++            - name: VERSION
++              value: v0.6.2
++            - name: PORT
++              value: "8080"
++            - name: ENABLE_TRACING
++              value: "true"
++            - name: ENABLE_METRICS
++              value: "true"
++            - name: POLL_MS
++              value: "100"
++            - name: CACHE_SIZE
++              value: "1000000"
++            - name: JVM_OPTS
++              value: -XX:+UnlockExperimentalVMOptions -XX:+UseCGroupMemoryLimitForHeap -Xms256m -Xmx512m
++            - name: LOG_LEVEL
++              value: info
++            - name: NAMESPACE
++              valueFrom:
++                fieldRef:
++                  fieldPath: metadata.namespace
++          envFrom:
++            - configMapRef:
++                name: environment-config
++            - configMapRef:
++                name: ledger-db-config
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.2@sha256:1035844c88684b205e55c0038466fb9c015977f606acacb136ecfa2029085fe0
++          livenessProbe:
++            httpGet:
++              path: /healthy
++              port: 8080
++            initialDelaySeconds: 120
++            periodSeconds: 5
++            timeoutSeconds: 10
++          name: balancereader
++          readinessProbe:
++            httpGet:
++              path: /ready
++              port: 8080
++            initialDelaySeconds: 60
++            periodSeconds: 5
++            timeoutSeconds: 10
++          resources:
++            limits:
++              cpu: 500m
++              ephemeral-storage: 0.5Gi
++              memory: 512Mi
++            requests:
++              cpu: 100m
++              ephemeral-storage: 0.5Gi
++              memory: 256Mi
++          securityContext:
++            allowPrivilegeEscalation: false
++            capabilities:
++              drop:
++                - all
++            privileged: false
++            readOnlyRootFilesystem: true
++          startupProbe:
++            failureThreshold: 30
++            httpGet:
++              path: /healthy
++              port: 8080
++            periodSeconds: 10
++          volumeMounts:
++            - mountPath: /tmp
++              name: tmp
++            - mountPath: /tmp/.ssh
++              name: publickey
++              readOnly: true
+@@ -145,8 +144,8 @@ spec:
+-      - emptyDir: {}
+-        name: tmp
+-      - name: publickey
+-        secret:
+-          items:
+-          - key: jwtRS256.key.pub
+-            path: publickey
+-          secretName: jwt-key
++        - emptyDir: {}
++          name: tmp
++        - name: publickey
++          secret:
++            items:
++              - key: jwtRS256.key.pub
++                path: publickey
++            secretName: jwt-key
+\ No newline at end of file
+diff --git a/kubernetes-manifests/contacts.yaml b/kubernetes-manifests/contacts.yaml
+index 4bb5e675..e571951a 100644
+--- a/kubernetes-manifests/contacts.yaml
++++ b/kubernetes-manifests/contacts.yaml
+@@ -26,3 +26,3 @@ spec:
+-  - name: http
+-    port: 8080
+-    targetPort: 8080
++    - name: http
++      port: 8080
++      targetPort: 8080
+@@ -66,45 +66,45 @@ spec:
+-      - env:
+-        - name: VERSION
+-          value: v0.6.1
+-        - name: PORT
+-          value: "8080"
+-        - name: ENABLE_TRACING
+-          value: "true"
+-        - name: LOG_LEVEL
+-          value: info
+-        envFrom:
+-        - configMapRef:
+-            name: environment-config
+-        - configMapRef:
+-            name: accounts-db-config
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/contacts:v0.6.1@sha256:b355abdaf59d23f5ab4ee08226fd1296dce8f764892ae3916a420d9d6bb20db4
+-        name: contacts
+-        readinessProbe:
+-          httpGet:
+-            path: /ready
+-            port: 8080
+-          initialDelaySeconds: 10
+-          periodSeconds: 5
+-          timeoutSeconds: 10
+-        resources:
+-          limits:
+-            cpu: 250m
+-            ephemeral-storage: 0.25Gi
+-            memory: 128Mi
+-          requests:
+-            cpu: 100m
+-            ephemeral-storage: 0.25Gi
+-            memory: 64Mi
+-        securityContext:
+-          allowPrivilegeEscalation: false
+-          capabilities:
+-            drop:
+-            - all
+-          privileged: false
+-          readOnlyRootFilesystem: true
+-        volumeMounts:
+-        - mountPath: /tmp
+-          name: tmp
+-        - mountPath: /tmp/.ssh
+-          name: publickey
+-          readOnly: true
++        - env:
++            - name: VERSION
++              value: v0.6.2
++            - name: PORT
++              value: "8080"
++            - name: ENABLE_TRACING
++              value: "true"
++            - name: LOG_LEVEL
++              value: info
++          envFrom:
++            - configMapRef:
++                name: environment-config
++            - configMapRef:
++                name: accounts-db-config
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/contacts:v0.6.2@sha256:47285118e19bd2b3230ee5da433c9706d97031d4a164a6317af1ed53738cad83
++          name: contacts
++          readinessProbe:
++            httpGet:
++              path: /ready
++              port: 8080
++            initialDelaySeconds: 10
++            periodSeconds: 5
++            timeoutSeconds: 10
++          resources:
++            limits:
++              cpu: 250m
++              ephemeral-storage: 0.25Gi
++              memory: 128Mi
++            requests:
++              cpu: 100m
++              ephemeral-storage: 0.25Gi
++              memory: 64Mi
++          securityContext:
++            allowPrivilegeEscalation: false
++            capabilities:
++              drop:
++                - all
++            privileged: false
++            readOnlyRootFilesystem: true
++          volumeMounts:
++            - mountPath: /tmp
++              name: tmp
++            - mountPath: /tmp/.ssh
++              name: publickey
++              readOnly: true
+@@ -119,8 +119,8 @@ spec:
+-      - emptyDir: {}
+-        name: tmp
+-      - name: publickey
+-        secret:
+-          items:
+-          - key: jwtRS256.key.pub
+-            path: publickey
+-          secretName: jwt-key
++        - emptyDir: {}
++          name: tmp
++        - name: publickey
++          secret:
++            items:
++              - key: jwtRS256.key.pub
++                path: publickey
++            secretName: jwt-key
+\ No newline at end of file
+diff --git a/kubernetes-manifests/frontend.yaml b/kubernetes-manifests/frontend.yaml
+index 4d083e25..f55a135b 100644
+--- a/kubernetes-manifests/frontend.yaml
++++ b/kubernetes-manifests/frontend.yaml
+@@ -26,3 +26,3 @@ spec:
+-  - name: http
+-    port: 80
+-    targetPort: 8080
++    - name: http
++      port: 80
++      targetPort: 8080
+@@ -66,74 +66,74 @@ spec:
+-      - env:
+-        - name: VERSION
+-          value: v0.6.1
+-        - name: PORT
+-          value: "8080"
+-        - name: ENABLE_TRACING
+-          value: "true"
+-        - name: SCHEME
+-          value: http
+-        - name: LOG_LEVEL
+-          value: info
+-        - name: DEFAULT_USERNAME
+-          valueFrom:
+-            configMapKeyRef:
+-              key: DEMO_LOGIN_USERNAME
+-              name: demo-data-config
+-        - name: DEFAULT_PASSWORD
+-          valueFrom:
+-            configMapKeyRef:
+-              key: DEMO_LOGIN_PASSWORD
+-              name: demo-data-config
+-        - name: REGISTERED_OAUTH_CLIENT_ID
+-          valueFrom:
+-            configMapKeyRef:
+-              key: DEMO_OAUTH_CLIENT_ID
+-              name: oauth-config
+-              optional: true
+-        - name: ALLOWED_OAUTH_REDIRECT_URI
+-          valueFrom:
+-            configMapKeyRef:
+-              key: DEMO_OAUTH_REDIRECT_URI
+-              name: oauth-config
+-              optional: true
+-        envFrom:
+-        - configMapRef:
+-            name: environment-config
+-        - configMapRef:
+-            name: service-api-config
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.1@sha256:07cb2c7f9a08cf820a81d59670a59b53d183717ce998a035625f0441b24e7544
+-        livenessProbe:
+-          httpGet:
+-            path: /ready
+-            port: 8080
+-          initialDelaySeconds: 60
+-          periodSeconds: 15
+-          timeoutSeconds: 30
+-        name: front
+-        readinessProbe:
+-          httpGet:
+-            path: /ready
+-            port: 8080
+-          initialDelaySeconds: 10
+-          periodSeconds: 5
+-          timeoutSeconds: 10
+-        resources:
+-          limits:
+-            cpu: 250m
+-            memory: 128Mi
+-          requests:
+-            cpu: 100m
+-            memory: 64Mi
+-        securityContext:
+-          allowPrivilegeEscalation: false
+-          capabilities:
+-            drop:
+-            - all
+-          privileged: false
+-          readOnlyRootFilesystem: true
+-        volumeMounts:
+-        - mountPath: /tmp
+-          name: tmp
+-        - mountPath: /tmp/.ssh
+-          name: publickey
+-          readOnly: true
++        - env:
++            - name: VERSION
++              value: v0.6.2
++            - name: PORT
++              value: "8080"
++            - name: ENABLE_TRACING
++              value: "true"
++            - name: SCHEME
++              value: http
++            - name: LOG_LEVEL
++              value: info
++            - name: DEFAULT_USERNAME
++              valueFrom:
++                configMapKeyRef:
++                  key: DEMO_LOGIN_USERNAME
++                  name: demo-data-config
++            - name: DEFAULT_PASSWORD
++              valueFrom:
++                configMapKeyRef:
++                  key: DEMO_LOGIN_PASSWORD
++                  name: demo-data-config
++            - name: REGISTERED_OAUTH_CLIENT_ID
++              valueFrom:
++                configMapKeyRef:
++                  key: DEMO_OAUTH_CLIENT_ID
++                  name: oauth-config
++                  optional: true
++            - name: ALLOWED_OAUTH_REDIRECT_URI
++              valueFrom:
++                configMapKeyRef:
++                  key: DEMO_OAUTH_REDIRECT_URI
++                  name: oauth-config
++                  optional: true
++          envFrom:
++            - configMapRef:
++                name: environment-config
++            - configMapRef:
++                name: service-api-config
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.2@sha256:d7f4599ebb7ce3d8ac2573dcf6df5fb5e939e4e5d81d5288729dd4b0c242c64d
++          livenessProbe:
++            httpGet:
++              path: /ready
++              port: 8080
++            initialDelaySeconds: 60
++            periodSeconds: 15
++            timeoutSeconds: 30
++          name: front
++          readinessProbe:
++            httpGet:
++              path: /ready
++              port: 8080
++            initialDelaySeconds: 10
++            periodSeconds: 5
++            timeoutSeconds: 10
++          resources:
++            limits:
++              cpu: 250m
++              memory: 128Mi
++            requests:
++              cpu: 100m
++              memory: 64Mi
++          securityContext:
++            allowPrivilegeEscalation: false
++            capabilities:
++              drop:
++                - all
++            privileged: false
++            readOnlyRootFilesystem: true
++          volumeMounts:
++            - mountPath: /tmp
++              name: tmp
++            - mountPath: /tmp/.ssh
++              name: publickey
++              readOnly: true
+@@ -148,8 +148,8 @@ spec:
+-      - emptyDir: {}
+-        name: tmp
+-      - name: publickey
+-        secret:
+-          items:
+-          - key: jwtRS256.key.pub
+-            path: publickey
+-          secretName: jwt-key
++        - emptyDir: {}
++          name: tmp
++        - name: publickey
++          secret:
++            items:
++              - key: jwtRS256.key.pub
++                path: publickey
++            secretName: jwt-key
+\ No newline at end of file
+diff --git a/kubernetes-manifests/ledger-db.yaml b/kubernetes-manifests/ledger-db.yaml
+index 51c0be2f..5ec1cab1 100644
+--- a/kubernetes-manifests/ledger-db.yaml
++++ b/kubernetes-manifests/ledger-db.yaml
+@@ -26 +26 @@ metadata:
+-    app: postgres
++    app: ledger-db
+@@ -36,0 +37 @@ metadata:
++    application: bank-of-anthos
+@@ -37,0 +39,2 @@ metadata:
++    team: ledger
++    tier: db
+@@ -41,3 +44,3 @@ spec:
+-  - name: tcp
+-    port: 5432
+-    targetPort: 5432
++    - name: tcp
++      port: 5432
++      targetPort: 5432
+@@ -45,0 +49 @@ spec:
++    application: bank-of-anthos
+@@ -46,0 +51,2 @@ spec:
++    team: ledger
++    tier: db
+@@ -52,0 +59 @@ metadata:
++    application: bank-of-anthos
+@@ -53,0 +61,2 @@ metadata:
++    team: ledger
++    tier: db
+@@ -59,0 +69 @@ spec:
++      application: bank-of-anthos
+@@ -60,0 +71,2 @@ spec:
++      team: ledger
++      tier: db
+@@ -65,0 +78 @@ spec:
++        application: bank-of-anthos
+@@ -66,0 +80,2 @@ spec:
++        team: ledger
++        tier: db
+@@ -69,22 +84,23 @@ spec:
+-      - envFrom:
+-        - configMapRef:
+-            name: environment-config
+-        - configMapRef:
+-            name: ledger-db-config
+-        - configMapRef:
+-            name: demo-data-config
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.1@sha256:2fe07029725a4ae2cf7beaec17dbdd6f8fc11caa8a9725708b42a603532e7b84
+-        name: postgres
+-        ports:
+-        - containerPort: 5432
+-        resources:
+-          limits:
+-            cpu: 250m
+-            memory: 1Gi
+-          requests:
+-            cpu: 100m
+-            memory: 512Mi
+-        volumeMounts:
+-        - mountPath: /var/lib/postgresql/data
+-          name: postgresdb
+-          subPath: postgres
++        - envFrom:
++            - configMapRef:
++                name: environment-config
++            - configMapRef:
++                name: ledger-db-config
++            - configMapRef:
++                name: demo-data-config
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.2@sha256:abf589513b05769093862ed6faf405b0540cc4fb3c89a19e212842cb9acd04e4
++          name: postgres
++          ports:
++            - containerPort: 5432
++          resources:
++            limits:
++              cpu: 250m
++              memory: 1Gi
++            requests:
++              cpu: 100m
++              memory: 512Mi
++          volumeMounts:
++            - mountPath: /var/lib/postgresql/data
++              name: postgresdb
++              subPath: postgres
++      serviceAccount: bank-of-anthos
+@@ -93,2 +109,2 @@ spec:
+-      - emptyDir: {}
+-        name: postgresdb
++        - emptyDir: {}
++          name: postgresdb
+\ No newline at end of file
+diff --git a/kubernetes-manifests/ledger-writer.yaml b/kubernetes-manifests/ledger-writer.yaml
+index bf515bb8..e63f1df1 100644
+--- a/kubernetes-manifests/ledger-writer.yaml
++++ b/kubernetes-manifests/ledger-writer.yaml
+@@ -26,3 +26,3 @@ spec:
+-  - name: http
+-    port: 8080
+-    targetPort: 8080
++    - name: http
++      port: 8080
++      targetPort: 8080
+@@ -66,62 +66,61 @@ spec:
+-      - env:
+-        - name: VERSION
+-          value: v0.6.1
+-        - name: PORT
+-          value: "8080"
+-        - name: ENABLE_TRACING
+-          value: "true"
+-        - name: ENABLE_METRICS
+-          value: "true"
+-        - name: JVM_OPTS
+-          value: -XX:+UnlockExperimentalVMOptions -XX:+UseCGroupMemoryLimitForHeap
+-            -Xms256m -Xmx512m
+-        - name: LOG_LEVEL
+-          value: info
+-        - name: NAMESPACE
+-          valueFrom:
+-            fieldRef:
+-              fieldPath: metadata.namespace
+-        envFrom:
+-        - configMapRef:
+-            name: environment-config
+-        - configMapRef:
+-            name: service-api-config
+-        - configMapRef:
+-            name: ledger-db-config
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.1@sha256:5087bc9f032dee70fda80063d659c3e1e34c7058c8b650d2128a8bdbbd4e5f4d
+-        name: ledgerwriter
+-        readinessProbe:
+-          httpGet:
+-            path: /ready
+-            port: 8080
+-          initialDelaySeconds: 60
+-          periodSeconds: 5
+-          timeoutSeconds: 10
+-        resources:
+-          limits:
+-            cpu: 500m
+-            ephemeral-storage: 0.5Gi
+-            memory: 512Mi
+-          requests:
+-            cpu: 100m
+-            ephemeral-storage: 0.5Gi
+-            memory: 256Mi
+-        securityContext:
+-          allowPrivilegeEscalation: false
+-          capabilities:
+-            drop:
+-            - all
+-          privileged: false
+-          readOnlyRootFilesystem: true
+-        startupProbe:
+-          failureThreshold: 30
+-          httpGet:
+-            path: /ready
+-            port: 8080
+-          periodSeconds: 10
+-        volumeMounts:
+-        - mountPath: /tmp
+-          name: tmp
+-        - mountPath: /tmp/.ssh
+-          name: publickey
+-          readOnly: true
++        - env:
++            - name: VERSION
++              value: v0.6.2
++            - name: PORT
++              value: "8080"
++            - name: ENABLE_TRACING
++              value: "true"
++            - name: ENABLE_METRICS
++              value: "true"
++            - name: JVM_OPTS
++              value: -XX:+UnlockExperimentalVMOptions -XX:+UseCGroupMemoryLimitForHeap -Xms256m -Xmx512m
++            - name: LOG_LEVEL
++              value: info
++            - name: NAMESPACE
++              valueFrom:
++                fieldRef:
++                  fieldPath: metadata.namespace
++          envFrom:
++            - configMapRef:
++                name: environment-config
++            - configMapRef:
++                name: service-api-config
++            - configMapRef:
++                name: ledger-db-config
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.2@sha256:d973448da63ba87b0d826ebb91ceba3f8ff1bd26f46a055f3fa7d7818c342f88
++          name: ledgerwriter
++          readinessProbe:
++            httpGet:
++              path: /ready
++              port: 8080
++            initialDelaySeconds: 60
++            periodSeconds: 5
++            timeoutSeconds: 10
++          resources:
++            limits:
++              cpu: 500m
++              ephemeral-storage: 0.5Gi
++              memory: 512Mi
++            requests:
++              cpu: 100m
++              ephemeral-storage: 0.5Gi
++              memory: 256Mi
++          securityContext:
++            allowPrivilegeEscalation: false
++            capabilities:
++              drop:
++                - all
++            privileged: false
++            readOnlyRootFilesystem: true
++          startupProbe:
++            failureThreshold: 30
++            httpGet:
++              path: /ready
++              port: 8080
++            periodSeconds: 10
++          volumeMounts:
++            - mountPath: /tmp
++              name: tmp
++            - mountPath: /tmp/.ssh
++              name: publickey
++              readOnly: true
+@@ -136,8 +135,8 @@ spec:
+-      - emptyDir: {}
+-        name: tmp
+-      - name: publickey
+-        secret:
+-          items:
+-          - key: jwtRS256.key.pub
+-            path: publickey
+-          secretName: jwt-key
++        - emptyDir: {}
++          name: tmp
++        - name: publickey
++          secret:
++            items:
++              - key: jwtRS256.key.pub
++                path: publickey
++            secretName: jwt-key
+\ No newline at end of file
+diff --git a/kubernetes-manifests/loadgenerator.yaml b/kubernetes-manifests/loadgenerator.yaml
+index 28ad4401..547d6b9b 100644
+--- a/kubernetes-manifests/loadgenerator.yaml
++++ b/kubernetes-manifests/loadgenerator.yaml
+@@ -42,23 +42,23 @@ spec:
+-      - env:
+-        - name: FRONTEND_ADDR
+-          value: frontend:80
+-        - name: USERS
+-          value: "5"
+-        - name: LOG_LEVEL
+-          value: error
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/loadgenerator:v0.6.1@sha256:3bb01473ed1b71b97e0a9c77f1e16db2f8e281344add5fb53d2bb2d889158f46
+-        name: loadgenerator
+-        resources:
+-          limits:
+-            cpu: 250m
+-            memory: 1Gi
+-          requests:
+-            cpu: 100m
+-            memory: 512Mi
+-        securityContext:
+-          allowPrivilegeEscalation: false
+-          capabilities:
+-            drop:
+-            - all
+-          privileged: false
+-          readOnlyRootFilesystem: true
++        - env:
++            - name: FRONTEND_ADDR
++              value: frontend:80
++            - name: USERS
++              value: "5"
++            - name: LOG_LEVEL
++              value: error
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/loadgenerator:v0.6.2@sha256:8982f3569bc7d1de97aee3be388b4d7eee076c5c9640c2be6bc3d4a58a9898d4
++          name: loadgenerator
++          resources:
++            limits:
++              cpu: 250m
++              memory: 1Gi
++            requests:
++              cpu: 100m
++              memory: 512Mi
++          securityContext:
++            allowPrivilegeEscalation: false
++            capabilities:
++              drop:
++                - all
++            privileged: false
++            readOnlyRootFilesystem: true
+diff --git a/kubernetes-manifests/transaction-history.yaml b/kubernetes-manifests/transaction-history.yaml
+index 29f6781e..b31bd0ae 100644
+--- a/kubernetes-manifests/transaction-history.yaml
++++ b/kubernetes-manifests/transaction-history.yaml
+@@ -26,3 +26,3 @@ spec:
+-  - name: http
+-    port: 8080
+-    targetPort: 8080
++    - name: http
++      port: 8080
++      targetPort: 8080
+@@ -66,75 +66,74 @@ spec:
+-      - env:
+-        - name: VERSION
+-          value: v0.6.1
+-        - name: PORT
+-          value: "8080"
+-        - name: ENABLE_TRACING
+-          value: "true"
+-        - name: ENABLE_METRICS
+-          value: "true"
+-        - name: POLL_MS
+-          value: "100"
+-        - name: CACHE_SIZE
+-          value: "1000"
+-        - name: CACHE_MINUTES
+-          value: "60"
+-        - name: HISTORY_LIMIT
+-          value: "100"
+-        - name: JVM_OPTS
+-          value: -XX:+UnlockExperimentalVMOptions -XX:+UseCGroupMemoryLimitForHeap
+-            -Xms256m -Xmx512m
+-        - name: LOG_LEVEL
+-          value: info
+-        - name: NAMESPACE
+-          valueFrom:
+-            fieldRef:
+-              fieldPath: metadata.namespace
+-        envFrom:
+-        - configMapRef:
+-            name: environment-config
+-        - configMapRef:
+-            name: ledger-db-config
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/transactionhistory:v0.6.1@sha256:bba73286ab53f8adba4381562e1c0b6c9b6a69c331a5acb3133379c356b5672f
+-        livenessProbe:
+-          httpGet:
+-            path: /healthy
+-            port: 8080
+-          initialDelaySeconds: 120
+-          periodSeconds: 5
+-          timeoutSeconds: 10
+-        name: transactionhistory
+-        readinessProbe:
+-          httpGet:
+-            path: /ready
+-            port: 8080
+-          initialDelaySeconds: 60
+-          periodSeconds: 5
+-          timeoutSeconds: 10
+-        resources:
+-          limits:
+-            cpu: 500m
+-            ephemeral-storage: 0.5Gi
+-            memory: 512Mi
+-          requests:
+-            cpu: 100m
+-            ephemeral-storage: 0.5Gi
+-            memory: 256Mi
+-        securityContext:
+-          allowPrivilegeEscalation: false
+-          capabilities:
+-            drop:
+-            - all
+-          privileged: false
+-          readOnlyRootFilesystem: true
+-        startupProbe:
+-          failureThreshold: 30
+-          httpGet:
+-            path: /healthy
+-            port: 8080
+-          periodSeconds: 10
+-        volumeMounts:
+-        - mountPath: /tmp
+-          name: tmp
+-        - mountPath: /tmp/.ssh
+-          name: publickey
+-          readOnly: true
++        - env:
++            - name: VERSION
++              value: v0.6.2
++            - name: PORT
++              value: "8080"
++            - name: ENABLE_TRACING
++              value: "true"
++            - name: ENABLE_METRICS
++              value: "true"
++            - name: POLL_MS
++              value: "100"
++            - name: CACHE_SIZE
++              value: "1000"
++            - name: CACHE_MINUTES
++              value: "60"
++            - name: HISTORY_LIMIT
++              value: "100"
++            - name: JVM_OPTS
++              value: -XX:+UnlockExperimentalVMOptions -XX:+UseCGroupMemoryLimitForHeap -Xms256m -Xmx512m
++            - name: LOG_LEVEL
++              value: info
++            - name: NAMESPACE
++              valueFrom:
++                fieldRef:
++                  fieldPath: metadata.namespace
++          envFrom:
++            - configMapRef:
++                name: environment-config
++            - configMapRef:
++                name: ledger-db-config
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/transactionhistory:v0.6.2@sha256:553869591f27efb035c981175cfd43c6904d0fec6b214080f0f61c65bb621898
++          livenessProbe:
++            httpGet:
++              path: /healthy
++              port: 8080
++            initialDelaySeconds: 120
++            periodSeconds: 5
++            timeoutSeconds: 10
++          name: transactionhistory
++          readinessProbe:
++            httpGet:
++              path: /ready
++              port: 8080
++            initialDelaySeconds: 60
++            periodSeconds: 5
++            timeoutSeconds: 10
++          resources:
++            limits:
++              cpu: 500m
++              ephemeral-storage: 0.5Gi
++              memory: 512Mi
++            requests:
++              cpu: 100m
++              ephemeral-storage: 0.5Gi
++              memory: 256Mi
++          securityContext:
++            allowPrivilegeEscalation: false
++            capabilities:
++              drop:
++                - all
++            privileged: false
++            readOnlyRootFilesystem: true
++          startupProbe:
++            failureThreshold: 30
++            httpGet:
++              path: /healthy
++              port: 8080
++            periodSeconds: 10
++          volumeMounts:
++            - mountPath: /tmp
++              name: tmp
++            - mountPath: /tmp/.ssh
++              name: publickey
++              readOnly: true
+@@ -149,8 +148,8 @@ spec:
+-      - emptyDir: {}
+-        name: tmp
+-      - name: publickey
+-        secret:
+-          items:
+-          - key: jwtRS256.key.pub
+-            path: publickey
+-          secretName: jwt-key
++        - emptyDir: {}
++          name: tmp
++        - name: publickey
++          secret:
++            items:
++              - key: jwtRS256.key.pub
++                path: publickey
++            secretName: jwt-key
+\ No newline at end of file
+diff --git a/kubernetes-manifests/userservice.yaml b/kubernetes-manifests/userservice.yaml
+index 1acbe6ae..b4c5f8da 100644
+--- a/kubernetes-manifests/userservice.yaml
++++ b/kubernetes-manifests/userservice.yaml
+@@ -26,3 +26,3 @@ spec:
+-  - name: http
+-    port: 8080
+-    targetPort: 8080
++    - name: http
++      port: 8080
++      targetPort: 8080
+@@ -66,52 +66,52 @@ spec:
+-      - env:
+-        - name: VERSION
+-          value: v0.6.1
+-        - name: PORT
+-          value: "8080"
+-        - name: ENABLE_TRACING
+-          value: "true"
+-        - name: TOKEN_EXPIRY_SECONDS
+-          value: "3600"
+-        - name: PRIV_KEY_PATH
+-          value: /tmp/.ssh/privatekey
+-        - name: LOG_LEVEL
+-          value: info
+-        envFrom:
+-        - configMapRef:
+-            name: environment-config
+-        - configMapRef:
+-            name: accounts-db-config
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.1@sha256:b73e5b03c077ff1e7214885b986f6e9ecb444f78d206c4d3864265449c71b19b
+-        name: userservice
+-        ports:
+-        - containerPort: 8080
+-          name: http-server
+-        readinessProbe:
+-          httpGet:
+-            path: /ready
+-            port: 8080
+-          initialDelaySeconds: 10
+-          periodSeconds: 5
+-          timeoutSeconds: 10
+-        resources:
+-          limits:
+-            cpu: 500m
+-            ephemeral-storage: 0.25Gi
+-            memory: 256Mi
+-          requests:
+-            cpu: 260m
+-            ephemeral-storage: 0.25Gi
+-            memory: 128Mi
+-        securityContext:
+-          allowPrivilegeEscalation: false
+-          capabilities:
+-            drop:
+-            - all
+-          privileged: false
+-          readOnlyRootFilesystem: true
+-        volumeMounts:
+-        - mountPath: /tmp
+-          name: tmp
+-        - mountPath: /tmp/.ssh
+-          name: keys
+-          readOnly: true
++        - env:
++            - name: VERSION
++              value: v0.6.2
++            - name: PORT
++              value: "8080"
++            - name: ENABLE_TRACING
++              value: "true"
++            - name: TOKEN_EXPIRY_SECONDS
++              value: "3600"
++            - name: PRIV_KEY_PATH
++              value: /tmp/.ssh/privatekey
++            - name: LOG_LEVEL
++              value: info
++          envFrom:
++            - configMapRef:
++                name: environment-config
++            - configMapRef:
++                name: accounts-db-config
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.2@sha256:b961e044e1897919ec58fa25d067488f54f0d800b53df04ee330906456ab7b57
++          name: userservice
++          ports:
++            - containerPort: 8080
++              name: http-server
++          readinessProbe:
++            httpGet:
++              path: /ready
++              port: 8080
++            initialDelaySeconds: 10
++            periodSeconds: 5
++            timeoutSeconds: 10
++          resources:
++            limits:
++              cpu: 500m
++              ephemeral-storage: 0.25Gi
++              memory: 256Mi
++            requests:
++              cpu: 260m
++              ephemeral-storage: 0.25Gi
++              memory: 128Mi
++          securityContext:
++            allowPrivilegeEscalation: false
++            capabilities:
++              drop:
++                - all
++            privileged: false
++            readOnlyRootFilesystem: true
++          volumeMounts:
++            - mountPath: /tmp
++              name: tmp
++            - mountPath: /tmp/.ssh
++              name: keys
++              readOnly: true
+@@ -126,10 +126,10 @@ spec:
+-      - emptyDir: {}
+-        name: tmp
+-      - name: keys
+-        secret:
+-          items:
+-          - key: jwtRS256.key
+-            path: privatekey
+-          - key: jwtRS256.key.pub
+-            path: publickey
+-          secretName: jwt-key
++        - emptyDir: {}
++          name: tmp
++        - name: keys
++          secret:
++            items:
++              - key: jwtRS256.key
++                path: privatekey
++              - key: jwtRS256.key.pub
++                path: publickey
++            secretName: jwt-key
+\ No newline at end of file

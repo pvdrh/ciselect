@@ -1,0 +1,28 @@
+diff --git a/README.md b/README.md
+index 495de593..5d13813d 100644
+--- a/README.md
++++ b/README.md
+@@ -129 +129 @@ The following button opens up an interactive tutorial showing how to deploy Bank
+-- **Anthos Service Mesh**: ASM requires Workload Identity to be enabled in your GKE cluster. [See the workload identity instructions](/docs/workload-identity.md) to configure and deploy the app. Then, apply `extras/istio-manifests/` to your cluster to configure frontend ingress.
++- **Anthos Service Mesh**: ASM requires Workload Identity to be enabled in your GKE cluster. [See the workload identity instructions](/docs/workload-identity.md) to configure and deploy the app. Then, apply `extras/istio/` to your cluster to configure frontend ingress.
+diff --git a/docs/releasing/README.md b/docs/releasing/README.md
+index 71ea0538..9b71d9fe 100644
+--- a/docs/releasing/README.md
++++ b/docs/releasing/README.md
+@@ -10 +10 @@ This document describes how maintainers can tag and push a new release of Bank o
+-   - User can deploy Bank of Anthos on a GKE cluster with the latest Anthos Service Mesh enabled, by deploying `extras/istio-manifests/` on top of the kubernetes manifests.
++   - User can deploy Bank of Anthos on a GKE cluster with the latest Anthos Service Mesh enabled, by deploying `extras/istio/` on top of the kubernetes manifests.
+diff --git a/docs/troubleshooting.md b/docs/troubleshooting.md
+index 3fb78451..696e76c0 100644
+--- a/docs/troubleshooting.md
++++ b/docs/troubleshooting.md
+@@ -94 +94 @@ You may see a `503: Service Unavailble` error if you have added Istio or Anthos
+-Make sure you've deployed the `VirtualService` and `Gateway` resources provided in [`istio-manifests/`](/extras/istio-manifests), and that they're deployed into the namespace where the app is running. If you've modified the frontend's Service or Deployment port, make sure the `VirtualService` port is updated, too.  
++Make sure you've deployed the `VirtualService` and `Gateway` resources provided in [`istio/`](/extras/istio), and that they're deployed into the namespace where the app is running. If you've modified the frontend's Service or Deployment port, make sure the `VirtualService` port is updated, too.  
+diff --git a/extras/asm-multicluster/README.md b/extras/asm-multicluster/README.md
+index 508e3264..c940bd0a 100644
+--- a/extras/asm-multicluster/README.md
++++ b/extras/asm-multicluster/README.md
+@@ -81 +81 @@ kubectl apply -f ../../kubernetes-manifests/loadgenerator.yaml
+-kubectl apply -f ../../extras/istio-manifests/frontend-ingress.yaml
++kubectl apply -f ../../extras/istio/frontend-ingress.yaml

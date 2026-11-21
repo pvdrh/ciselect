@@ -1,0 +1,21 @@
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 39ab44cd..04adb4eb 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -71 +71 @@ grpcio==1.59.0
+-grpcio-status==1.58.0
++grpcio-status==1.59.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 39ab44cd..04adb4eb 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -71 +71 @@ grpcio==1.59.0
+-grpcio-status==1.58.0
++grpcio-status==1.59.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index b2a8e1af..dd8a208c 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -41 +41 @@ grpcio==1.59.0
+-grpcio-status==1.58.0
++grpcio-status==1.59.0

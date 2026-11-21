@@ -1,0 +1,7 @@
+diff --git a/src/ledger/balancereader/pom.xml b/src/ledger/balancereader/pom.xml
+index 46658364..697f2bb6 100644
+--- a/src/ledger/balancereader/pom.xml
++++ b/src/ledger/balancereader/pom.xml
+@@ -145 +145 @@
+-            <version>2.22.0</version>
++            <version>2.22.1</version>

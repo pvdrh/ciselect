@@ -1,0 +1,7 @@
+diff --git a/extras/backup/kubernetes-manifests/ledger-db.yaml b/extras/backup/kubernetes-manifests/ledger-db.yaml
+index 20f67dbf..1ebbeb06 100644
+--- a/extras/backup/kubernetes-manifests/ledger-db.yaml
++++ b/extras/backup/kubernetes-manifests/ledger-db.yaml
+@@ -69 +69 @@ spec:
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.2@sha256:abf589513b05769093862ed6faf405b0540cc4fb3c89a19e212842cb9acd04e4
++        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.3@sha256:81f877ed985dc1054f81b4233e93493ca0156047fd0fdbc77e7f31799cb9b872

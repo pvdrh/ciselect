@@ -1,0 +1,42 @@
+diff --git a/README.md b/README.md
+index 65a66a59..495de593 100644
+--- a/README.md
++++ b/README.md
+@@ -3 +3,2 @@
+-[![Website](https://img.shields.io/website?label=live%20demo&url=https%3A%2F%2Fbank-of-anthos.xyz%2F)](https://bank-of-anthos.xyz)
++[![Website](https://img.shields.io/website?url=https%3A%2F%2Fcymbal-bank.fsi.cymbal.dev%2F&label=live%20demo
++)](https://cymbal-bank.fsi.cymbal.dev)
+diff --git a/docs/ci-cd-pipeline.md b/docs/ci-cd-pipeline.md
+index 1b036e31..84bb9db4 100644
+--- a/docs/ci-cd-pipeline.md
++++ b/docs/ci-cd-pipeline.md
+@@ -3 +3 @@
+-This document introduces the CI/CD pipeline that powers Bank of Anthos' production instance (hosted here: https://bank-of-anthos.xyz/) as well as how you can get started deploying it in your own Google Cloud project (with your own domain name).
++This document introduces the CI/CD pipeline that powers Bank of Anthos' production instance (hosted here: https://cymbal-bank.fsi.cymbal.dev/) as well as how you can get started deploying it in your own Google Cloud project (with your own domain name).
+@@ -107 +107 @@ These steps are necessary for all Google Cloud projects that are _not_ `bank-of-
+-1. Replace all occurrences of `bank-of-anthos.xyz` in the Terraform scripts with your domain name.
++1. Replace all occurrences of `cymbal-bank.fsi.cymbal.dev` in the Terraform scripts with your domain name.
+@@ -110 +110 @@ These steps are necessary for all Google Cloud projects that are _not_ `bank-of-
+-   find src/frontend/* -type f -exec sed -i 's/bank-of-anthos.xyz/'"$DOMAIN"'/g' {} +
++   find src/frontend/* -type f -exec sed -i 's/cymbal-bank.fsi.cymbal.dev/'"$DOMAIN"'/g' {} +
+diff --git a/docs/releasing/README.md b/docs/releasing/README.md
+index 67b2ebd7..71ea0538 100644
+--- a/docs/releasing/README.md
++++ b/docs/releasing/README.md
+@@ -96 +96 @@ Once the release notes are published, you should then replace the version of the
+-4. Verify that the production environment is still up and running: https://bank-of-anthos.xyz
++4. Verify that the production environment is still up and running: https://cymbal-bank.fsi.cymbal.dev
+diff --git a/extras/tls-domain-managedcerts/managed-certificates.yaml b/extras/tls-domain-managedcerts/managed-certificates.yaml
+index 0e42e2f7..e47fa8de 100644
+--- a/extras/tls-domain-managedcerts/managed-certificates.yaml
++++ b/extras/tls-domain-managedcerts/managed-certificates.yaml
+@@ -21 +21 @@ spec:
+-    - bank-of-anthos.xyz  # repace me with DNS name mapped to bank-address
++    - cymbal-bank.fsi.cymbal.dev  # repace me with DNS name mapped to bank-address
+diff --git a/src/frontend/k8s/overlays/production/managed-certificate.yaml b/src/frontend/k8s/overlays/production/managed-certificate.yaml
+index e47a7813..48adbe37 100644
+--- a/src/frontend/k8s/overlays/production/managed-certificate.yaml
++++ b/src/frontend/k8s/overlays/production/managed-certificate.yaml
+@@ -20 +20 @@ spec:
+-    - bank-of-anthos.xyz
++    - cymbal-bank.fsi.cymbal.dev

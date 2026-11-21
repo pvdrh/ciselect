@@ -1,0 +1,6 @@
+diff --git a/src/accounts/accounts-db/initdb/0-accounts-schema.sql b/src/accounts/accounts-db/initdb/0-accounts-schema.sql
+index 212962a6..3eadd454 100644
+--- a/src/accounts/accounts-db/initdb/0-accounts-schema.sql
++++ b/src/accounts/accounts-db/initdb/0-accounts-schema.sql
+@@ -46,0 +47 @@ CREATE INDEX IF NOT EXISTS idx_contacts_username ON contacts (username);
++ciselect_synth = 1

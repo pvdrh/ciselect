@@ -1,0 +1,28 @@
+diff --git a/src/ledger/balancereader/pom.xml b/src/ledger/balancereader/pom.xml
+index 9486bb1f..cbbe4ce9 100644
+--- a/src/ledger/balancereader/pom.xml
++++ b/src/ledger/balancereader/pom.xml
+@@ -46 +46 @@
+-                <version>4.10.3</version>
++                <version>5.4.3</version>
+diff --git a/src/ledger/ledgerwriter/pom.xml b/src/ledger/ledgerwriter/pom.xml
+index 64333f26..47227309 100644
+--- a/src/ledger/ledgerwriter/pom.xml
++++ b/src/ledger/ledgerwriter/pom.xml
+@@ -46 +46 @@
+-                <version>4.10.3</version>
++                <version>5.4.3</version>
+diff --git a/src/ledger/transactionhistory/pom.xml b/src/ledger/transactionhistory/pom.xml
+index 095d6ac5..e8247683 100644
+--- a/src/ledger/transactionhistory/pom.xml
++++ b/src/ledger/transactionhistory/pom.xml
+@@ -46 +46 @@
+-                <version>4.10.3</version>
++                <version>5.4.3</version>
+diff --git a/src/ledgermonolith/pom.xml b/src/ledgermonolith/pom.xml
+index b5dc01ce..f548f805 100644
+--- a/src/ledgermonolith/pom.xml
++++ b/src/ledgermonolith/pom.xml
+@@ -46 +46 @@
+-                <version>4.10.3</version>
++                <version>5.4.3</version>

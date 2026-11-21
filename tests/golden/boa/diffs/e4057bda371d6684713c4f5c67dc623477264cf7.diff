@@ -1,0 +1,6 @@
+diff --git a/src/ledger/balancereader/src/main/java/anthos/samples/bankofanthos/balancereader/BalanceCache.java b/src/ledger/balancereader/src/main/java/anthos/samples/bankofanthos/balancereader/BalanceCache.java
+index bbb162fe..a23ce6a8 100644
+--- a/src/ledger/balancereader/src/main/java/anthos/samples/bankofanthos/balancereader/BalanceCache.java
++++ b/src/ledger/balancereader/src/main/java/anthos/samples/bankofanthos/balancereader/BalanceCache.java
+@@ -74,0 +75 @@ public class BalanceCache {
++// ciselect-synth

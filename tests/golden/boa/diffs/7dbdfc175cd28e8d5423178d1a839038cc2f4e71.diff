@@ -1,0 +1,18 @@
+diff --git a/src/ledger/balancereader/src/main/resources/application.properties b/src/ledger/balancereader/src/main/resources/application.properties
+index 9c33504b..904c3380 100644
+--- a/src/ledger/balancereader/src/main/resources/application.properties
++++ b/src/ledger/balancereader/src/main/resources/application.properties
+@@ -19,0 +20 @@ spring.sleuth.enabled = ${ENABLE_TRACING}
++spring.cloud.gcp.trace.enabled=${ENABLE_TRACING}
+diff --git a/src/ledger/ledgerwriter/src/main/resources/application.properties b/src/ledger/ledgerwriter/src/main/resources/application.properties
+index 9c33504b..904c3380 100644
+--- a/src/ledger/ledgerwriter/src/main/resources/application.properties
++++ b/src/ledger/ledgerwriter/src/main/resources/application.properties
+@@ -19,0 +20 @@ spring.sleuth.enabled = ${ENABLE_TRACING}
++spring.cloud.gcp.trace.enabled=${ENABLE_TRACING}
+diff --git a/src/ledger/transactionhistory/src/main/resources/application.properties b/src/ledger/transactionhistory/src/main/resources/application.properties
+index 9c33504b..904c3380 100644
+--- a/src/ledger/transactionhistory/src/main/resources/application.properties
++++ b/src/ledger/transactionhistory/src/main/resources/application.properties
+@@ -19,0 +20 @@ spring.sleuth.enabled = ${ENABLE_TRACING}
++spring.cloud.gcp.trace.enabled=${ENABLE_TRACING}

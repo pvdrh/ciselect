@@ -1,0 +1,14 @@
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index b80517eb..8013be63 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -6 +6 @@ cryptography==44.0.1
+-gunicorn==22.0.0
++gunicorn==23.0.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 0a9925e9..852fc492 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -46 +46 @@ grpcio-status==1.66.2
+-gunicorn==22.0.0
++gunicorn==23.0.0

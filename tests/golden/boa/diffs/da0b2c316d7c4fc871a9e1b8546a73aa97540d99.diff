@@ -1,0 +1,69 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 0c4b886c..23069afb 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -10 +10 @@ cryptography==42.0.5
+-flask==3.0.2
++flask==3.0.3
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index b8bb2231..eea3fa98 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -41 +41 @@ deprecated==1.2.14
+-flask==3.0.2
++flask==3.0.3
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 0c4b886c..23069afb 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -10 +10 @@ cryptography==42.0.5
+-flask==3.0.2
++flask==3.0.3
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index b8bb2231..eea3fa98 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -41 +41 @@ deprecated==1.2.14
+-flask==3.0.2
++flask==3.0.3
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 850f0cf6..b885d527 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -1 +1 @@
+-flask==3.0.2
++flask==3.0.3
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index b0bcbdef..d48429ce 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -23 +23 @@ deprecated==1.2.14
+-flask==3.0.2
++flask==3.0.3
+@@ -46 +46 @@ gunicorn==21.2.0
+-idna==3.6
++idna==3.7
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index af75e126..14b7e882 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -34 +34 @@ gevent==24.2.1
+-geventhttpclient==2.0.12
++geventhttpclient==2.2.0
+@@ -38 +38 @@ greenlet==3.0.3
+-idna==3.6
++idna==3.7
+@@ -54 +54 @@ psutil==5.9.8
+-pyzmq==25.1.2
++pyzmq==26.0.0
+@@ -60,2 +59,0 @@ roundrobin==0.0.4
+-six==1.16.0
+-    # via geventhttpclient
+@@ -63 +61,3 @@ urllib3==2.2.1
+-    # via requests
++    # via
++    #   geventhttpclient
++    #   requests
+@@ -71 +71 @@ zope-event==5.0
+-zope-interface==6.2
++zope-interface==6.3

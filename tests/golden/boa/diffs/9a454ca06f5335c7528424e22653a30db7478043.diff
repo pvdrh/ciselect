@@ -1,0 +1,30 @@
+diff --git a/src/accounts/cloudbuild.yaml b/src/accounts/cloudbuild.yaml
+index 0bfce369..e7e0a844 100644
+--- a/src/accounts/cloudbuild.yaml
++++ b/src/accounts/cloudbuild.yaml
+@@ -19 +19 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1
++  - name: gcr.io/k8s-skaffold/skaffold:v2.8.0
+@@ -31 +31 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # python set up should be baked into a custom builder image to speed up build times
++  - name: gcr.io/k8s-skaffold/skaffold:v2.8.0 # python set up should be baked into a custom builder image to speed up build times
+diff --git a/src/frontend/cloudbuild.yaml b/src/frontend/cloudbuild.yaml
+index db9ac077..5828fd7c 100644
+--- a/src/frontend/cloudbuild.yaml
++++ b/src/frontend/cloudbuild.yaml
+@@ -18 +18 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1
++  - name: gcr.io/k8s-skaffold/skaffold:v2.8.0
+@@ -28 +28 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # python set up should be baked into a custom builder image to speed up build times
++  - name: gcr.io/k8s-skaffold/skaffold:v2.8.0 # python set up should be baked into a custom builder image to speed up build times
+diff --git a/src/ledger/cloudbuild.yaml b/src/ledger/cloudbuild.yaml
+index 74686dfc..c3023fd6 100644
+--- a/src/ledger/cloudbuild.yaml
++++ b/src/ledger/cloudbuild.yaml
+@@ -19 +19 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1
++  - name: gcr.io/k8s-skaffold/skaffold:v2.8.0
+@@ -31 +31 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1
++  - name: gcr.io/k8s-skaffold/skaffold:v2.8.0

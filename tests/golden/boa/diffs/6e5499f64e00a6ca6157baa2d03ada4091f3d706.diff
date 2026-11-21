@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/Dockerfile b/src/accounts/contacts/Dockerfile
+index b6da4363..895c2b2a 100644
+--- a/src/accounts/contacts/Dockerfile
++++ b/src/accounts/contacts/Dockerfile
+@@ -40 +40 @@ ENV PYTHONUNBUFFERED=0
+-ENV LOG_LEVEL info
++ENV LOG_LEVEL=info
+diff --git a/src/accounts/userservice/Dockerfile b/src/accounts/userservice/Dockerfile
+index afca4eab..90b2b9df 100644
+--- a/src/accounts/userservice/Dockerfile
++++ b/src/accounts/userservice/Dockerfile
+@@ -40 +40 @@ ENV PYTHONUNBUFFERED=0
+-ENV LOG_LEVEL info
++ENV LOG_LEVEL=info
+diff --git a/src/frontend/Dockerfile b/src/frontend/Dockerfile
+index c53c0f1a..caa5cf48 100644
+--- a/src/frontend/Dockerfile
++++ b/src/frontend/Dockerfile
+@@ -40 +40 @@ ENV PYTHONUNBUFFERED=0
+-ENV LOG_LEVEL info
++ENV LOG_LEVEL=info
+diff --git a/src/loadgenerator/Dockerfile b/src/loadgenerator/Dockerfile
+index 714cb2f0..222ab4bf 100644
+--- a/src/loadgenerator/Dockerfile
++++ b/src/loadgenerator/Dockerfile
+@@ -46 +46 @@ ENV GEVENT_SUPPORT=True
+-ENV LOG_LEVEL info
++ENV LOG_LEVEL=info

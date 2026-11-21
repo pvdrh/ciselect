@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index b2c591ca..1f942c57 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -17 +17 @@ grpcio==1.66.1
+-gunicorn==22.0.0
++gunicorn==23.0.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index f6a35523..d82684cf 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -76 +76 @@ grpcio-status==1.62.3
+-gunicorn==22.0.0
++gunicorn==23.0.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index b2c591ca..1f942c57 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -17 +17 @@ grpcio==1.66.1
+-gunicorn==22.0.0
++gunicorn==23.0.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index f3d1efe7..0027c1c9 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -76 +76 @@ grpcio-status==1.62.3
+-gunicorn==22.0.0
++gunicorn==23.0.0

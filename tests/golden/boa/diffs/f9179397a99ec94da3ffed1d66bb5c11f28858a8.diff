@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index b9306ace..266371e5 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -51 +51 @@ wrapt==1.15.0
+-zipp==3.16.2
++zipp==3.17.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 806f5e4a..38515aad 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -232 +232 @@ wrapt==1.15.0
+-zipp==3.16.2
++zipp==3.17.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index b9306ace..266371e5 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -51 +51 @@ wrapt==1.15.0
+-zipp==3.16.2
++zipp==3.17.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 806f5e4a..38515aad 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -232 +232 @@ wrapt==1.15.0
+-zipp==3.16.2
++zipp==3.17.0

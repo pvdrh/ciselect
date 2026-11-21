@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 000400c4..0c4b886c 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -18 +18 @@ gunicorn==21.2.0
+-idna==3.6
++idna==3.7
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index ca544f4b..b8bb2231 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -76 +76 @@ gunicorn==21.2.0
+-idna==3.6
++idna==3.7
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 000400c4..0c4b886c 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -18 +18 @@ gunicorn==21.2.0
+-idna==3.6
++idna==3.7
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index ca544f4b..b8bb2231 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -76 +76 @@ gunicorn==21.2.0
+-idna==3.6
++idna==3.7

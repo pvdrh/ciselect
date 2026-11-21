@@ -1,0 +1,133 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index e1e52e84..2aa73c2e 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -10,2 +10,2 @@ cryptography==41.0.7
+-flask==3.0.1
+-google-api-core==2.15.0
++flask==3.0.2
++google-api-core==2.16.2
+@@ -14 +14 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.12.0
++google-cloud-trace==1.13.0
+@@ -16 +16 @@ googleapis-common-protos==1.62.0
+-grpcio==1.60.0
++grpcio==1.60.1
+@@ -22 +22 @@ jinja2==3.1.3
+-markupsafe==2.1.4
++markupsafe==2.1.5
+@@ -47 +47 @@ sqlalchemy==1.4.51
+-urllib3==2.1.0
++urllib3==2.2.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index a578657a..e138c89b 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -43 +43 @@ deprecated==1.2.14
+-flask==3.0.1
++flask==3.0.2
+@@ -45 +45 @@ flask==3.0.1
+-google-api-core[grpc]==2.15.0
++google-api-core[grpc]==2.16.2
+@@ -57 +57 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.12.0
++google-cloud-trace==1.13.0
+@@ -68 +68 @@ greenlet==3.0.3
+-grpcio==1.60.0
++grpcio==1.60.1
+@@ -73 +73 @@ grpcio==1.60.0
+-grpcio-status==1.60.0
++grpcio-status==1.60.1
+@@ -95 +95 @@ jinja2==3.1.3
+-markupsafe==2.1.4
++markupsafe==2.1.5
+@@ -215 +215 @@ typing-extensions==4.9.0
+-urllib3==2.1.0
++urllib3==2.2.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index e1e52e84..2aa73c2e 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -10,2 +10,2 @@ cryptography==41.0.7
+-flask==3.0.1
+-google-api-core==2.15.0
++flask==3.0.2
++google-api-core==2.16.2
+@@ -14 +14 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.12.0
++google-cloud-trace==1.13.0
+@@ -16 +16 @@ googleapis-common-protos==1.62.0
+-grpcio==1.60.0
++grpcio==1.60.1
+@@ -22 +22 @@ jinja2==3.1.3
+-markupsafe==2.1.4
++markupsafe==2.1.5
+@@ -47 +47 @@ sqlalchemy==1.4.51
+-urllib3==2.1.0
++urllib3==2.2.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index a578657a..e138c89b 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -43 +43 @@ deprecated==1.2.14
+-flask==3.0.1
++flask==3.0.2
+@@ -45 +45 @@ flask==3.0.1
+-google-api-core[grpc]==2.15.0
++google-api-core[grpc]==2.16.2
+@@ -57 +57 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.12.0
++google-cloud-trace==1.13.0
+@@ -68 +68 @@ greenlet==3.0.3
+-grpcio==1.60.0
++grpcio==1.60.1
+@@ -73 +73 @@ grpcio==1.60.0
+-grpcio-status==1.60.0
++grpcio-status==1.60.1
+@@ -95 +95 @@ jinja2==3.1.3
+-markupsafe==2.1.4
++markupsafe==2.1.5
+@@ -215 +215 @@ typing-extensions==4.9.0
+-urllib3==2.1.0
++urllib3==2.2.0
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index f6dd1191..f22d384d 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -1 +1 @@
+-flask==3.0.1
++flask==3.0.2
+@@ -3 +3 @@ requests==2.31.0
+-urllib3==2.1.0
++urllib3==2.2.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 65f406dd..4877162f 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -23 +23 @@ deprecated==1.2.14
+-flask==3.0.1
++flask==3.0.2
+@@ -25 +25 @@ flask==3.0.1
+-google-api-core[grpc]==2.16.2
++google-api-core[grpc]==2.17.0
+@@ -33 +33,2 @@ google-auth==2.27.0
+-google-cloud-trace==1.13.0
++    #   google-cloud-trace
++google-cloud-trace==1.13.1
+@@ -140 +141 @@ typing-extensions==4.9.0
+-urllib3==2.1.0
++urllib3==2.2.0
+diff --git a/src/loadgenerator/requirements.in b/src/loadgenerator/requirements.in
+index 5a46d75d..be843612 100644
+--- a/src/loadgenerator/requirements.in
++++ b/src/loadgenerator/requirements.in
+@@ -1 +1 @@
+-locust==2.21.0
++locust==2.22.0
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 4d6aec1c..774320b8 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -44 +44 @@ jinja2==3.1.3
+-locust==2.21.0
++locust==2.22.0

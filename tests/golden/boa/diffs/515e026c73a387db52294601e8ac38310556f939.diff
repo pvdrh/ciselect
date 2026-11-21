@@ -1,0 +1,55 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index d381c33f..ad74ad7e 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -12 +12 @@ google-api-core==2.12.0
+-google-auth==2.17.3
++google-auth==2.23.1
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index f0e54767..4dbd4953 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -48 +48 @@ google-api-core[grpc]==2.12.0
+-google-auth==2.17.3
++google-auth==2.23.1
+@@ -207 +206,0 @@ six==1.16.0
+-    #   google-auth
+@@ -216,0 +216 @@ urllib3==2.0.5
++    #   google-auth
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index d381c33f..ad74ad7e 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -12 +12 @@ google-api-core==2.12.0
+-google-auth==2.17.3
++google-auth==2.23.1
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index f0e54767..4dbd4953 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -48 +48 @@ google-api-core[grpc]==2.12.0
+-google-auth==2.17.3
++google-auth==2.23.1
+@@ -207 +206,0 @@ six==1.16.0
+-    #   google-auth
+@@ -216,0 +216 @@ urllib3==2.0.5
++    #   google-auth
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index ad548656..4e4d86be 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -7 +7 @@ gunicorn==21.2.0
+-google-auth==2.17.3
++google-auth==2.23.1
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 0fda4c2b..6597c5ea 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -27 +27 @@ google-api-core[grpc]==2.12.0
+-google-auth==2.17.3
++google-auth==2.23.1
+@@ -134,2 +133,0 @@ rsa==4.9
+-six==1.16.0
+-    # via google-auth
+@@ -142,0 +141 @@ urllib3==2.0.5
++    #   google-auth

@@ -1,0 +1,7 @@
+diff --git a/src/ledgermonolith/scripts/deploy-monolith.sh b/src/ledgermonolith/scripts/deploy-monolith.sh
+index b559ee67..e5d7f051 100755
+--- a/src/ledgermonolith/scripts/deploy-monolith.sh
++++ b/src/ledgermonolith/scripts/deploy-monolith.sh
+@@ -67 +67 @@ gcloud compute instances create ledgermonolith-service \
+-    --machine-type=n1-standard-1 \
++    --machine-type=e2-medium \

@@ -1,0 +1,12 @@
+diff --git a/.gitignore b/.gitignore
+index 364d47dd..716a2582 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -213 +213,4 @@ venv-*
+-go/
+\ No newline at end of file
++go/
++
++# GitHub Actions Google Cloud credentials JSON
++gha-creds-*.json
+\ No newline at end of file

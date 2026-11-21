@@ -1,0 +1,40 @@
+diff --git a/src/ledger/balancereader/pom.xml b/src/ledger/balancereader/pom.xml
+index 7c393079..fd93afce 100644
+--- a/src/ledger/balancereader/pom.xml
++++ b/src/ledger/balancereader/pom.xml
+@@ -38 +38 @@
+-        <spring-cloud.version>2022.0.4</spring-cloud.version>
++        <spring-cloud.version>2022.0.5</spring-cloud.version>
+@@ -163 +163 @@
+-            <version>5.9.0</version>
++            <version>5.10.0</version>
+diff --git a/src/ledger/ledgerwriter/pom.xml b/src/ledger/ledgerwriter/pom.xml
+index 4f055029..7ff3dadb 100644
+--- a/src/ledger/ledgerwriter/pom.xml
++++ b/src/ledger/ledgerwriter/pom.xml
+@@ -38 +38 @@
+-        <spring-cloud.version>2022.0.4</spring-cloud.version>
++        <spring-cloud.version>2022.0.5</spring-cloud.version>
+@@ -153 +153 @@
+-            <version>5.9.0</version>
++            <version>5.10.0</version>
+diff --git a/src/ledger/transactionhistory/pom.xml b/src/ledger/transactionhistory/pom.xml
+index 467e61a4..d8086903 100644
+--- a/src/ledger/transactionhistory/pom.xml
++++ b/src/ledger/transactionhistory/pom.xml
+@@ -38 +38 @@
+-        <spring-cloud.version>2022.0.4</spring-cloud.version>
++        <spring-cloud.version>2022.0.5</spring-cloud.version>
+@@ -163 +163 @@
+-            <version>5.9.0</version>
++            <version>5.10.0</version>
+diff --git a/src/ledgermonolith/pom.xml b/src/ledgermonolith/pom.xml
+index f91023ec..3e01abe8 100644
+--- a/src/ledgermonolith/pom.xml
++++ b/src/ledgermonolith/pom.xml
+@@ -38 +38 @@
+-        <spring-cloud.version>2022.0.4</spring-cloud.version>
++        <spring-cloud.version>2022.0.5</spring-cloud.version>
+@@ -145 +145 @@
+-            <version>5.9.0</version>
++            <version>5.10.0</version>

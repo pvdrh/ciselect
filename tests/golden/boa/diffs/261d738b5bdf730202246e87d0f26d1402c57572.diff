@@ -1,0 +1,21 @@
+diff --git a/.github/workflows/ui-tests/Dockerfile b/.github/workflows/ui-tests/Dockerfile
+index cf44b106..d7efc6a2 100644
+--- a/.github/workflows/ui-tests/Dockerfile
++++ b/.github/workflows/ui-tests/Dockerfile
+@@ -12 +12 @@
+-FROM cypress/included:13.6.3@sha256:1f342d0c61828a4389d7cd8742a9f704f87ef273c7304de7483f4590f90b5519
++FROM cypress/included:13.6.3@sha256:29358c0f7ddc80f808305a524cd12bc3baaa6119ace9e9f642e1d5a8442b37f7
+diff --git a/src/accounts/accounts-db/Dockerfile b/src/accounts/accounts-db/Dockerfile
+index d2e004bf..f2031dc6 100644
+--- a/src/accounts/accounts-db/Dockerfile
++++ b/src/accounts/accounts-db/Dockerfile
+@@ -14 +14 @@
+-FROM postgres:16.1-alpine@sha256:884718395ee967fc70374563f3b4d72f0c61f48f81868decb9fa452915fe070e
++FROM postgres:16.1-alpine@sha256:b1413d8f37470f1fb355ea833d91855d6e24929e8f4336984c5be0de62947a25
+diff --git a/src/ledger/ledger-db/Dockerfile b/src/ledger/ledger-db/Dockerfile
+index 17744553..dfa81601 100644
+--- a/src/ledger/ledger-db/Dockerfile
++++ b/src/ledger/ledger-db/Dockerfile
+@@ -14 +14 @@
+-FROM postgres:16.1-alpine@sha256:884718395ee967fc70374563f3b4d72f0c61f48f81868decb9fa452915fe070e
++FROM postgres:16.1-alpine@sha256:b1413d8f37470f1fb355ea833d91855d6e24929e8f4336984c5be0de62947a25

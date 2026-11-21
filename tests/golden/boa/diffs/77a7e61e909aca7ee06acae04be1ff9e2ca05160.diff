@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 9dafcdb1..27cd0dd8 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -40 +40 @@ pyparsing==3.1.1
+-pytest==7.4.0
++pytest==7.4.1
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 65e5bb83..ed662084 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -186 +186 @@ pyparsing==3.1.1
+-pytest==7.4.0
++pytest==7.4.1
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 9dafcdb1..27cd0dd8 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -40 +40 @@ pyparsing==3.1.1
+-pytest==7.4.0
++pytest==7.4.1
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 65e5bb83..ed662084 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -186 +186 @@ pyparsing==3.1.1
+-pytest==7.4.0
++pytest==7.4.1

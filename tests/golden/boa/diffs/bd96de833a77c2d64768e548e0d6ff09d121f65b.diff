@@ -1,0 +1,6 @@
+diff --git a/src/ledger/transactionhistory/src/main/java/anthos/samples/bankofanthos/transactionhistory/JWTVerifierGenerator.java b/src/ledger/transactionhistory/src/main/java/anthos/samples/bankofanthos/transactionhistory/JWTVerifierGenerator.java
+index fcb7abea..54f820f9 100644
+--- a/src/ledger/transactionhistory/src/main/java/anthos/samples/bankofanthos/transactionhistory/JWTVerifierGenerator.java
++++ b/src/ledger/transactionhistory/src/main/java/anthos/samples/bankofanthos/transactionhistory/JWTVerifierGenerator.java
+@@ -77,0 +78 @@ public class JWTVerifierGenerator {
++ciselect_synth = 1

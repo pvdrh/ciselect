@@ -1,0 +1,195 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index ff9e2073..7e1b5a45 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -4 +4 @@ bleach==6.1.0
+-cachetools==5.3.2
++cachetools==5.3.3
+@@ -46 +46 @@ six==1.16.0
+-sqlalchemy==1.4.51
++sqlalchemy==1.4.52
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index b24be2b9..2c7fad70 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -15 +15 @@ blinker==1.7.0
+-cachetools==5.3.2
++cachetools==5.3.3
+@@ -208 +208 @@ six==1.16.0
+-sqlalchemy==1.4.51
++sqlalchemy==1.4.52
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index ff9e2073..7e1b5a45 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -4 +4 @@ bleach==6.1.0
+-cachetools==5.3.2
++cachetools==5.3.3
+@@ -46 +46 @@ six==1.16.0
+-sqlalchemy==1.4.51
++sqlalchemy==1.4.52
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index d5b1faf6..2c7fad70 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -15 +15 @@ blinker==1.7.0
+-cachetools==5.3.2
++cachetools==5.3.3
+@@ -35,5 +35,3 @@ click==8.1.7
+-coverage[toml]==7.4.1
+-    # via
+-    #   coverage
+-    #   pytest-cov
+-cryptography==42.0.4
++coverage[toml]==7.4.3
++    # via pytest-cov
++cryptography==42.0.5
+@@ -45 +43 @@ flask==3.0.2
+-google-api-core[grpc]==2.16.2
++google-api-core[grpc]==2.17.1
+@@ -50 +48 @@ google-api-core[grpc]==2.16.2
+-google-auth==2.27.0
++google-auth==2.28.1
+@@ -54,0 +53 @@ google-auth==2.27.0
++    #   google-cloud-trace
+@@ -57 +56 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.13.0
++google-cloud-trace==1.13.2
+@@ -68 +67 @@ greenlet==3.0.3
+-grpcio==1.60.1
++grpcio==1.62.0
+@@ -73 +72 @@ grpcio==1.60.1
+-grpcio-status==1.60.1
++grpcio-status==1.62.0
+@@ -102 +101 @@ more-itertools==10.2.0
+-opentelemetry-api==1.22.0
++opentelemetry-api==1.23.0
+@@ -114 +113 @@ opentelemetry-exporter-gcp-trace==1.6.0
+-opentelemetry-instrumentation==0.43b0
++opentelemetry-instrumentation==0.44b0
+@@ -119 +118 @@ opentelemetry-instrumentation==0.43b0
+-opentelemetry-instrumentation-flask==0.43b0
++opentelemetry-instrumentation-flask==0.44b0
+@@ -121 +120 @@ opentelemetry-instrumentation-flask==0.43b0
+-opentelemetry-instrumentation-sqlalchemy==0.43b0
++opentelemetry-instrumentation-sqlalchemy==0.44b0
+@@ -123 +122 @@ opentelemetry-instrumentation-sqlalchemy==0.43b0
+-opentelemetry-instrumentation-wsgi==0.43b0
++opentelemetry-instrumentation-wsgi==0.44b0
+@@ -129 +128 @@ opentelemetry-resourcedetector-gcp==1.6.0a0
+-opentelemetry-sdk==1.22.0
++opentelemetry-sdk==1.23.0
+@@ -134 +133 @@ opentelemetry-sdk==1.22.0
+-opentelemetry-semantic-conventions==0.43b0
++opentelemetry-semantic-conventions==0.44b0
+@@ -140 +139 @@ opentelemetry-semantic-conventions==0.43b0
+-opentelemetry-util-http==0.43b0
++opentelemetry-util-http==0.44b0
+@@ -157 +156 @@ proto-plus==1.23.0
+-protobuf==4.25.2
++protobuf==4.25.3
+@@ -209 +208 @@ six==1.16.0
+-sqlalchemy==1.4.51
++sqlalchemy==1.4.52
+@@ -211 +210 @@ sqlalchemy==1.4.51
+-typing-extensions==4.9.0
++typing-extensions==4.10.0
+@@ -215 +214 @@ typing-extensions==4.9.0
+-urllib3==2.2.0
++urllib3==2.2.1
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index ecc9d51a..41b0f281 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -9 +9 @@ blinker==1.7.0
+-cachetools==5.3.2
++cachetools==5.3.3
+@@ -19 +19 @@ click==8.1.7
+-cryptography==42.0.4
++cryptography==42.0.5
+@@ -25,5 +25,3 @@ flask==3.0.2
+-google-api-core[grpc]==2.17.0
+-    # via
+-    #   google-api-core
+-    #   google-cloud-trace
+-google-auth==2.27.0
++google-api-core[grpc]==2.17.1
++    # via google-cloud-trace
++google-auth==2.28.1
+@@ -34 +32 @@ google-auth==2.27.0
+-google-cloud-trace==1.13.1
++google-cloud-trace==1.13.3
+@@ -36 +34 @@ google-cloud-trace==1.13.1
+-googleapis-common-protos==1.62.0
++googleapis-common-protos==1.63.0
+@@ -40 +38 @@ googleapis-common-protos==1.62.0
+-grpcio==1.60.1
++grpcio==1.62.1
+@@ -44 +42 @@ grpcio==1.60.1
+-grpcio-status==1.60.1
++grpcio-status==1.62.1
+@@ -60 +58 @@ markupsafe==2.1.5
+-opentelemetry-api==1.22.0
++opentelemetry-api==1.23.0
+@@ -73 +71 @@ opentelemetry-exporter-gcp-trace==1.6.0
+-opentelemetry-instrumentation==0.43b0
++opentelemetry-instrumentation==0.44b0
+@@ -79 +77 @@ opentelemetry-instrumentation==0.43b0
+-opentelemetry-instrumentation-flask==0.43b0
++opentelemetry-instrumentation-flask==0.44b0
+@@ -81 +79 @@ opentelemetry-instrumentation-flask==0.43b0
+-opentelemetry-instrumentation-jinja2==0.43b0
++opentelemetry-instrumentation-jinja2==0.44b0
+@@ -83 +81 @@ opentelemetry-instrumentation-jinja2==0.43b0
+-opentelemetry-instrumentation-requests==0.43b0
++opentelemetry-instrumentation-requests==0.44b0
+@@ -85 +83 @@ opentelemetry-instrumentation-requests==0.43b0
+-opentelemetry-instrumentation-wsgi==0.43b0
++opentelemetry-instrumentation-wsgi==0.44b0
+@@ -91 +89 @@ opentelemetry-resourcedetector-gcp==1.6.0a0
+-opentelemetry-sdk==1.22.0
++opentelemetry-sdk==1.23.0
+@@ -96 +94 @@ opentelemetry-sdk==1.22.0
+-opentelemetry-semantic-conventions==0.43b0
++opentelemetry-semantic-conventions==0.44b0
+@@ -102 +100 @@ opentelemetry-semantic-conventions==0.43b0
+-opentelemetry-util-http==0.43b0
++opentelemetry-util-http==0.44b0
+@@ -107 +105 @@ opentelemetry-util-http==0.43b0
+-packaging==23.2
++packaging==24.0
+@@ -113 +111 @@ proto-plus==1.23.0
+-protobuf==4.25.2
++protobuf==4.25.3
+@@ -137 +135 @@ rsa==4.9
+-typing-extensions==4.9.0
++typing-extensions==4.10.0
+@@ -141 +139 @@ typing-extensions==4.9.0
+-urllib3==2.2.0
++urllib3==2.2.1
+diff --git a/src/loadgenerator/requirements.in b/src/loadgenerator/requirements.in
+index 8889e7bf..75fe5b55 100644
+--- a/src/loadgenerator/requirements.in
++++ b/src/loadgenerator/requirements.in
+@@ -1 +1 @@
+-locust==2.23.1
++locust==2.24.0
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 774320b8..988bc4b8 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -30 +30 @@ flask-login==0.6.3
+-gevent==23.9.1
++gevent==24.2.1
+@@ -44 +44 @@ jinja2==3.1.3
+-locust==2.22.0
++locust==2.24.0
+@@ -50 +50 @@ markupsafe==2.1.5
+-msgpack==1.0.7
++msgpack==1.0.8
+@@ -62 +62 @@ six==1.16.0
+-urllib3==2.2.0
++urllib3==2.2.1
+@@ -71 +71 @@ zope-event==5.0
+-zope-interface==6.1
++zope-interface==6.2

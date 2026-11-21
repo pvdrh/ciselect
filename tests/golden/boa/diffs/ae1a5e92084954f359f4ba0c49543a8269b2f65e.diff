@@ -1,0 +1,64 @@
+diff --git a/src/ledger/balancereader/pom.xml b/src/ledger/balancereader/pom.xml
+index 27251438..4970c0f5 100644
+--- a/src/ledger/balancereader/pom.xml
++++ b/src/ledger/balancereader/pom.xml
+@@ -60 +60 @@
+-                <version>26.33.0</version>
++                <version>26.34.0</version>
+@@ -123 +123 @@
+-            <version>2.23.0</version>
++            <version>2.23.1</version>
+@@ -128 +128 @@
+-            <version>2.23.0</version>
++            <version>2.23.1</version>
+@@ -142 +142 @@
+-            <version>2.16.1</version>
++            <version>2.16.2</version>
+diff --git a/src/ledger/ledgerwriter/pom.xml b/src/ledger/ledgerwriter/pom.xml
+index 9d795b48..996030f9 100644
+--- a/src/ledger/ledgerwriter/pom.xml
++++ b/src/ledger/ledgerwriter/pom.xml
+@@ -60 +60 @@
+-                <version>26.33.0</version>
++                <version>26.34.0</version>
+@@ -113 +113 @@
+-            <version>2.23.0</version>
++            <version>2.23.1</version>
+@@ -118 +118 @@
+-            <version>2.23.0</version>
++            <version>2.23.1</version>
+@@ -132 +132 @@
+-            <version>2.16.1</version>
++            <version>2.16.2</version>
+diff --git a/src/ledger/transactionhistory/pom.xml b/src/ledger/transactionhistory/pom.xml
+index 1ad556f1..fa6bb450 100644
+--- a/src/ledger/transactionhistory/pom.xml
++++ b/src/ledger/transactionhistory/pom.xml
+@@ -60 +60 @@
+-                <version>26.33.0</version>
++                <version>26.34.0</version>
+@@ -123 +123 @@
+-            <version>2.23.0</version>
++            <version>2.23.1</version>
+@@ -128 +128 @@
+-            <version>2.23.0</version>
++            <version>2.23.1</version>
+@@ -142 +142 @@
+-            <version>2.16.1</version>
++            <version>2.16.2</version>
+diff --git a/src/ledgermonolith/pom.xml b/src/ledgermonolith/pom.xml
+index eb2ee6ac..c4490868 100644
+--- a/src/ledgermonolith/pom.xml
++++ b/src/ledgermonolith/pom.xml
+@@ -60 +60 @@
+-                <version>26.33.0</version>
++                <version>26.34.0</version>
+@@ -105 +105 @@
+-            <version>2.23.0</version>
++            <version>2.23.1</version>
+@@ -110 +110 @@
+-            <version>2.23.0</version>
++            <version>2.23.1</version>
+@@ -124 +124 @@
+-            <version>2.16.1</version>
++            <version>2.16.2</version>

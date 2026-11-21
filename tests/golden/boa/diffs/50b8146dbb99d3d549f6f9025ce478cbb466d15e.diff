@@ -1,0 +1,7 @@
+diff --git a/extras/postgres-hpa/kubernetes-manifests/pgpool-operator.yaml b/extras/postgres-hpa/kubernetes-manifests/pgpool-operator.yaml
+index d93e2e0c..b27d41e2 100644
+--- a/extras/postgres-hpa/kubernetes-manifests/pgpool-operator.yaml
++++ b/extras/postgres-hpa/kubernetes-manifests/pgpool-operator.yaml
+@@ -193 +193 @@ spec:
+-          image: python:3.12-bullseye@sha256:deda19eaa3781e480eeb65f0463cf8d84874c4aa8c8997cdcb4d12c4ff2db957
++          image: python:3.12-bullseye@sha256:95c685579c20687faa580d8b5a358c42ee0a2a0853e95683fe2bc05ed506af3a

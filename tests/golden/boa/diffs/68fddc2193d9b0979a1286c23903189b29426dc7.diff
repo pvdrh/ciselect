@@ -1,0 +1,35 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 62204cae..4e97ca7b 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -29 +29 @@ opentelemetry-instrumentation-sqlalchemy==0.41b0
+-packaging==23.1
++packaging==23.2
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 04adb4eb..b7b83d3d 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -142 +142 @@ opentelemetry-util-http==0.41b0
+-packaging==23.1
++packaging==23.2
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 62204cae..4e97ca7b 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -29 +29 @@ opentelemetry-instrumentation-sqlalchemy==0.41b0
+-packaging==23.1
++packaging==23.2
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 04adb4eb..b7b83d3d 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -142 +142 @@ opentelemetry-util-http==0.41b0
+-packaging==23.1
++packaging==23.2
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index dd8a208c..8d1383bd 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -104 +104 @@ opentelemetry-util-http==0.41b0
+-packaging==23.1
++packaging==23.2

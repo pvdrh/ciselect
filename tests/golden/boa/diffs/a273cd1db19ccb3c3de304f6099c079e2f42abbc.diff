@@ -1,0 +1,21 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 198a580c..4b877749 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -9 +9 @@ click==8.1.7
+-cryptography==41.0.4
++cryptography==41.0.6
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 7e1b375d..141976e6 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -36,2 +36,4 @@ coverage[toml]==7.3.2
+-    # via pytest-cov
+-cryptography==41.0.4
++    # via
++    #   coverage
++    #   pytest-cov
++cryptography==41.0.6
+@@ -213 +215 @@ typing-extensions==4.8.0
+-urllib3==2.0.7
++urllib3==2.0.6

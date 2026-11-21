@@ -1,0 +1,49 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 82e1c41a..bade4a32 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -10 +10 @@ cryptography==41.0.3
+-flask==2.3.2
++flask==2.3.3
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 6f8e5167..a57fa0f7 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -41 +41 @@ deprecated==1.2.14
+-flask==2.3.2
++flask==2.3.3
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 82e1c41a..bade4a32 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -10 +10 @@ cryptography==41.0.3
+-flask==2.3.2
++flask==2.3.3
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 6f8e5167..a57fa0f7 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -41 +41 @@ deprecated==1.2.14
+-flask==2.3.2
++flask==2.3.3
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 27fef06a..7f12f9a2 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -1 +1 @@
+-flask==2.3.2
++flask==2.3.3
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 0f42ec14..bacdbd28 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -23 +23 @@ deprecated==1.2.14
+-flask==2.3.2
++flask==2.3.3
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 5fa91f2f..e4a8eaa2 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -21 +21 @@ configargparse==1.7
+-flask==2.3.2
++flask==2.3.3

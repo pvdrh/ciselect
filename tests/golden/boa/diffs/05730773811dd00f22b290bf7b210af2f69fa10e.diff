@@ -1,0 +1,58 @@
+diff --git a/src/ledger/balancereader/pom.xml b/src/ledger/balancereader/pom.xml
+index b5031293..ebf185de 100644
+--- a/src/ledger/balancereader/pom.xml
++++ b/src/ledger/balancereader/pom.xml
+@@ -67 +67 @@
+-                <version>1.12.1</version>
++                <version>1.12.2</version>
+@@ -98 +98 @@
+-            <version>1.12.1</version>
++            <version>1.12.2</version>
+@@ -147 +147 @@
+-            <version>6.3.0.RELEASE</version>
++            <version>6.3.1.RELEASE</version>
+@@ -163 +163 @@
+-            <version>5.8.0</version>
++            <version>5.9.0</version>
+diff --git a/src/ledger/ledgerwriter/pom.xml b/src/ledger/ledgerwriter/pom.xml
+index ac6d6d2c..be68f408 100644
+--- a/src/ledger/ledgerwriter/pom.xml
++++ b/src/ledger/ledgerwriter/pom.xml
+@@ -67 +67 @@
+-                <version>1.12.1</version>
++                <version>1.12.2</version>
+@@ -98 +98 @@
+-            <version>1.12.1</version>
++            <version>1.12.2</version>
+@@ -137 +137 @@
+-            <version>6.3.0.RELEASE</version>
++            <version>6.3.1.RELEASE</version>
+@@ -153 +153 @@
+-            <version>5.8.0</version>
++            <version>5.9.0</version>
+diff --git a/src/ledger/transactionhistory/pom.xml b/src/ledger/transactionhistory/pom.xml
+index 108694df..5754ab38 100644
+--- a/src/ledger/transactionhistory/pom.xml
++++ b/src/ledger/transactionhistory/pom.xml
+@@ -67 +67 @@
+-                <version>1.12.1</version>
++                <version>1.12.2</version>
+@@ -98 +98 @@
+-            <version>1.12.1</version>
++            <version>1.12.2</version>
+@@ -147 +147 @@
+-            <version>6.3.0.RELEASE</version>
++            <version>6.3.1.RELEASE</version>
+@@ -163 +163 @@
+-            <version>5.8.0</version>
++            <version>5.9.0</version>
+diff --git a/src/ledgermonolith/pom.xml b/src/ledgermonolith/pom.xml
+index d72f74c8..8b768850 100644
+--- a/src/ledgermonolith/pom.xml
++++ b/src/ledgermonolith/pom.xml
+@@ -129 +129 @@
+-            <version>6.3.0.RELEASE</version>
++            <version>6.3.1.RELEASE</version>
+@@ -145 +145 @@
+-            <version>5.8.0</version>
++            <version>5.9.0</version>

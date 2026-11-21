@@ -1,0 +1,28 @@
+diff --git a/.github/renovate.json5 b/.github/renovate.json5
+index 59f52c39..cd2cc70a 100644
+--- a/.github/renovate.json5
++++ b/.github/renovate.json5
+@@ -1,0 +2 @@
++  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+@@ -5,0 +7,3 @@
++  // Rate limits, to protect maintainers (and CI) from PR floods.
++  "prHourlyLimit": 10,
++  "prConcurrentLimit": 30,
+@@ -64 +68 @@
+-      "matchUpdateTypes": ["minor", "patch", "digest"],
++      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+@@ -70 +74 @@
+-      "matchUpdateTypes": ["minor", "patch", "digest"],
++      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+@@ -76 +80 @@
+-      "matchUpdateTypes": ["minor", "patch", "digest"],
++      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+@@ -82 +86 @@
+-      "matchUpdateTypes": ["minor", "patch", "digest"],
++      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+@@ -88 +92 @@
+-      "matchUpdateTypes": ["minor", "patch", "digest"],
++      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+@@ -94 +98 @@
+-      "matchUpdateTypes": ["minor", "patch", "digest"],
++      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],

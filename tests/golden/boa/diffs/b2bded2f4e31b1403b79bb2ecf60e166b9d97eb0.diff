@@ -1,0 +1,19 @@
+diff --git a/.github/cloudbuild/ci-pr.yaml b/.github/cloudbuild/ci-pr.yaml
+index 0219e8dd..cff7f2f4 100644
+--- a/.github/cloudbuild/ci-pr.yaml
++++ b/.github/cloudbuild/ci-pr.yaml
+@@ -42 +42 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # build images with skaffold
++  - name: gcr.io/k8s-skaffold/skaffold:v2.13.2-lts
+@@ -52 +52 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # run tests with skaffold
++  - name: gcr.io/k8s-skaffold/skaffold:v2.13.2-lts
+@@ -62 +62 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # deploy to pr-namespace with skaffold
++  - name: gcr.io/k8s-skaffold/skaffold:v2.13.2-lts
+@@ -70 +70 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # run verification/e2e tests with skaffold
++  - name: gcr.io/k8s-skaffold/skaffold:v2.13.2-lts
+@@ -83 +83 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # 
++  - name: gcr.io/k8s-skaffold/skaffold:v2.13.2-lts

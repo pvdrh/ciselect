@@ -1,0 +1,97 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 288f0ca0..8fac5f7d 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -16 +16 @@ googleapis-common-protos==1.63.0
+-grpcio==1.62.1
++grpcio==1.62.2
+@@ -20 +20 @@ importlib-metadata==6.11.0
+-itsdangerous==2.1.2
++itsdangerous==2.2.0
+@@ -30 +30 @@ packaging==23.2
+-pluggy==1.4.0
++pluggy==1.5.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 03ef7059..ff78e8f2 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -13 +13 @@ bleach==6.1.0
+-blinker==1.7.0
++blinker==1.8.1
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.4.4
++coverage[toml]==7.5.0
+@@ -67 +67 @@ greenlet==3.0.3
+-grpcio==1.62.1
++grpcio==1.62.2
+@@ -72 +72 @@ grpcio==1.62.1
+-grpcio-status==1.62.1
++grpcio-status==1.62.2
+@@ -87 +87 @@ iniconfig==2.0.0
+-itsdangerous==2.1.2
++itsdangerous==2.2.0
+@@ -151 +151 @@ packaging==23.2
+-pluggy==1.4.0
++pluggy==1.5.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 288f0ca0..8fac5f7d 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -16 +16 @@ googleapis-common-protos==1.63.0
+-grpcio==1.62.1
++grpcio==1.62.2
+@@ -20 +20 @@ importlib-metadata==6.11.0
+-itsdangerous==2.1.2
++itsdangerous==2.2.0
+@@ -30 +30 @@ packaging==23.2
+-pluggy==1.4.0
++pluggy==1.5.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 03ef7059..ff78e8f2 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -13 +13 @@ bleach==6.1.0
+-blinker==1.7.0
++blinker==1.8.1
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.4.4
++coverage[toml]==7.5.0
+@@ -67 +67 @@ greenlet==3.0.3
+-grpcio==1.62.1
++grpcio==1.62.2
+@@ -72 +72 @@ grpcio==1.62.1
+-grpcio-status==1.62.1
++grpcio-status==1.62.2
+@@ -87 +87 @@ iniconfig==2.0.0
+-itsdangerous==2.1.2
++itsdangerous==2.2.0
+@@ -151 +151 @@ packaging==23.2
+-pluggy==1.4.0
++pluggy==1.5.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index fbd05aee..4bfb9ccd 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -7 +7 @@
+-blinker==1.7.0
++blinker==1.8.1
+diff --git a/src/loadgenerator/requirements.in b/src/loadgenerator/requirements.in
+index 3fd210ee..988f3be4 100644
+--- a/src/loadgenerator/requirements.in
++++ b/src/loadgenerator/requirements.in
+@@ -1 +1 @@
+-locust==2.25.0
++locust==2.26.0
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index bc106edd..425137e3 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -7 +7 @@
+-blinker==1.7.0
++blinker==1.8.1
+@@ -34 +34 @@ gevent==24.2.1
+-geventhttpclient==2.3.1
++geventhttpclient==2.2.1
+@@ -44 +44 @@ jinja2==3.1.3
+-locust==2.25.0
++locust==2.26.0

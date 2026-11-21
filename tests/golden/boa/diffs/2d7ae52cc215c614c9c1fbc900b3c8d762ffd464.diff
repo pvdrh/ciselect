@@ -1,0 +1,107 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 5cf2fd13..a467a06f 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -4 +4 @@ bleach==6.1.0
+-cachetools==5.4.0
++cachetools==5.5.0
+@@ -12 +12 @@ google-api-core==2.19.1
+-google-auth==2.33.0
++google-auth==2.34.0
+@@ -16 +16 @@ googleapis-common-protos==1.63.2
+-grpcio==1.65.4
++grpcio==1.65.5
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index ae56f660..b2602365 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -15 +15 @@ blinker==1.8.2
+-cachetools==5.4.0
++cachetools==5.5.0
+@@ -50 +50 @@ google-api-core[grpc]==2.19.1
+-google-auth==2.33.0
++google-auth==2.34.0
+@@ -69 +69 @@ greenlet==3.0.3
+-grpcio==1.65.4
++grpcio==1.65.5
+@@ -230 +230 @@ webencodings==0.5.1
+-werkzeug==3.0.3
++werkzeug==3.0.4
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 5cf2fd13..a467a06f 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -4 +4 @@ bleach==6.1.0
+-cachetools==5.4.0
++cachetools==5.5.0
+@@ -12 +12 @@ google-api-core==2.19.1
+-google-auth==2.33.0
++google-auth==2.34.0
+@@ -16 +16 @@ googleapis-common-protos==1.63.2
+-grpcio==1.65.4
++grpcio==1.65.5
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index ae56f660..b2602365 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -15 +15 @@ blinker==1.8.2
+-cachetools==5.4.0
++cachetools==5.5.0
+@@ -50 +50 @@ google-api-core[grpc]==2.19.1
+-google-auth==2.33.0
++google-auth==2.34.0
+@@ -69 +69 @@ greenlet==3.0.3
+-grpcio==1.65.4
++grpcio==1.65.5
+@@ -230 +230 @@ webencodings==0.5.1
+-werkzeug==3.0.3
++werkzeug==3.0.4
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 228c1d6b..0276c2ae 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -7 +7 @@ gunicorn==22.0.0
+-google-auth==2.33.0
++google-auth==2.34.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index e5d714fa..acca739d 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -29 +29 @@ google-api-core[grpc]==2.19.1
+-google-auth==2.33.0
++google-auth==2.34.0
+@@ -40 +40 @@ googleapis-common-protos==1.63.2
+-grpcio==1.65.5
++grpcio==1.66.0
+@@ -44 +44 @@ grpcio==1.65.5
+-grpcio-status==1.65.5
++grpcio-status==1.66.0
+@@ -48 +48 @@ gunicorn==22.0.0
+-idna==3.7
++idna==3.8
+@@ -150 +150 @@ urllib3==2.2.2
+-werkzeug==3.0.3
++werkzeug==3.0.4
+diff --git a/src/loadgenerator/requirements.in b/src/loadgenerator/requirements.in
+index 5bbb9ffd..948d3615 100644
+--- a/src/loadgenerator/requirements.in
++++ b/src/loadgenerator/requirements.in
+@@ -1 +1 @@
+-locust==2.31.2
++locust==2.31.3
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 7c0b1af4..6ae9b84f 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -38 +38 @@ greenlet==3.0.3
+-idna==3.7
++idna==3.8
+@@ -44 +44 @@ jinja2==3.1.4
+-locust==2.31.2
++locust==2.31.3
+@@ -54 +54 @@ psutil==6.0.0
+-pyzmq==26.1.0
++pyzmq==26.2.0
+@@ -62 +62 @@ urllib3==2.2.2
+-werkzeug==3.0.3
++werkzeug==3.0.4

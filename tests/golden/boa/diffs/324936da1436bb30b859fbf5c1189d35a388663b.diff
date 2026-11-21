@@ -1,0 +1,42 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 22a5f7c5..e85744cb 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -8 +8 @@ chardet==5.2.0
+-click==8.1.6
++click==8.1.7
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index b8cec634..7533ad33 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -31 +31 @@ charset-normalizer==3.2.0
+-click==8.1.6
++click==8.1.7
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 22a5f7c5..e85744cb 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -8 +8 @@ chardet==5.2.0
+-click==8.1.6
++click==8.1.7
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index b8cec634..7533ad33 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -31 +31 @@ charset-normalizer==3.2.0
+-click==8.1.6
++click==8.1.7
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index af4cd1be..4d9e6320 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -17 +17 @@ charset-normalizer==3.2.0
+-click==8.1.6
++click==8.1.7
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index bb9b050f..5fa91f2f 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -17 +17 @@ charset-normalizer==3.2.0
+-click==8.1.6
++click==8.1.7

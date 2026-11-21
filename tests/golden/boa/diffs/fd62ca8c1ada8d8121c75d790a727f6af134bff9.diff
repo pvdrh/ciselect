@@ -1,0 +1,7 @@
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index b56f59a7..4e04fcc8 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -42 +42 @@ itsdangerous==2.2.0
+-jinja2==3.1.4
++jinja2==3.1.6

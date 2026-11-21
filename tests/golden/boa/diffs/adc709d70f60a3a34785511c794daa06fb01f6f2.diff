@@ -1,0 +1,35 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 98f0dd5d..04982fe2 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -6 +6 @@ certifi==2023.7.22
+-cffi==1.15.1
++cffi==1.16.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index c9aaf4a6..5e0c4775 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -23 +23 @@ certifi==2023.7.22
+-cffi==1.15.1
++cffi==1.16.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 98f0dd5d..04982fe2 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -6 +6 @@ certifi==2023.7.22
+-cffi==1.15.1
++cffi==1.16.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index c9aaf4a6..5e0c4775 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -23 +23 @@ certifi==2023.7.22
+-cffi==1.15.1
++cffi==1.16.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 9a0d1e96..b9ec9aff 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -13 +13 @@ certifi==2023.7.22
+-cffi==1.15.1
++cffi==1.16.0

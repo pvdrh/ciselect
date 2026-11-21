@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index b757c8eb..0608215c 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -42 +42 @@ pytest-cov==4.1.0
+-pytz==2023.3
++pytz==2023.3.post1
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index c640dbc1..3b2b65d8 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -192 +192 @@ pytest-cov==4.1.0
+-pytz==2023.3
++pytz==2023.3.post1
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index b757c8eb..0608215c 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -42 +42 @@ pytest-cov==4.1.0
+-pytz==2023.3
++pytz==2023.3.post1
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index c640dbc1..3b2b65d8 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -192 +192 @@ pytest-cov==4.1.0
+-pytz==2023.3
++pytz==2023.3.post1

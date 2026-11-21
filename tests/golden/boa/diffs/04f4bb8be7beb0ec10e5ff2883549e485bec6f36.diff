@@ -1,0 +1,21 @@
+diff --git a/iac/tf-anthos-gke/acm.tf b/iac/tf-anthos-gke/acm.tf
+index 41b2bfe3..78105ab3 100644
+--- a/iac/tf-anthos-gke/acm.tf
++++ b/iac/tf-anthos-gke/acm.tf
+@@ -19 +19 @@ module "acm" {
+-  version                  = "~> 27.0"
++  version                  = "~> 28.0"
+diff --git a/iac/tf-anthos-gke/asm.tf b/iac/tf-anthos-gke/asm.tf
+index e4ccf9bf..6cd01380 100644
+--- a/iac/tf-anthos-gke/asm.tf
++++ b/iac/tf-anthos-gke/asm.tf
+@@ -19 +19 @@ module "asm" {
+-  version                   = "~> 27.0"
++  version                   = "~> 28.0"
+diff --git a/iac/tf-anthos-gke/gke.tf b/iac/tf-anthos-gke/gke.tf
+index 7ab02b99..4385504c 100644
+--- a/iac/tf-anthos-gke/gke.tf
++++ b/iac/tf-anthos-gke/gke.tf
+@@ -19 +19 @@ module "gke" {
+-  version                  = "~> 27.0"
++  version                  = "~> 28.0"

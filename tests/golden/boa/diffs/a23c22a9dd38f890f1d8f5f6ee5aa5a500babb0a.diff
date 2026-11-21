@@ -1,0 +1,14 @@
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index b7b83d3d..3c0f07cd 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.3.1
++coverage[toml]==7.3.2
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index b7b83d3d..3c0f07cd 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.3.1
++coverage[toml]==7.3.2

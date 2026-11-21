@@ -1,0 +1,6 @@
+diff --git a/src/loadgenerator/locustfile.py b/src/loadgenerator/locustfile.py
+index de9eb144..6a80dd8f 100644
+--- a/src/loadgenerator/locustfile.py
++++ b/src/loadgenerator/locustfile.py
+@@ -215,0 +216 @@ class WebsiteUser(HttpUser):
++# ciselect-synth

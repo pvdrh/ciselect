@@ -1,0 +1,7 @@
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 1d2ee611..b8fa1c57 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -56 +56 @@ itsdangerous==2.2.0
+-jinja2==3.1.5
++jinja2==3.1.6

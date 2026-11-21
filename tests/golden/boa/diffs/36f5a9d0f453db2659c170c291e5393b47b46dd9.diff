@@ -1,0 +1,35 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index ed76ae17..22a5f7c5 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -16 +16 @@ googleapis-common-protos==1.60.0
+-grpcio==1.56.2
++grpcio==1.57.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 491fb15f..38e28b15 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -66 +66 @@ greenlet==2.0.2
+-grpcio==1.56.2
++grpcio==1.57.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index ed76ae17..22a5f7c5 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -16 +16 @@ googleapis-common-protos==1.60.0
+-grpcio==1.56.2
++grpcio==1.57.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 491fb15f..38e28b15 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -66 +66 @@ greenlet==2.0.2
+-grpcio==1.56.2
++grpcio==1.57.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 6e63d1bc..298ee6fc 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -37 +37 @@ googleapis-common-protos==1.60.0
+-grpcio==1.56.2
++grpcio==1.57.0

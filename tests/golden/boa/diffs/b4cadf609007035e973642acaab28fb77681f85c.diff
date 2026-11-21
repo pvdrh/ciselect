@@ -1,0 +1,7 @@
+diff --git a/.github/workflows/terraform-validate-ci.yaml b/.github/workflows/terraform-validate-ci.yaml
+index 43a350f9..66bbff91 100644
+--- a/.github/workflows/terraform-validate-ci.yaml
++++ b/.github/workflows/terraform-validate-ci.yaml
+@@ -41 +41 @@ jobs:
+-      - uses: actions/checkout@v3
++      - uses: actions/checkout@v4

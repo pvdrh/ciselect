@@ -1,0 +1,24 @@
+diff --git a/src/accounts/contacts/Dockerfile b/src/accounts/contacts/Dockerfile
+index e9f2b047..c3158cc9 100644
+--- a/src/accounts/contacts/Dockerfile
++++ b/src/accounts/contacts/Dockerfile
+@@ -39,0 +40,3 @@ COPY . .
++# Ensure files are readable for non-root users
++RUN chmod a+r *
++
+diff --git a/src/accounts/userservice/Dockerfile b/src/accounts/userservice/Dockerfile
+index 3cbfa12a..70d776d6 100644
+--- a/src/accounts/userservice/Dockerfile
++++ b/src/accounts/userservice/Dockerfile
+@@ -39,0 +40,3 @@ COPY . .
++# Ensure files are readable for non-root users
++RUN chmod a+r *
++
+diff --git a/src/frontend/Dockerfile b/src/frontend/Dockerfile
+index f1278386..0f0c7486 100644
+--- a/src/frontend/Dockerfile
++++ b/src/frontend/Dockerfile
+@@ -39,0 +40,3 @@ COPY . .
++# Ensure files are readable for non-root users
++RUN find . -type f -name '*' -exec chmod a+r '{}' ';'
++

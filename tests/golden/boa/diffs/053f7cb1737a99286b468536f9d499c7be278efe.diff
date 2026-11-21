@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 552305c2..7eca0cea 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -32 +32 @@ protobuf==4.24.3
+-psycopg2-binary==2.9.7
++psycopg2-binary==2.9.8
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 555f5380..b4f8b766 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -163 +163 @@ protobuf==4.24.3
+-psycopg2-binary==2.9.7
++psycopg2-binary==2.9.8
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 552305c2..7eca0cea 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -32 +32 @@ protobuf==4.24.3
+-psycopg2-binary==2.9.7
++psycopg2-binary==2.9.8
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 555f5380..b4f8b766 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -163 +163 @@ protobuf==4.24.3
+-psycopg2-binary==2.9.7
++psycopg2-binary==2.9.8

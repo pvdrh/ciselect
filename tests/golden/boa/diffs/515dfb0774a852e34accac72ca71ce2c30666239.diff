@@ -1,0 +1,11 @@
+diff --git a/src/frontend/templates/shared/footer.html b/src/frontend/templates/shared/footer.html
+index 64056306..4c1960cf 100644
+--- a/src/frontend/templates/shared/footer.html
++++ b/src/frontend/templates/shared/footer.html
+@@ -4 +4 @@
+-            <div class="row mb-2" class="footer-google-inc">© 2020-2023 Google LLC</div>
++            <div class="row mb-2" class="footer-google-inc">© 2020-2024 Google LLC</div>
+@@ -17 +17 @@
+-      </footer>
+\ No newline at end of file
++      </footer>

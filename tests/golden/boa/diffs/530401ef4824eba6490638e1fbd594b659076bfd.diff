@@ -1,0 +1,13 @@
+diff --git a/README.md b/README.md
+index 5d13813d..e7cc62be 100644
+--- a/README.md
++++ b/README.md
+@@ -0,0 +1,2 @@
++# Bank of Anthos
++
+@@ -2 +4 @@
+-![GitHub branch checks state](https://img.shields.io/github/checks-status/GoogleCloudPlatform/bank-of-anthos/main)
++<!-- ![GitHub branch checks state](https://img.shields.io/github/checks-status/GoogleCloudPlatform/bank-of-anthos/main)-->
+@@ -6,2 +7,0 @@
+-# Bank of Anthos
+-

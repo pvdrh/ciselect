@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 39628c32..42b9b433 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -23 +23 @@ markupsafe==2.1.3
+-more-itertools==10.0.0
++more-itertools==10.1.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index e0803665..2a4e3802 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -98 +98 @@ markupsafe==2.1.3
+-more-itertools==10.0.0
++more-itertools==10.1.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 39628c32..42b9b433 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -23 +23 @@ markupsafe==2.1.3
+-more-itertools==10.0.0
++more-itertools==10.1.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index e0803665..2a4e3802 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -98 +98 @@ markupsafe==2.1.3
+-more-itertools==10.0.0
++more-itertools==10.1.0

@@ -1,0 +1,122 @@
+diff --git a/iac/tf-anthos-gke/terraform.tfvars b/iac/tf-anthos-gke/terraform.tfvars
+index 286bdf8d..46bebbbd 100644
+--- a/iac/tf-anthos-gke/terraform.tfvars
++++ b/iac/tf-anthos-gke/terraform.tfvars
+@@ -21 +21 @@ sync_repo    = "https://github.com/GoogleCloudPlatform/bank-of-anthos"
+-sync_branch  = "release/v0.6.8"
++sync_branch  = "release/v0.6.9"
+diff --git a/kubernetes-manifests/accounts-db.yaml b/kubernetes-manifests/accounts-db.yaml
+index 35179b1d..fb590c4c 100644
+--- a/kubernetes-manifests/accounts-db.yaml
++++ b/kubernetes-manifests/accounts-db.yaml
+@@ -1 +1 @@
+-# Copyright 2025 Google LLC
++# Copyright 2026 Google LLC
+@@ -90 +90 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.8@sha256:d1f7b4b42fbbad5b3f8c85c67a15f4e27cc9a054ae8bc2379e3f0319e313ce9d
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.9@sha256:2be5f41ac8b9bdeafeef6f7b23b08990846e4d3c3abdb5223b9441472d3d43d8
+diff --git a/kubernetes-manifests/balance-reader.yaml b/kubernetes-manifests/balance-reader.yaml
+index fb22c644..da023842 100644
+--- a/kubernetes-manifests/balance-reader.yaml
++++ b/kubernetes-manifests/balance-reader.yaml
+@@ -1 +1 @@
+-# Copyright 2025 Google LLC
++# Copyright 2026 Google LLC
+@@ -68 +68 @@ spec:
+-              value: v0.6.8
++              value: v0.6.9
+@@ -92 +92 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.8@sha256:7668390ec0a89f885e85604b741d861e47e115365224644d4c045868100c7265
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.9@sha256:6e4b48918d624f17653f230b53bbddf6c23da45606a89297d2eec72a46c830f9
+diff --git a/kubernetes-manifests/config.yaml b/kubernetes-manifests/config.yaml
+index 9ff2ff1b..132e50a1 100644
+--- a/kubernetes-manifests/config.yaml
++++ b/kubernetes-manifests/config.yaml
+@@ -1 +1 @@
+-# Copyright 2025 Google LLC
++# Copyright 2026 Google LLC
+diff --git a/kubernetes-manifests/contacts.yaml b/kubernetes-manifests/contacts.yaml
+index b431bda6..e76d020b 100644
+--- a/kubernetes-manifests/contacts.yaml
++++ b/kubernetes-manifests/contacts.yaml
+@@ -1 +1 @@
+-# Copyright 2025 Google LLC
++# Copyright 2026 Google LLC
+@@ -68 +68 @@ spec:
+-              value: v0.6.8
++              value: v0.6.9
+@@ -80 +80 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/contacts:v0.6.8@sha256:37bfa4be29464316a3a097d5e6700465d4aeacc9673fb570e19378891cc2d199
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/contacts:v0.6.9@sha256:986fda4ca6779ef6f2a98c43c38beb1959118d3001ebb138f3dcb0a274b6a68e
+diff --git a/kubernetes-manifests/frontend.yaml b/kubernetes-manifests/frontend.yaml
+index dfb11c0d..eff6c9bd 100644
+--- a/kubernetes-manifests/frontend.yaml
++++ b/kubernetes-manifests/frontend.yaml
+@@ -1 +1 @@
+-# Copyright 2025 Google LLC
++# Copyright 2026 Google LLC
+@@ -68 +68 @@ spec:
+-              value: v0.6.8
++              value: v0.6.9
+@@ -104 +104 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.8@sha256:6c4b136dbc40d4b85e22f171c3d8bc5a9dea7fcb15e10577c0dfdf7774856c75
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.9@sha256:70d8db0c0d9edfd9c40e3508265d3addf007187ed30a2c48cd7f30d40e428f13
+diff --git a/kubernetes-manifests/ledger-db.yaml b/kubernetes-manifests/ledger-db.yaml
+index e285414e..7945dd05 100644
+--- a/kubernetes-manifests/ledger-db.yaml
++++ b/kubernetes-manifests/ledger-db.yaml
+@@ -1 +1 @@
+-# Copyright 2025 Google LLC
++# Copyright 2026 Google LLC
+@@ -91 +91 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.8@sha256:e02287f003226f1aad693766e1eecd50272ce6285481906fc9a715cc4f7a5ba9
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.9@sha256:60bac57e17b83e3ecb28557f22edd16cce15abe80bcbe8a9b240455e3f4666f4
+diff --git a/kubernetes-manifests/ledger-writer.yaml b/kubernetes-manifests/ledger-writer.yaml
+index 27f636f9..142f586f 100644
+--- a/kubernetes-manifests/ledger-writer.yaml
++++ b/kubernetes-manifests/ledger-writer.yaml
+@@ -1 +1 @@
+-# Copyright 2025 Google LLC
++# Copyright 2026 Google LLC
+@@ -68 +68 @@ spec:
+-              value: v0.6.8
++              value: v0.6.9
+@@ -90 +90 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.8@sha256:aa1a38f0a68cb12a724fe27da69e1bf4a25d445a1793b8bb9ae7d17a1be90d17
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.9@sha256:72509132f868a3d592cb734a7bd410b1bf69d55d38c413279b18e8265f9d98f8
+diff --git a/kubernetes-manifests/loadgenerator.yaml b/kubernetes-manifests/loadgenerator.yaml
+index 94e09d88..cc839e08 100644
+--- a/kubernetes-manifests/loadgenerator.yaml
++++ b/kubernetes-manifests/loadgenerator.yaml
+@@ -1 +1 @@
+-# Copyright 2025 Google LLC
++# Copyright 2026 Google LLC
+@@ -49 +49 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/loadgenerator:v0.6.8@sha256:a12f8c6ec8bd59b607a12b63810f2512ef6f58284cbca38b32c70e85970dc455
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/loadgenerator:v0.6.9@sha256:a95600a753cad11b89ed53026ed49abefd830126b8574881659cc74cdc27d1a2
+diff --git a/kubernetes-manifests/transaction-history.yaml b/kubernetes-manifests/transaction-history.yaml
+index 5950a5b2..5108684d 100644
+--- a/kubernetes-manifests/transaction-history.yaml
++++ b/kubernetes-manifests/transaction-history.yaml
+@@ -1 +1 @@
+-# Copyright 2025 Google LLC
++# Copyright 2026 Google LLC
+@@ -68 +68 @@ spec:
+-              value: v0.6.8
++              value: v0.6.9
+@@ -96 +96 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/transactionhistory:v0.6.8@sha256:208465ebd375be12b92008f7d744e7128cf0b937527df93f9edb86944b6fbc93
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/transactionhistory:v0.6.9@sha256:1fa3150e4d43d2645ce8a76640050c3a1aeeec1bc0731dbb2957f8db7a27f321
+diff --git a/kubernetes-manifests/userservice.yaml b/kubernetes-manifests/userservice.yaml
+index 0d72f10c..24c6c855 100644
+--- a/kubernetes-manifests/userservice.yaml
++++ b/kubernetes-manifests/userservice.yaml
+@@ -1 +1 @@
+-# Copyright 2025 Google LLC
++# Copyright 2026 Google LLC
+@@ -68 +68 @@ spec:
+-              value: v0.6.8
++              value: v0.6.9
+@@ -84 +84 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.8@sha256:dc677c84f994ed34ba1308d0745a92fdab070cd93d06380251eb04420933477e
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.9@sha256:5e2357fb2e429588b2afa497afc6e948b87f050481041b273f1c8b97003620c2

@@ -1,0 +1,131 @@
+diff --git a/iac/tf-anthos-gke/terraform.tfvars b/iac/tf-anthos-gke/terraform.tfvars
+index 25b121ec..63384f5e 100644
+--- a/iac/tf-anthos-gke/terraform.tfvars
++++ b/iac/tf-anthos-gke/terraform.tfvars
+@@ -21 +21 @@ sync_repo    = "https://github.com/GoogleCloudPlatform/bank-of-anthos"
+-sync_branch  = "release/v0.6.6"
++sync_branch  = "release/v0.6.7"
+diff --git a/kubernetes-manifests/accounts-db.yaml b/kubernetes-manifests/accounts-db.yaml
+index f12dd006..5f5828ef 100644
+--- a/kubernetes-manifests/accounts-db.yaml
++++ b/kubernetes-manifests/accounts-db.yaml
+@@ -90 +90 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.6@sha256:829a5d79d382ad92d8a6379c37e73f98a0131dff4785a64a6f7dd8f6e02be2d5
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.7@sha256:b6f9c4ba9ac13cf691856345887211a0b196bfee84a76632e92f5406ead5beb3
+@@ -106,0 +107,5 @@ spec:
++      tolerations:
++        - effect: NoSchedule
++          key: kubernetes.io/arch
++          operator: Equal
++          value: arm64
+diff --git a/kubernetes-manifests/balance-reader.yaml b/kubernetes-manifests/balance-reader.yaml
+index 16a28067..f533a989 100644
+--- a/kubernetes-manifests/balance-reader.yaml
++++ b/kubernetes-manifests/balance-reader.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.6
++              value: v0.6.7
+@@ -92 +92 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.6@sha256:cd9dee677105ac2a8310a624f774382d9b119887637a7e396f253f89aa70f2d5
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.7@sha256:c150599c2d244c555b7fa1f2a2c8f93f15f359bb756e7b5589f013c0d7bc5172
+diff --git a/kubernetes-manifests/config.yaml b/kubernetes-manifests/config.yaml
+index af026dd3..41dd73d6 100644
+--- a/kubernetes-manifests/config.yaml
++++ b/kubernetes-manifests/config.yaml
+@@ -7 +7 @@
+-#     https://www.apache.org/licenses/LICENSE-2.0
++#      https://www.apache.org/licenses/LICENSE-2.0
+diff --git a/kubernetes-manifests/contacts.yaml b/kubernetes-manifests/contacts.yaml
+index d6f7bdff..1378ea9f 100644
+--- a/kubernetes-manifests/contacts.yaml
++++ b/kubernetes-manifests/contacts.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.6
++              value: v0.6.7
+@@ -80 +80 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/contacts:v0.6.6@sha256:df90fc69dff90628ecdae4c785ed2447c28c2145002ef04779103843c1ded587
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/contacts:v0.6.7@sha256:b80bd041b222928573bd3f1fd1cf8475cbc4959dfafe4d68630d94b452b7af2a
+@@ -117,0 +118,5 @@ spec:
++      tolerations:
++        - effect: NoSchedule
++          key: kubernetes.io/arch
++          operator: Equal
++          value: arm64
+diff --git a/kubernetes-manifests/frontend.yaml b/kubernetes-manifests/frontend.yaml
+index 09d0a614..14584579 100644
+--- a/kubernetes-manifests/frontend.yaml
++++ b/kubernetes-manifests/frontend.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.6
++              value: v0.6.7
+@@ -104 +104 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.6@sha256:ebf8b320680cd948900a3036733b34ad804e98cf7efe57b7a4c5eac0837fe9e9
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.7@sha256:385d48da7c3186a46272249c8033447882dacdf22fabdb859479766a2df7ddfd
+@@ -146,0 +147,5 @@ spec:
++      tolerations:
++        - effect: NoSchedule
++          key: kubernetes.io/arch
++          operator: Equal
++          value: arm64
+diff --git a/kubernetes-manifests/ledger-db.yaml b/kubernetes-manifests/ledger-db.yaml
+index a1726d9d..33876ea2 100644
+--- a/kubernetes-manifests/ledger-db.yaml
++++ b/kubernetes-manifests/ledger-db.yaml
+@@ -91 +91 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.6@sha256:db8bb60717be587cb3c419a73012cebc7c8cf464a77ae45fd78502f0fa3922d8
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledger-db:v0.6.7@sha256:5e7c7cada87746ceafb6db5b409ce18b849f682ae64b88b0a77b4a9c189b38c0
+@@ -107,0 +108,5 @@ spec:
++      tolerations:
++        - effect: NoSchedule
++          key: kubernetes.io/arch
++          operator: Equal
++          value: arm64
+diff --git a/kubernetes-manifests/ledger-writer.yaml b/kubernetes-manifests/ledger-writer.yaml
+index 5b14a662..349a10ab 100644
+--- a/kubernetes-manifests/ledger-writer.yaml
++++ b/kubernetes-manifests/ledger-writer.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.6
++              value: v0.6.7
+@@ -90 +90 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.6@sha256:097fef6887147b64e5741075fc6b495e429b8ab9a22819b431972f68eee1e478
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.7@sha256:28eebe04f9cdcf89e4a75693485f0150f44a1383a9e85eb01e82ee5415c4828e
+diff --git a/kubernetes-manifests/loadgenerator.yaml b/kubernetes-manifests/loadgenerator.yaml
+index e021910f..583bd93d 100644
+--- a/kubernetes-manifests/loadgenerator.yaml
++++ b/kubernetes-manifests/loadgenerator.yaml
+@@ -49 +49 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/loadgenerator:v0.6.6@sha256:1bf8aea11595ba54ac87b96d6a72af41caf60bebbafbb8cd633f9a8a0c9eace7
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/loadgenerator:v0.6.7@sha256:3d93b6d7b53f4d121f409c5b5dbd5b17fc90486bfece07443bdb676b85509526
+@@ -72,0 +73,5 @@ spec:
++      tolerations:
++        - effect: NoSchedule
++          key: kubernetes.io/arch
++          operator: Equal
++          value: arm64
+diff --git a/kubernetes-manifests/transaction-history.yaml b/kubernetes-manifests/transaction-history.yaml
+index 01aa21d0..2210f179 100644
+--- a/kubernetes-manifests/transaction-history.yaml
++++ b/kubernetes-manifests/transaction-history.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.6
++              value: v0.6.7
+@@ -96 +96 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/transactionhistory:v0.6.6@sha256:62d8f7bfab10bb2130b9fe150ba3cae43b0d006e5d59fbd054d1378d22aa464a
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/transactionhistory:v0.6.7@sha256:beb44666746140c12d31c9f5c4c94f1c0020200e5142398a4b3c20f2a586d3df
+diff --git a/kubernetes-manifests/userservice.yaml b/kubernetes-manifests/userservice.yaml
+index bc266aa8..0ad85512 100644
+--- a/kubernetes-manifests/userservice.yaml
++++ b/kubernetes-manifests/userservice.yaml
+@@ -68 +68 @@ spec:
+-              value: v0.6.6
++              value: v0.6.7
+@@ -84 +84 @@ spec:
+-          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.6@sha256:70e7332af06ecae6496ef87b0b0512dae60eefb8c74f5335df527aa150c86605
++          image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.7@sha256:1d3e2092d7aab04411d311d4eaba1dd0d26237e530ce249f5ac41d76a46ae95a
+@@ -124,0 +125,5 @@ spec:
++      tolerations:
++        - effect: NoSchedule
++          key: kubernetes.io/arch
++          operator: Equal
++          value: arm64

@@ -1,0 +1,122 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index df41a18c..e1e52e84 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -12 +12 @@ google-api-core==2.15.0
+-google-auth==2.26.2
++google-auth==2.27.0
+@@ -30 +30 @@ packaging==23.2
+-pluggy==1.3.0
++pluggy==1.4.0
+@@ -42 +42 @@ pytest-cov==4.1.0
+-pytz==2023.3.post1
++pytz==2023.4
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 89fce5fe..a578657a 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -50 +50 @@ google-api-core[grpc]==2.15.0
+-google-auth==2.26.2
++google-auth==2.27.0
+@@ -151 +151 @@ packaging==23.2
+-pluggy==1.3.0
++pluggy==1.4.0
+@@ -194 +194 @@ pytest-cov==4.1.0
+-pytz==2023.3.post1
++pytz==2023.4
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index df41a18c..e1e52e84 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -12 +12 @@ google-api-core==2.15.0
+-google-auth==2.26.2
++google-auth==2.27.0
+@@ -30 +30 @@ packaging==23.2
+-pluggy==1.3.0
++pluggy==1.4.0
+@@ -42 +42 @@ pytest-cov==4.1.0
+-pytz==2023.3.post1
++pytz==2023.4
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 89fce5fe..a578657a 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -50 +50 @@ google-api-core[grpc]==2.15.0
+-google-auth==2.26.2
++google-auth==2.27.0
+@@ -151 +151 @@ packaging==23.2
+-pluggy==1.3.0
++pluggy==1.4.0
+@@ -194 +194 @@ pytest-cov==4.1.0
+-pytz==2023.3.post1
++pytz==2023.4
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 9eb39da6..f6dd1191 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -7 +7 @@ gunicorn==21.2.0
+-google-auth==2.26.2
++google-auth==2.27.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index cb5b1b46..65f406dd 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -11 +11 @@ cachetools==5.3.2
+-certifi==2023.11.17
++certifi==2024.2.2
+@@ -25 +25 @@ flask==3.0.1
+-google-api-core[grpc]==2.16.0
++google-api-core[grpc]==2.16.2
+@@ -29 +29 @@ google-api-core[grpc]==2.16.0
+-google-auth==2.26.2
++google-auth==2.27.0
+@@ -33 +33 @@ google-auth==2.26.2
+-google-cloud-trace==1.12.0
++google-cloud-trace==1.13.0
+@@ -39 +39 @@ googleapis-common-protos==1.62.0
+-grpcio==1.60.0
++grpcio==1.60.1
+@@ -43 +43 @@ grpcio==1.60.0
+-grpcio-status==1.60.0
++grpcio-status==1.60.1
+@@ -55 +55 @@ jinja2==3.1.3
+-markupsafe==2.1.4
++markupsafe==2.1.5
+diff --git a/src/loadgenerator/requirements.in b/src/loadgenerator/requirements.in
+index fed71f9a..5a46d75d 100644
+--- a/src/loadgenerator/requirements.in
++++ b/src/loadgenerator/requirements.in
+@@ -1 +1 @@
+-locust==2.20.1
++locust==2.21.0
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 3275ddd2..4d6aec1c 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -11 +11 @@ brotli==1.1.0
+-certifi==2023.11.17
++certifi==2024.2.2
+@@ -21 +21 @@ configargparse==1.7
+-flask==3.0.1
++flask==3.0.2
+@@ -23 +22,0 @@ flask==3.0.1
+-    #   flask-basicauth
+@@ -24,0 +24 @@ flask==3.0.1
++    #   flask-login
+@@ -26,2 +25,0 @@ flask==3.0.1
+-flask-basicauth==0.2.0
+-    # via locust
+@@ -29,0 +28,2 @@ flask-cors==4.0.0
++flask-login==0.6.3
++    # via locust
+@@ -44 +44 @@ jinja2==3.1.3
+-locust==2.20.1
++locust==2.21.0
+@@ -46 +46 @@ locust==2.20.1
+-markupsafe==2.1.4
++markupsafe==2.1.5
+@@ -62 +62 @@ six==1.16.0
+-urllib3==2.1.0
++urllib3==2.2.0
+@@ -66,0 +67 @@ werkzeug==3.0.1
++    #   flask-login

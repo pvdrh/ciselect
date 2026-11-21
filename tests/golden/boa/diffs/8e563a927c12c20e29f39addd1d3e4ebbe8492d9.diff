@@ -1,0 +1,7 @@
+diff --git a/pom.xml b/pom.xml
+index 2e3d3504..3793f29b 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -46 +46 @@
+-                    <version>3.11.0</version>
++                    <version>3.12.0</version>

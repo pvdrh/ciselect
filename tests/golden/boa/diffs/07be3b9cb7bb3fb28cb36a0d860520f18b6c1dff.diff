@@ -1,0 +1,40 @@
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index e87081aa..ad242e40 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.5.3
++coverage[toml]==7.5.4
+@@ -156 +156 @@ pluggy==1.5.0
+-proto-plus==1.23.0
++proto-plus==1.24.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index e87081aa..ad242e40 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.5.3
++coverage[toml]==7.5.4
+@@ -156 +156 @@ pluggy==1.5.0
+-proto-plus==1.23.0
++proto-plus==1.24.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index e152346e..60229dfe 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -25 +25 @@ flask==3.0.3
+-google-api-core[grpc]==2.19.0
++google-api-core[grpc]==2.19.1
+@@ -34 +34 @@ google-cloud-trace==1.13.3
+-googleapis-common-protos==1.63.1
++googleapis-common-protos==1.63.2
+@@ -112 +112 @@ packaging==24.1
+-proto-plus==1.23.0
++proto-plus==1.24.0
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index b1f1a5db..d1b4ae8a 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -52 +52 @@ msgpack==1.0.8
+-psutil==5.9.8
++psutil==6.0.0

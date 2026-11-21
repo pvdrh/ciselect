@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 4ecd5b6b..cf4ec314 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -224 +224 @@ webencodings==0.5.1
+-werkzeug==2.3.6
++werkzeug==2.3.7
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 4ecd5b6b..cf4ec314 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -224 +224 @@ webencodings==0.5.1
+-werkzeug==2.3.6
++werkzeug==2.3.7
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index a0bed41f..793d5eb9 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -144 +144 @@ urllib3==2.0.4
+-werkzeug==2.3.6
++werkzeug==2.3.7
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index f70aca3d..4ef0e9fc 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -66 +66 @@ urllib3==2.0.4
+-werkzeug==2.3.6
++werkzeug==2.3.7

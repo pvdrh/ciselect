@@ -1,0 +1,32 @@
+diff --git a/Makefile b/Makefile
+index aae08c47..a9d7f1d0 100644
+--- a/Makefile
++++ b/Makefile
+@@ -30 +30 @@ deploy: check-env
+-	skaffold run --default-repo=gcr.io/${PROJECT_ID} -l skaffold.dev/run-id=${CLUSTER}-${PROJECT_ID}-${ZONE}
++	skaffold run --default-repo=us-central1-docker.pkg.dev/${PROJECT_ID}/bank-of-anthos -l skaffold.dev/run-id=${CLUSTER}-${PROJECT_ID}-${ZONE}
+@@ -34 +34 @@ deploy-continuous: check-env
+-	skaffold dev --default-repo=gcr.io/${PROJECT_ID}
++	skaffold dev --default-repo=us-central1-docker.pkg.dev/${PROJECT_ID}/bank-of-anthos
+diff --git a/docs/development.md b/docs/development.md
+index 5de60dbd..ffd9d045 100644
+--- a/docs/development.md
++++ b/docs/development.md
+@@ -123 +123 @@ The [`skaffold dev`](https://skaffold.dev/docs/references/cli/#skaffold-dev) com
+-skaffold dev --profile development --default-repo=gcr.io/${PROJECT_ID}/bank-of-anthos
++skaffold dev --profile development --default-repo=us-central1-docker.pkg.dev/${PROJECT_ID}/bank-of-anthos
+@@ -133 +133 @@ The [`skaffold run`](https://skaffold.dev/docs/references/cli/#skaffold-run) com
+-skaffold run --profile development --default-repo=gcr.io/${PROJECT_ID}/bank-of-anthos
++skaffold run --profile development --default-repo=us-central1-docker.pkg.dev/${PROJECT_ID}/bank-of-anthos
+@@ -146 +146 @@ For example, to work with only the `frontend` module, run:
+-skaffold dev --profile development --default-repo=gcr.io/${PROJECT_ID}/bank-of-anthos --module frontend
++skaffold dev --profile development --default-repo=us-central1-docker.pkg.dev/${PROJECT_ID}/bank-of-anthos --module frontend
+diff --git a/docs/troubleshooting.md b/docs/troubleshooting.md
+index 696e76c0..a6c910be 100644
+--- a/docs/troubleshooting.md
++++ b/docs/troubleshooting.md
+@@ -69,2 +69,2 @@ Events:
+-  Normal   Pulling      70s                kubelet, gke-toggles-default-pool-28882412-xljt  Pulling image "gcr.io/my-cool-project/bank-of-anthos/gcr.io/bank-of-anthos-ci/balancereader:ver.0-171-gd459ddb-dirty@sha256:5b178bd029d04e25bf68df57096b961a28dfb243717d380524a89de994d81ff6"
+-  Normal   Pulled       69s                kubelet, gke-toggles-default-pool-28882412-xljt  Successfully pulled image "gcr.io/my-cool-projectt/bank-of-anthos/gcr.io/bank-of-anthos-ci/balancereader:ver.0-171-gd459ddb-dirty@sha256:5b178bd029d04e25bf68df57096b961a28dfb243717d380524a89de994d81ff6"
++  Normal   Pulling      70s                kubelet, gke-toggles-default-pool-28882412-xljt  Pulling image "us-central1-docker.pkg.dev/my-cool-project/bank-of-anthos/balancereader:ver.0-171-gd459ddb-dirty@sha256:5b178bd029d04e25bf68df57096b961a28dfb243717d380524a89de994d81ff6"
++  Normal   Pulled       69s                kubelet, gke-toggles-default-pool-28882412-xljt  Successfully pulled image "us-central1-docker.pkg.dev/my-cool-project/bank-of-anthos/balancereader:ver.0-171-gd459ddb-dirty@sha256:5b178bd029d04e25bf68df57096b961a28dfb243717d380524a89de994d81ff6"

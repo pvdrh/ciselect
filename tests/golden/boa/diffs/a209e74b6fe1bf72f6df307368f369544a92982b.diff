@@ -1,0 +1,7 @@
+diff --git a/.github/workflows/ui-tests/Dockerfile b/.github/workflows/ui-tests/Dockerfile
+index 7f9d9605..892cdca2 100644
+--- a/.github/workflows/ui-tests/Dockerfile
++++ b/.github/workflows/ui-tests/Dockerfile
+@@ -12 +12 @@
+-FROM cypress/included:13.2.0@sha256:114e0663dc9bc58032716010463b64e408b73dae46490eeeb20ad4bedea2ea54
++FROM cypress/included:13.2.0@sha256:84320bee3f5954c6f9a3895dbcd38eeb0c595fbb52526b6c257732b94f9ccdc1

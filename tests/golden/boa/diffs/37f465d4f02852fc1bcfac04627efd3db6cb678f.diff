@@ -1,0 +1,7 @@
+diff --git a/.github/workflows/ui-tests/Dockerfile b/.github/workflows/ui-tests/Dockerfile
+index 80890859..0834bd85 100644
+--- a/.github/workflows/ui-tests/Dockerfile
++++ b/.github/workflows/ui-tests/Dockerfile
+@@ -27 +27 @@ RUN echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.
+-RUN apt-get install -y google-cloud-sdk-gke-gcloud-auth-plugin kubectl
++RUN apt-get install -y google-cloud-cli-gke-gcloud-auth-plugin kubectl

@@ -1,0 +1,14 @@
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/env-production.tf b/iac/tf-multienv-cicd-anthos-autopilot/env-production.tf
+index da3f0adf..039e68a2 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/env-production.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/env-production.tf
+@@ -79 +79 @@ module "cloudsql_production" {
+-  version = "~> 20.0.0"
++  version = "~> 20.2.0"
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf b/iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf
+index c1a5d6ed..208823b4 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf
+@@ -79 +79 @@ module "cloudsql_staging" {
+-  version = "~> 20.0.0"
++  version = "~> 20.2.0"

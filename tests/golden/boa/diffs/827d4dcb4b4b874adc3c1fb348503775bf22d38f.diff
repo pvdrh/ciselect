@@ -1,0 +1,42 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 3ec402e1..198a580c 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -12 +12 @@ google-api-core==2.12.0
+-google-auth==2.23.2
++google-auth==2.23.3
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 24dc5d0e..bb00abdd 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -48 +48 @@ google-api-core[grpc]==2.12.0
+-google-auth==2.23.2
++google-auth==2.23.3
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 3ec402e1..198a580c 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -12 +12 @@ google-api-core==2.12.0
+-google-auth==2.23.2
++google-auth==2.23.3
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 24dc5d0e..bb00abdd 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -48 +48 @@ google-api-core[grpc]==2.12.0
+-google-auth==2.23.2
++google-auth==2.23.3
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 459b6127..7bdaa8f3 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -7 +7 @@ gunicorn==21.2.0
+-google-auth==2.23.2
++google-auth==2.23.3
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index fa762420..0257ca84 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -27 +27 @@ google-api-core[grpc]==2.12.0
+-google-auth==2.23.2
++google-auth==2.23.3

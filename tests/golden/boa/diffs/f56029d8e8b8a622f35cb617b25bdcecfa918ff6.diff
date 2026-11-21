@@ -1,0 +1,14 @@
+diff --git a/src/loadgenerator/requirements.in b/src/loadgenerator/requirements.in
+index ab7fe484..6af655bd 100644
+--- a/src/loadgenerator/requirements.in
++++ b/src/loadgenerator/requirements.in
+@@ -1 +1 @@
+-locust==2.16.1
++locust==2.17.0
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 82a3895a..16179353 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -44 +44 @@ jinja2==3.1.2
+-locust==2.16.1
++locust==2.17.0

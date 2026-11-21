@@ -1,0 +1,7 @@
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 128dcc63..2f257450 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -30 +30 @@ flask-cors==4.0.0
+-gevent==23.9.0
++gevent==23.9.0.post1

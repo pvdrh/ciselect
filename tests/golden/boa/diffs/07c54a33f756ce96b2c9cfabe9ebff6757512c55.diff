@@ -1,0 +1,6 @@
+diff --git a/src/ledger/ledger-db/initdb/0_init_tables.sql b/src/ledger/ledger-db/initdb/0_init_tables.sql
+index ec9d82f3..50212bde 100755
+--- a/src/ledger/ledger-db/initdb/0_init_tables.sql
++++ b/src/ledger/ledger-db/initdb/0_init_tables.sql
+@@ -33,0 +34 @@ CREATE RULE PREVENT_DELETE AS
++-- ciselect-synth

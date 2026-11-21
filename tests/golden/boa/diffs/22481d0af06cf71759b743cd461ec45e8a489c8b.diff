@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 27cd0dd8..b757c8eb 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -30 +30 @@ packaging==23.1
+-pluggy==1.2.0
++pluggy==1.3.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index ed662084..609baa17 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -149 +149 @@ packaging==23.1
+-pluggy==1.2.0
++pluggy==1.3.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 27cd0dd8..b757c8eb 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -30 +30 @@ packaging==23.1
+-pluggy==1.2.0
++pluggy==1.3.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index ed662084..609baa17 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -149 +149 @@ packaging==23.1
+-pluggy==1.2.0
++pluggy==1.3.0

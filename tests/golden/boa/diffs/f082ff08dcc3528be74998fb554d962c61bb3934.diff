@@ -1,0 +1,6 @@
+diff --git a/src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/ExceptionMessages.java b/src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/ExceptionMessages.java
+index 886d3059..e90e3a71 100644
+--- a/src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/ExceptionMessages.java
++++ b/src/ledger/ledgerwriter/src/main/java/anthos/samples/bankofanthos/ledgerwriter/ExceptionMessages.java
+@@ -39,0 +40 @@ public class ExceptionMessages {
++ciselect_synth = 1

@@ -1,0 +1,49 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index ad74ad7e..18c88eff 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -47 +47 @@ sqlalchemy==1.4.49
+-urllib3==2.0.5
++urllib3==2.0.6
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 4dbd4953..0934f4d4 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -213 +213 @@ typing-extensions==4.8.0
+-urllib3==2.0.5
++urllib3==2.0.6
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index ad74ad7e..18c88eff 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -47 +47 @@ sqlalchemy==1.4.49
+-urllib3==2.0.5
++urllib3==2.0.6
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 4dbd4953..0934f4d4 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -213 +213 @@ typing-extensions==4.8.0
+-urllib3==2.0.5
++urllib3==2.0.6
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 4e4d86be..50b1c221 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -3 +3 @@ requests==2.31.0
+-urllib3==2.0.5
++urllib3==2.0.6
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 6597c5ea..67af5d66 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -138 +138 @@ typing-extensions==4.8.0
+-urllib3==2.0.5
++urllib3==2.0.6
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 69b91dd8..93b8299f 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -64 +64 @@ typing-extensions==4.8.0
+-urllib3==2.0.5
++urllib3==2.0.6

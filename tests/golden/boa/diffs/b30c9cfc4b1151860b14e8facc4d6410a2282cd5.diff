@@ -1,0 +1,42 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 42fee806..2670e762 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -9 +9 @@ click==8.1.7
+-cryptography==43.0.1
++cryptography==44.0.1
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index ba3f6d2c..99dd7ed4 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -37 +37 @@ coverage[toml]==7.6.1
+-cryptography==43.0.1
++cryptography==44.0.1
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 42fee806..2670e762 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -9 +9 @@ click==8.1.7
+-cryptography==43.0.1
++cryptography==44.0.1
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 31bfee87..68890869 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -37 +37 @@ coverage[toml]==7.6.1
+-cryptography==43.0.1
++cryptography==44.0.1
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 273bdec9..b80517eb 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -5 +5 @@ pyjwt==2.9.0
+-cryptography==43.0.1
++cryptography==44.0.1
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 65cec2b0..0ae7bf29 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -19 +19 @@ click==8.1.7
+-cryptography==43.0.1
++cryptography==44.0.1

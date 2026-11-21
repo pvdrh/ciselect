@@ -1,0 +1,14 @@
+diff --git a/src/accounts/userservice/pyproject.toml b/src/accounts/userservice/pyproject.toml
+index fbb13024..9fa77542 100644
+--- a/src/accounts/userservice/pyproject.toml
++++ b/src/accounts/userservice/pyproject.toml
+@@ -51 +51 @@ dependencies = [
+-    "pyasn1>=0.6.1",
++    "pyasn1>=0.6.4",
+diff --git a/src/accounts/userservice/uv.lock b/src/accounts/userservice/uv.lock
+index d6b4353c..d3d1e5c5 100644
+--- a/src/accounts/userservice/uv.lock
++++ b/src/accounts/userservice/uv.lock
+@@ -1146 +1146 @@ requires-dist = [
+-    { name = "pyasn1", specifier = ">=0.6.1" },
++    { name = "pyasn1", specifier = ">=0.6.4" },

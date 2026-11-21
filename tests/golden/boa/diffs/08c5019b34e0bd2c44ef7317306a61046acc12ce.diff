@@ -1,0 +1,35 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index d16be5dc..d381c33f 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -11 +11 @@ flask==2.3.3
+-google-api-core==2.11.1
++google-api-core==2.12.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 2f145e58..f0e54767 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -43 +43 @@ flask==2.3.3
+-google-api-core[grpc]==2.11.1
++google-api-core[grpc]==2.12.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index d16be5dc..d381c33f 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -11 +11 @@ flask==2.3.3
+-google-api-core==2.11.1
++google-api-core==2.12.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 2f145e58..f0e54767 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -43 +43 @@ flask==2.3.3
+-google-api-core[grpc]==2.11.1
++google-api-core[grpc]==2.12.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index f4b6fbac..0fda4c2b 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -25 +25 @@ flask==2.3.3
+-google-api-core[grpc]==2.11.1
++google-api-core[grpc]==2.12.0

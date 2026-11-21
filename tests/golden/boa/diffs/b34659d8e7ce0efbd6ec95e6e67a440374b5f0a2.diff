@@ -1,0 +1,7 @@
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 36fc9f3c..1d8a1895 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -62 +62 @@ six==1.16.0
+-typing-extensions==4.7.1
++typing-extensions==4.8.0

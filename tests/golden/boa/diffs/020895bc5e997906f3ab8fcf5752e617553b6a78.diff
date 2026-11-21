@@ -1,0 +1,11 @@
+diff --git a/.github/workflows/ui-tests/README.md b/.github/workflows/ui-tests/README.md
+index be81fcb7..b5cb7298 100644
+--- a/.github/workflows/ui-tests/README.md
++++ b/.github/workflows/ui-tests/README.md
+@@ -3 +3 @@
+-End-to-end tests use the [Cypress](cypress.io) test runner.
++End-to-end tests use the [Cypress](https://cypress.io) test runner.
+@@ -63 +63 @@ The `.only()` and `.skip()` functions can be appended to either single tests or
+-Failing tests will store screenshots in the `cypress/screenshots` directory (locally and CI) and uploaded as an [artifact to Github Actions](https://docs.github.com/en/actions/guides/storing-workflow-data-as-artifacts) after a failing build. These are helpful when debugging tests.  [Read more about them here](https://docs.cypress.io/guides/guides/screenshots-and-videos.html#Screenshots).
+\ No newline at end of file
++Failing tests will store screenshots in the `cypress/screenshots` directory (locally and CI) and uploaded as an [artifact to Github Actions](https://docs.github.com/en/actions/guides/storing-workflow-data-as-artifacts) after a failing build. These are helpful when debugging tests.  [Read more about them here](https://docs.cypress.io/guides/guides/screenshots-and-videos.html#Screenshots).

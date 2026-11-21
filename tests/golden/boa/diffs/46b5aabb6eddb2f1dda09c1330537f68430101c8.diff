@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 2283c815..1058d0e7 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -5 +5 @@ cachetools==5.3.3
+-certifi==2023.11.17
++certifi==2024.7.4
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 718cb3b9..db3171e8 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -19 +19 @@ cachetools==5.3.3
+-certifi==2023.11.17
++certifi==2024.7.4
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 2283c815..1058d0e7 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -5 +5 @@ cachetools==5.3.3
+-certifi==2023.11.17
++certifi==2024.7.4
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 718cb3b9..db3171e8 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -19 +19 @@ cachetools==5.3.3
+-certifi==2023.11.17
++certifi==2024.7.4

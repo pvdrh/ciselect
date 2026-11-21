@@ -1,0 +1,7 @@
+diff --git a/src/ledgermonolith/pom.xml b/src/ledgermonolith/pom.xml
+index 6580e16f..40cf4d42 100644
+--- a/src/ledgermonolith/pom.xml
++++ b/src/ledgermonolith/pom.xml
+@@ -105 +105 @@
+-            <version>2.26.0</version>
++            <version>2.26.1</version>

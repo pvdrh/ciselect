@@ -1,0 +1,12 @@
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/main.tf b/iac/tf-multienv-cicd-anthos-autopilot/main.tf
+index a1fd2fec..5403e79e 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/main.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/main.tf
+@@ -22 +22,2 @@ terraform {
+-      source = "hashicorp/google"
++      source  = "hashicorp/google"
++      version = "~> 5.40.0"
+@@ -25 +26,2 @@ terraform {
+-      source = "hashicorp/google-beta"
++      source  = "hashicorp/google-beta"
++      version = "~> 5.40.0"

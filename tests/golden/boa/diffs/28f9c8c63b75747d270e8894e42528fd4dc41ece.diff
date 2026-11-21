@@ -1,0 +1,85 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index f20b0e8c..90d258e2 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -11,2 +11,2 @@ flask==3.0.2
+-google-api-core==2.17.1
+-google-auth==2.28.2
++google-api-core==2.18.0
++google-auth==2.29.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 18fbde70..68501565 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -43 +43 @@ flask==3.0.2
+-google-api-core[grpc]==2.17.1
++google-api-core[grpc]==2.18.0
+@@ -48 +48 @@ google-api-core[grpc]==2.17.1
+-google-auth==2.28.2
++google-auth==2.29.0
+@@ -155 +155,3 @@ proto-plus==1.23.0
+-    # via google-cloud-trace
++    # via
++    #   google-api-core
++    #   google-cloud-trace
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index f20b0e8c..90d258e2 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -11,2 +11,2 @@ flask==3.0.2
+-google-api-core==2.17.1
+-google-auth==2.28.2
++google-api-core==2.18.0
++google-auth==2.29.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 18fbde70..68501565 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -43 +43 @@ flask==3.0.2
+-google-api-core[grpc]==2.17.1
++google-api-core[grpc]==2.18.0
+@@ -48 +48 @@ google-api-core[grpc]==2.17.1
+-google-auth==2.28.2
++google-auth==2.29.0
+@@ -155 +155,3 @@ proto-plus==1.23.0
+-    # via google-cloud-trace
++    # via
++    #   google-api-core
++    #   google-cloud-trace
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 35b103a1..a1bad48d 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -7 +7 @@ gunicorn==21.2.0
+-google-auth==2.28.2
++google-auth==2.29.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 015debd3..8575e83e 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -27 +27 @@ google-api-core[grpc]==2.18.0
+-google-auth==2.28.2
++google-auth==2.29.0
+@@ -120 +120 @@ protobuf==4.25.3
+-pyasn1==0.5.1
++pyasn1==0.6.0
+@@ -124 +124 @@ pyasn1==0.5.1
+-pyasn1-modules==0.3.0
++pyasn1-modules==0.4.0
+@@ -126 +126 @@ pyasn1-modules==0.3.0
+-pycparser==2.21
++pycparser==2.22
+diff --git a/src/loadgenerator/requirements.in b/src/loadgenerator/requirements.in
+index 75fe5b55..368f2998 100644
+--- a/src/loadgenerator/requirements.in
++++ b/src/loadgenerator/requirements.in
+@@ -1 +1 @@
+-locust==2.24.0
++locust==2.24.1
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index a0a8c1b0..8d21f6ef 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -44 +44 @@ jinja2==3.1.3
+-locust==2.24.0
++locust==2.24.1

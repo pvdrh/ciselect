@@ -1,0 +1,47 @@
+diff --git a/.mvn/wrapper/maven-wrapper.properties b/.mvn/wrapper/maven-wrapper.properties
+index 59fe7b92..a160dbcf 100644
+--- a/.mvn/wrapper/maven-wrapper.properties
++++ b/.mvn/wrapper/maven-wrapper.properties
+@@ -15 +15 @@
+-distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.8/apache-maven-3.9.8-bin.zip
++distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip
+diff --git a/src/ledger/balancereader/pom.xml b/src/ledger/balancereader/pom.xml
+index 0e09c9f1..62e003f1 100644
+--- a/src/ledger/balancereader/pom.xml
++++ b/src/ledger/balancereader/pom.xml
+@@ -46 +46 @@
+-                <version>5.5.0</version>
++                <version>5.5.1</version>
+@@ -195 +195 @@
+-                <version>3.3.1</version>
++                <version>3.4.0</version>
+diff --git a/src/ledger/ledgerwriter/pom.xml b/src/ledger/ledgerwriter/pom.xml
+index 6b8c15fe..2d04d234 100644
+--- a/src/ledger/ledgerwriter/pom.xml
++++ b/src/ledger/ledgerwriter/pom.xml
+@@ -46 +46 @@
+-                <version>5.5.0</version>
++                <version>5.5.1</version>
+@@ -185 +185 @@
+-                <version>3.3.1</version>
++                <version>3.4.0</version>
+diff --git a/src/ledger/transactionhistory/pom.xml b/src/ledger/transactionhistory/pom.xml
+index 465aea97..409e7bf2 100644
+--- a/src/ledger/transactionhistory/pom.xml
++++ b/src/ledger/transactionhistory/pom.xml
+@@ -46 +46 @@
+-                <version>5.5.0</version>
++                <version>5.5.1</version>
+@@ -196 +196 @@
+-                <version>3.3.1</version>
++                <version>3.4.0</version>
+diff --git a/src/ledgermonolith/pom.xml b/src/ledgermonolith/pom.xml
+index 48f31bcf..0c76a593 100644
+--- a/src/ledgermonolith/pom.xml
++++ b/src/ledgermonolith/pom.xml
+@@ -46 +46 @@
+-                <version>5.5.0</version>
++                <version>5.5.1</version>
+@@ -172 +172 @@
+-                <version>3.3.1</version>
++                <version>3.4.0</version>

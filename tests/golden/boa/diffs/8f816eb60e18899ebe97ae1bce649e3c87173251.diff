@@ -1,0 +1,7 @@
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 2f257450..36fc9f3c 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -9 +9 @@ blinker==1.6.2
+-brotli==1.0.9
++brotli==1.1.0

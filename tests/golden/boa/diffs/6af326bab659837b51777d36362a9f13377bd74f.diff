@@ -1,0 +1,14 @@
+diff --git a/iac/tf-anthos-gke/main.tf b/iac/tf-anthos-gke/main.tf
+index 016b7a47..53487da4 100644
+--- a/iac/tf-anthos-gke/main.tf
++++ b/iac/tf-anthos-gke/main.tf
+@@ -25 +25 @@ module "enabled_google_apis" {
+-  version = "~> 14.5.0"
++  version = "~> 18.3.0"
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/apis.tf b/iac/tf-multienv-cicd-anthos-autopilot/apis.tf
+index cbdedeb3..fe091441 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/apis.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/apis.tf
+@@ -17 +17 @@ module "enabled_google_apis" {
+-  version = "~> 14.5.0"
++  version = "~> 18.3.0"

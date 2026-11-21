@@ -1,0 +1,72 @@
+diff --git a/iac/tf-anthos-gke/acm.tf b/iac/tf-anthos-gke/acm.tf
+index 78105ab3..cb207227 100644
+--- a/iac/tf-anthos-gke/acm.tf
++++ b/iac/tf-anthos-gke/acm.tf
+@@ -19 +19 @@ module "acm" {
+-  version                  = "~> 28.0"
++  version                  = "~> 29.0"
+diff --git a/iac/tf-anthos-gke/asm.tf b/iac/tf-anthos-gke/asm.tf
+index 6cd01380..d623db27 100644
+--- a/iac/tf-anthos-gke/asm.tf
++++ b/iac/tf-anthos-gke/asm.tf
+@@ -19 +19 @@ module "asm" {
+-  version                   = "~> 28.0"
++  version                   = "~> 29.0"
+diff --git a/iac/tf-anthos-gke/gke.tf b/iac/tf-anthos-gke/gke.tf
+index 4385504c..8c40d815 100644
+--- a/iac/tf-anthos-gke/gke.tf
++++ b/iac/tf-anthos-gke/gke.tf
+@@ -19 +19 @@ module "gke" {
+-  version                  = "~> 28.0"
++  version                  = "~> 29.0"
+@@ -33,0 +34 @@ module "gke" {
++  deletion_protection = false
+diff --git a/iac/tf-anthos-gke/main.tf b/iac/tf-anthos-gke/main.tf
+index dc20627c..84cf4741 100644
+--- a/iac/tf-anthos-gke/main.tf
++++ b/iac/tf-anthos-gke/main.tf
+@@ -25 +25 @@ module "enabled_google_apis" {
+-  version = "~> 14.0"
++  version = "~> 14.4.0"
+diff --git a/iac/tf-anthos-gke/providers.tf b/iac/tf-anthos-gke/providers.tf
+index 5b3f88fb..025e379f 100644
+--- a/iac/tf-anthos-gke/providers.tf
++++ b/iac/tf-anthos-gke/providers.tf
+@@ -22 +22 @@ terraform {
+-      version = "~> 4.0"
++      version = "~> 5.4"
+@@ -26 +26 @@ terraform {
+-      version = "~> 4.0"
++      version = "~> 5.4"
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/apis.tf b/iac/tf-multienv-cicd-anthos-autopilot/apis.tf
+index c55edca6..fba28cf8 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/apis.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/apis.tf
+@@ -17 +17 @@ module "enabled_google_apis" {
+-  version = "~> 14.0"
++  version = "~> 14.4.0"
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/env-development.tf b/iac/tf-multienv-cicd-anthos-autopilot/env-development.tf
+index a6a2cfde..b0101cfd 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/env-development.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/env-development.tf
+@@ -25,0 +26 @@ module "gke_development" {
++  version = "29.0.0"
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/env-production.tf b/iac/tf-multienv-cicd-anthos-autopilot/env-production.tf
+index 08c4fad1..c14fe477 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/env-production.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/env-production.tf
+@@ -25,0 +26 @@ module "gke_production" {
++  version = "29.0.0"
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf b/iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf
+index 3d3fd60e..a7993e2d 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/env-staging.tf
+@@ -25,0 +26 @@ module "gke_staging" {
++  version = "29.0.0"
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/network.tf b/iac/tf-multienv-cicd-anthos-autopilot/network.tf
+index 0e7ae193..2ca0d652 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/network.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/network.tf
+@@ -18 +18 @@ module "network" {
+-  version = "< 8.0.0"
++  version = "~> 8.0.0"

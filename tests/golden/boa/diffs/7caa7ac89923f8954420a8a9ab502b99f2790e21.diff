@@ -1,0 +1,113 @@
+diff --git a/.mvn/wrapper/maven-wrapper.properties b/.mvn/wrapper/maven-wrapper.properties
+index e22a7543..0fa129ec 100644
+--- a/.mvn/wrapper/maven-wrapper.properties
++++ b/.mvn/wrapper/maven-wrapper.properties
+@@ -15 +15 @@
+-distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.10/apache-maven-3.9.10-bin.zip
++distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.zip
+diff --git a/src/ledger/balancereader/pom.xml b/src/ledger/balancereader/pom.xml
+index 07b25e06..b75b5d95 100644
+--- a/src/ledger/balancereader/pom.xml
++++ b/src/ledger/balancereader/pom.xml
+@@ -31 +31 @@
+-        <version>3.5.3</version>
++        <version>3.5.4</version>
+@@ -46 +46 @@
+-                <version>5.12.2</version>
++                <version>5.13.0</version>
+@@ -60 +60 @@
+-                <version>26.62.0</version>
++                <version>26.64.0</version>
+@@ -67 +67 @@
+-                <version>1.15.1</version>
++                <version>1.15.2</version>
+@@ -98 +98 @@
+-            <version>1.15.1</version>
++            <version>1.15.2</version>
+@@ -123 +123 @@
+-            <version>2.25.0</version>
++            <version>2.25.1</version>
+@@ -128 +128 @@
+-            <version>2.25.0</version>
++            <version>2.25.1</version>
+@@ -142 +142 @@
+-            <version>2.19.1</version>
++            <version>2.19.2</version>
+diff --git a/src/ledger/ledgerwriter/pom.xml b/src/ledger/ledgerwriter/pom.xml
+index f855b5bb..9f63cc2d 100644
+--- a/src/ledger/ledgerwriter/pom.xml
++++ b/src/ledger/ledgerwriter/pom.xml
+@@ -31 +31 @@
+-        <version>3.5.3</version>
++        <version>3.5.4</version>
+@@ -46 +46 @@
+-                <version>5.12.2</version>
++                <version>5.13.0</version>
+@@ -60 +60 @@
+-                <version>26.62.0</version>
++                <version>26.64.0</version>
+@@ -67 +67 @@
+-                <version>1.15.1</version>
++                <version>1.15.2</version>
+@@ -98 +98 @@
+-            <version>1.15.1</version>
++            <version>1.15.2</version>
+@@ -113 +113 @@
+-            <version>2.25.0</version>
++            <version>2.25.1</version>
+@@ -118 +118 @@
+-            <version>2.25.0</version>
++            <version>2.25.1</version>
+@@ -132 +132 @@
+-            <version>2.19.1</version>
++            <version>2.19.2</version>
+diff --git a/src/ledger/transactionhistory/pom.xml b/src/ledger/transactionhistory/pom.xml
+index 0d4addd0..3eab8ca6 100644
+--- a/src/ledger/transactionhistory/pom.xml
++++ b/src/ledger/transactionhistory/pom.xml
+@@ -31 +31 @@
+-        <version>3.5.3</version>
++        <version>3.5.4</version>
+@@ -46 +46 @@
+-                <version>5.12.2</version>
++                <version>5.13.0</version>
+@@ -60 +60 @@
+-                <version>26.62.0</version>
++                <version>26.64.0</version>
+@@ -67 +67 @@
+-                <version>1.15.1</version>
++                <version>1.15.2</version>
+@@ -98 +98 @@
+-            <version>1.15.1</version>
++            <version>1.15.2</version>
+@@ -123 +123 @@
+-            <version>2.25.0</version>
++            <version>2.25.1</version>
+@@ -128 +128 @@
+-            <version>2.25.0</version>
++            <version>2.25.1</version>
+@@ -142 +142 @@
+-            <version>2.19.1</version>
++            <version>2.19.2</version>
+diff --git a/src/ledgermonolith/pom.xml b/src/ledgermonolith/pom.xml
+index f5c86391..7a517127 100644
+--- a/src/ledgermonolith/pom.xml
++++ b/src/ledgermonolith/pom.xml
+@@ -31 +31 @@
+-        <version>3.5.3</version>
++        <version>3.5.4</version>
+@@ -46 +46 @@
+-                <version>5.12.2</version>
++                <version>5.13.0</version>
+@@ -60 +60 @@
+-                <version>26.62.0</version>
++                <version>26.64.0</version>
+@@ -105 +105 @@
+-            <version>2.25.0</version>
++            <version>2.25.1</version>
+@@ -110 +110 @@
+-            <version>2.25.0</version>
++            <version>2.25.1</version>
+@@ -124 +124 @@
+-            <version>2.19.1</version>
++            <version>2.19.2</version>

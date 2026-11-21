@@ -1,0 +1,106 @@
+diff --git a/.github/cloudbuild/ci-pr.yaml b/.github/cloudbuild/ci-pr.yaml
+index 7812ad21..3cb17240 100644
+--- a/.github/cloudbuild/ci-pr.yaml
++++ b/.github/cloudbuild/ci-pr.yaml
+@@ -38 +38 @@ steps:
+-  - name: gcr.io/cloud-builders/gsutil # get skaffold build cache
++  - name: gcr.io/cloud-builders/gcloud # get skaffold build cache
+@@ -40 +40 @@ steps:
+-    args: ['cp', $_CACHE_URI, '/workspace/cache']
++    args: ['storage', 'cp', $_CACHE_URI, '/workspace/cache']
+@@ -48 +48 @@ steps:
+-  - name: gcr.io/cloud-builders/gsutil # upload skaffold build cache
++  - name: gcr.io/cloud-builders/gcloud # upload skaffold build cache
+@@ -50 +50 @@ steps:
+-    args: ['cp', '/workspace/$_CACHE',  $_CACHE_URI]
++    args: ['storage', 'cp', '/workspace/$_CACHE',  $_CACHE_URI]
+diff --git a/docs/ci-cd-pipeline.md b/docs/ci-cd-pipeline.md
+index 84bb9db4..b57eabc1 100644
+--- a/docs/ci-cd-pipeline.md
++++ b/docs/ci-cd-pipeline.md
+@@ -123,2 +123,2 @@ These steps are necessary for all Google Cloud projects that are _not_ `bank-of-
+-   gsutil mb gs://${PROJECT_ID}-boa-tf-state
+-   gsutil versioning set on gs://${PROJECT_ID}-boa-tf-state
++   gcloud storage buckets create gs://${PROJECT_ID}-boa-tf-state
++   gcloud storage buckets update --versioning gs://${PROJECT_ID}-boa-tf-state
+diff --git a/src/accounts/cloudbuild.yaml b/src/accounts/cloudbuild.yaml
+index 3294f759..9c94e3ce 100644
+--- a/src/accounts/cloudbuild.yaml
++++ b/src/accounts/cloudbuild.yaml
+@@ -16 +16 @@ steps:
+-  - name: gcr.io/cloud-builders/gsutil
++  - name: gcr.io/cloud-builders/gcloud
+@@ -18 +18 @@ steps:
+-    args: ['cp', $_CACHE_URI, '/workspace/cache'] # always write skaffold cache to filename cache in workspace
++    args: ['storage', 'cp', $_CACHE_URI, '/workspace/cache'] # always write skaffold cache to filename cache in workspace
+@@ -28 +28 @@ steps:
+-  - name: gcr.io/cloud-builders/gsutil
++  - name: gcr.io/cloud-builders/gcloud
+@@ -30 +30 @@ steps:
+-    args: ['cp', '/workspace/$_CACHE',  $_CACHE_URI]
++    args: ['storage', 'cp', '/workspace/$_CACHE',  $_CACHE_URI]
+diff --git a/src/frontend/cloudbuild.yaml b/src/frontend/cloudbuild.yaml
+index 3b4a9682..8831e90e 100644
+--- a/src/frontend/cloudbuild.yaml
++++ b/src/frontend/cloudbuild.yaml
+@@ -16,2 +16,2 @@ steps:
+-  - name: gcr.io/cloud-builders/gsutil
+-    args: ['cp', $_CACHE_URI, '/workspace/cache'] # always write skaffold cache to filename cache in workspace
++  - name: gcr.io/cloud-builders/gcloud
++    args: ['storage', 'cp', $_CACHE_URI, '/workspace/cache'] # always write skaffold cache to filename cache in workspace
+@@ -26,2 +26,2 @@ steps:
+-  - name: gcr.io/cloud-builders/gsutil
+-    args: ['cp', '/workspace/$_CACHE',  $_CACHE_URI]
++  - name: gcr.io/cloud-builders/gcloud
++    args: ['storage', 'cp', '/workspace/$_CACHE',  $_CACHE_URI]
+diff --git a/src/ledger/cloudbuild.yaml b/src/ledger/cloudbuild.yaml
+index 984bb823..3928b99f 100644
+--- a/src/ledger/cloudbuild.yaml
++++ b/src/ledger/cloudbuild.yaml
+@@ -16 +16 @@ steps:
+-  - name: gcr.io/cloud-builders/gsutil
++  - name: gcr.io/cloud-builders/gcloud
+@@ -18 +18 @@ steps:
+-    args: ['cp', $_CACHE_URI, '/workspace/cache'] # always write skaffold cache to filename cache in workspace
++    args: ['storage', 'cp', $_CACHE_URI, '/workspace/cache'] # always write skaffold cache to filename cache in workspace
+@@ -28 +28 @@ steps:
+-  - name: gcr.io/cloud-builders/gsutil
++  - name: gcr.io/cloud-builders/gcloud
+@@ -30 +30 @@ steps:
+-    args: ['cp', '/workspace/$_CACHE',  $_CACHE_URI]
++    args: ['storage', 'cp', '/workspace/$_CACHE',  $_CACHE_URI]
+diff --git a/src/ledgermonolith/init/install-script.sh b/src/ledgermonolith/init/install-script.sh
+index d1e34077..7a2967ff 100644
+--- a/src/ledgermonolith/init/install-script.sh
++++ b/src/ledgermonolith/init/install-script.sh
+@@ -168 +168 @@ mkdir -p ${MONOLITH_DIR}
+-gsutil -m cp -r gs://${GCS_PATH}/* ${MONOLITH_DIR}
++gcloud storage cp --recursive gs://${GCS_PATH}/* ${MONOLITH_DIR}
+diff --git a/src/ledgermonolith/scripts/build-artifacts.sh b/src/ledgermonolith/scripts/build-artifacts.sh
+index 384a64e1..3e91ed9c 100755
+--- a/src/ledgermonolith/scripts/build-artifacts.sh
++++ b/src/ledgermonolith/scripts/build-artifacts.sh
+@@ -37 +37 @@ echo "Creating GCS bucket..."
+-gsutil ls -p $PROJECT_ID gs://${GCS_BUCKET} &> /dev/null
++gcloud storage ls --project $PROJECT_ID gs://${GCS_BUCKET} &> /dev/null
+@@ -39 +39 @@ if [ $? -ne 0 ]; then
+-  gsutil mb -p $PROJECT_ID gs://${GCS_BUCKET}
++  gcloud storage buckets create --project $PROJECT_ID gs://${GCS_BUCKET}
+@@ -44,2 +44,2 @@ echo "Pushing .jar initialization artifacts to GCS..."
+-gsutil cp $CWD/../target/ledgermonolith-1.0.jar gs://${GCS_PATH}/${APP_JAR}
+-gsutil -m cp -r $CWD/../init/* gs://${GCS_PATH}
++gcloud storage cp $CWD/../target/ledgermonolith-1.0.jar gs://${GCS_PATH}/${APP_JAR}
++gcloud storage cp --recursive $CWD/../init/* gs://${GCS_PATH}
+@@ -49 +49 @@ echo "Pushing database initialization artifacts to GCS..."
+-gsutil -m cp -r $CWD/../../ledger-db/initdb gs://${GCS_PATH}
++gcloud storage cp --recursive $CWD/../../ledger-db/initdb gs://${GCS_PATH}
+@@ -53 +53 @@ echo "Pushing sample JWT key..."
+-gsutil cp $CWD/../../../extras/jwt/jwt-secret.yaml gs://${GCS_PATH}/jwt-secret.yaml
++gcloud storage cp $CWD/../../../extras/jwt/jwt-secret.yaml gs://${GCS_PATH}/jwt-secret.yaml
+diff --git a/src/ledgermonolith/scripts/delete-artifacts.sh b/src/ledgermonolith/scripts/delete-artifacts.sh
+index a14aaa11..e15e54da 100755
+--- a/src/ledgermonolith/scripts/delete-artifacts.sh
++++ b/src/ledgermonolith/scripts/delete-artifacts.sh
+@@ -30 +30 @@ GCS_PATH=${GCS_BUCKET}/monolith
+-gsutil -m rm -r gs://${GCS_PATH}
++gcloud storage rm --recursive gs://${GCS_PATH}

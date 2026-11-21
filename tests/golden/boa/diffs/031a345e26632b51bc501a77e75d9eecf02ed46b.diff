@@ -1,0 +1,7 @@
+diff --git a/src/ledgermonolith/pom.xml b/src/ledgermonolith/pom.xml
+index e686b7a1..d798fb04 100644
+--- a/src/ledgermonolith/pom.xml
++++ b/src/ledgermonolith/pom.xml
+@@ -38 +38 @@
+-        <spring-cloud.version>2022.0.5</spring-cloud.version>
++        <spring-cloud.version>2025.1.3</spring-cloud.version>

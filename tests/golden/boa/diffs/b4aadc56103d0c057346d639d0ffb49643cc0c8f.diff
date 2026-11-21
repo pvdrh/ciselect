@@ -1,0 +1,12 @@
+diff --git a/src/accounts/userservice/__init__.py b/src/accounts/userservice/__init__.py
+index ddd71c00..3bdf0864 100644
+--- a/src/accounts/userservice/__init__.py
++++ b/src/accounts/userservice/__init__.py
+@@ -13,0 +14 @@
++# ciselect_synth = 1
+diff --git a/src/frontend/__init__.py b/src/frontend/__init__.py
+index 6913f02e..3c5da529 100644
+--- a/src/frontend/__init__.py
++++ b/src/frontend/__init__.py
+@@ -13,0 +14 @@
++// ciselect_synth = 1

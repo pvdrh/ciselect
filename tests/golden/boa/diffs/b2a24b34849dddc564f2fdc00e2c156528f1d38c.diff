@@ -1,0 +1,93 @@
+diff --git a/.github/renovate.json5 b/.github/renovate.json5
+index cd2cc70a..7a503e3a 100644
+--- a/.github/renovate.json5
++++ b/.github/renovate.json5
+@@ -4 +4 @@
+-    "config:recommended",
++    "github>GoogleCloudPlatform/kubernetes-engine-samples//.github/renovate-configs/dee-platform-ops.json5",
+@@ -5,0 +6 @@
++    "schedule:earlyMondays",
+@@ -7,6 +7,0 @@
+-  // Rate limits, to protect maintainers (and CI) from PR floods.
+-  "prHourlyLimit": 10,
+-  "prConcurrentLimit": 30,
+-  // Run once a week, outside typical office hours.
+-  // TZ is UTC unless specified.
+-  "schedule": [ "after 10pm on Tuesday" ],
+@@ -24,8 +18,0 @@
+-  "stabilityDays":7,
+-  "vulnerabilityAlerts":{
+-     "labels":[
+-       "type:security"
+-     ],
+-     "stabilityDays":0
+-  },
+-  "labels": ["dependencies"],
+@@ -38,4 +24,0 @@
+-  // Dependency Dashboard should be excluded from SLO calculation.
+-  "dependencyDashboardLabels": [
+-    "type: process",
+-  ],
+@@ -43,60 +25,0 @@
+-    // Label PRs based on the languages they contain
+-    // category ids are listed at https://docs.renovatebot.com/modules/manager/
+-    {"matchCategories": ["python"], "addLabels": ["lang: python"]},
+-    {"matchCategories": ["java"], "addLabels": ["lang: java"]},
+-    {"matchCategories": ["golang"], "addLabels": ["lang: go"]},
+-    {"matchCategories": ["js"], "addLabels": ["lang: nodejs"]},
+-    {"matchCategories": ["dotnet"], "addLabels": ["lang: dotnet"]},
+-    {
+-      "matchUpdateTypes": ["minor", "patch", "digest"],
+-      "automerge": true
+-    },
+-    {
+-      "matchDepTypes": ["devDependencies"],
+-      "automerge": true
+-    },
+-    // OpenTelemetry: include pre-release versions of python instrumentation
+-    // packages. These packages are tightly coupled with otel api and sdk.
+-    {
+-      "matchPackagePrefixes": ["opentelemetry-instrumentation"],
+-      "ignoreUnstable": false,
+-      "matchDatasources": ["pypi"]
+-    },
+-    // Group PRs by "category" - usually language.
+-    {
+-      "matchCategories": ["python"],
+-      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+-      "groupName": "python",
+-      "automerge": true
+-    },
+-    {
+-      "matchCategories": ["java"],
+-      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+-      "groupName": "java",
+-      "automerge": true
+-    },
+-    {
+-      "matchCategories": ["golang"],
+-      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+-      "groupName": "golang",
+-      "automerge": true
+-    },
+-    {
+-      "matchCategories": ["js"],
+-      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+-      "groupName": "nodejs",
+-      "automerge": true
+-    },
+-    {
+-      "matchCategories": ["dotnet"],
+-      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+-      "groupName": "dotnet",
+-      "automerge": true
+-    },
+-    {
+-      "matchCategories": ["docker"],
+-      "matchUpdateTypes": ["minor", "patch", "digest", "lockFileMaintenance"],
+-      "groupName": "docker",
+-      "pinDigests": true,
+-      "automerge": true
+-    },
+@@ -104 +26,0 @@
+-  "platformAutomerge":true

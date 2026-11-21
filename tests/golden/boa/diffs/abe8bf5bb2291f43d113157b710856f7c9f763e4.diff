@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 1e49dfb8..b7420fea 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -48 +48 @@ urllib3==2.0.6
+-wcwidth==0.2.7
++wcwidth==0.2.8
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 18dd1039..8237f45f 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -217 +217 @@ urllib3==2.0.6
+-wcwidth==0.2.7
++wcwidth==0.2.8
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 1e49dfb8..b7420fea 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -48 +48 @@ urllib3==2.0.6
+-wcwidth==0.2.7
++wcwidth==0.2.8
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 18dd1039..8237f45f 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -217 +217 @@ urllib3==2.0.6
+-wcwidth==0.2.7
++wcwidth==0.2.8

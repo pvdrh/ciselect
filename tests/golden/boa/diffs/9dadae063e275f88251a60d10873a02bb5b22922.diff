@@ -1,0 +1,63 @@
+diff --git a/extras/cloudsql/kubernetes-manifests/balance-reader.yaml b/extras/cloudsql/kubernetes-manifests/balance-reader.yaml
+index dbf8c0cf..dc4ba1a8 100644
+--- a/extras/cloudsql/kubernetes-manifests/balance-reader.yaml
++++ b/extras/cloudsql/kubernetes-manifests/balance-reader.yaml
+@@ -94 +94 @@ spec:
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.12@sha256:89530a19852370b176e91cfef02a24646019fcbffc7a5332cf2c9423bd5e910f
++        image: gcr.io/cloudsql-docker/gce-proxy:1.33.13@sha256:ff2d1f35e9f529647c100faed7ea486fc06ea04e02a3cb5a62c09066c9ef8380
+diff --git a/extras/cloudsql/kubernetes-manifests/contacts.yaml b/extras/cloudsql/kubernetes-manifests/contacts.yaml
+index b7dd06ba..b640cf73 100644
+--- a/extras/cloudsql/kubernetes-manifests/contacts.yaml
++++ b/extras/cloudsql/kubernetes-manifests/contacts.yaml
+@@ -72 +72 @@ spec:
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.12@sha256:89530a19852370b176e91cfef02a24646019fcbffc7a5332cf2c9423bd5e910f
++        image: gcr.io/cloudsql-docker/gce-proxy:1.33.13@sha256:ff2d1f35e9f529647c100faed7ea486fc06ea04e02a3cb5a62c09066c9ef8380
+diff --git a/extras/cloudsql/kubernetes-manifests/ledger-writer.yaml b/extras/cloudsql/kubernetes-manifests/ledger-writer.yaml
+index 2f714e99..bb96ec35 100644
+--- a/extras/cloudsql/kubernetes-manifests/ledger-writer.yaml
++++ b/extras/cloudsql/kubernetes-manifests/ledger-writer.yaml
+@@ -83 +83 @@ spec:
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.12@sha256:89530a19852370b176e91cfef02a24646019fcbffc7a5332cf2c9423bd5e910f
++        image: gcr.io/cloudsql-docker/gce-proxy:1.33.13@sha256:ff2d1f35e9f529647c100faed7ea486fc06ea04e02a3cb5a62c09066c9ef8380
+diff --git a/extras/cloudsql/kubernetes-manifests/transaction-history.yaml b/extras/cloudsql/kubernetes-manifests/transaction-history.yaml
+index 16b12084..e6f79a1f 100644
+--- a/extras/cloudsql/kubernetes-manifests/transaction-history.yaml
++++ b/extras/cloudsql/kubernetes-manifests/transaction-history.yaml
+@@ -99 +99 @@ spec:
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.12@sha256:89530a19852370b176e91cfef02a24646019fcbffc7a5332cf2c9423bd5e910f
++        image: gcr.io/cloudsql-docker/gce-proxy:1.33.13@sha256:ff2d1f35e9f529647c100faed7ea486fc06ea04e02a3cb5a62c09066c9ef8380
+diff --git a/extras/cloudsql/kubernetes-manifests/userservice.yaml b/extras/cloudsql/kubernetes-manifests/userservice.yaml
+index 36b5403c..0d44d754 100644
+--- a/extras/cloudsql/kubernetes-manifests/userservice.yaml
++++ b/extras/cloudsql/kubernetes-manifests/userservice.yaml
+@@ -78 +78 @@ spec:
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.12@sha256:89530a19852370b176e91cfef02a24646019fcbffc7a5332cf2c9423bd5e910f
++        image: gcr.io/cloudsql-docker/gce-proxy:1.33.13@sha256:ff2d1f35e9f529647c100faed7ea486fc06ea04e02a3cb5a62c09066c9ef8380
+diff --git a/extras/cloudsql/populate-jobs/populate-accounts-db.yaml b/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
+index 0f4458c5..1d0231de 100644
+--- a/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
++++ b/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
+@@ -321 +321 @@ spec:
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.12@sha256:89530a19852370b176e91cfef02a24646019fcbffc7a5332cf2c9423bd5e910f
++        image: gcr.io/cloudsql-docker/gce-proxy:1.33.13@sha256:ff2d1f35e9f529647c100faed7ea486fc06ea04e02a3cb5a62c09066c9ef8380
+diff --git a/extras/cloudsql/populate-jobs/populate-ledger-db.yaml b/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
+index 96c7994c..25dd8381 100644
+--- a/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
++++ b/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
+@@ -318 +318 @@ spec:
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.12@sha256:89530a19852370b176e91cfef02a24646019fcbffc7a5332cf2c9423bd5e910f
++        image: gcr.io/cloudsql-docker/gce-proxy:1.33.13@sha256:ff2d1f35e9f529647c100faed7ea486fc06ea04e02a3cb5a62c09066c9ef8380
+diff --git a/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml b/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
+index 9edaab21..4a0c1c87 100644
+--- a/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
++++ b/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
+@@ -312 +312 @@ spec:
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.12-buster@sha256:99a9620f5bbdd6668d07d95da8aaa3e91f6452cb9b4e70201f6e88c973906628
++        image: gcr.io/cloudsql-docker/gce-proxy:1.33.13-buster@sha256:cb98c7f24501848791dfabdfc206eeaf96158e4426f90d8b9e06d37f7f013407
+diff --git a/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml b/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
+index a88bf95f..a76755b9 100644
+--- a/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
++++ b/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
+@@ -309 +309 @@ spec:
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.12-buster@sha256:99a9620f5bbdd6668d07d95da8aaa3e91f6452cb9b4e70201f6e88c973906628
++        image: gcr.io/cloudsql-docker/gce-proxy:1.33.13-buster@sha256:cb98c7f24501848791dfabdfc206eeaf96158e4426f90d8b9e06d37f7f013407

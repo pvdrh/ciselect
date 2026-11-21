@@ -1,0 +1,196 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 90d258e2..000400c4 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -24 +24 @@ more-itertools==10.2.0
+-opentelemetry-sdk==1.23.0
++opentelemetry-sdk==1.24.0
+@@ -27,2 +27,2 @@ opentelemetry-propagator-gcp==1.6.0
+-opentelemetry-instrumentation-flask==0.44b0
+-opentelemetry-instrumentation-sqlalchemy==0.44b0
++opentelemetry-instrumentation-flask==0.45b0
++opentelemetry-instrumentation-sqlalchemy==0.45b0
+@@ -34,3 +34,3 @@ py==1.11.0
+-pyasn1==0.5.1
+-pyasn1-modules==0.3.0
+-pycparser==2.21
++pyasn1==0.6.0
++pyasn1-modules==0.4.0
++pycparser==2.22
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 68501565..ca544f4b 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -83,0 +84 @@ importlib-metadata==6.11.0
++    #   opentelemetry-instrumentation-flask
+@@ -101 +102 @@ more-itertools==10.2.0
+-opentelemetry-api==1.23.0
++opentelemetry-api==1.24.0
+@@ -113 +114 @@ opentelemetry-exporter-gcp-trace==1.6.0
+-opentelemetry-instrumentation==0.44b0
++opentelemetry-instrumentation==0.45b0
+@@ -118 +119 @@ opentelemetry-instrumentation==0.44b0
+-opentelemetry-instrumentation-flask==0.44b0
++opentelemetry-instrumentation-flask==0.45b0
+@@ -120 +121 @@ opentelemetry-instrumentation-flask==0.44b0
+-opentelemetry-instrumentation-sqlalchemy==0.44b0
++opentelemetry-instrumentation-sqlalchemy==0.45b0
+@@ -122 +123 @@ opentelemetry-instrumentation-sqlalchemy==0.44b0
+-opentelemetry-instrumentation-wsgi==0.44b0
++opentelemetry-instrumentation-wsgi==0.45b0
+@@ -128 +129 @@ opentelemetry-resourcedetector-gcp==1.6.0a0
+-opentelemetry-sdk==1.23.0
++opentelemetry-sdk==1.24.0
+@@ -133 +134 @@ opentelemetry-sdk==1.23.0
+-opentelemetry-semantic-conventions==0.44b0
++opentelemetry-semantic-conventions==0.45b0
+@@ -139 +140 @@ opentelemetry-semantic-conventions==0.44b0
+-opentelemetry-util-http==0.44b0
++opentelemetry-util-http==0.45b0
+@@ -170 +171 @@ py==1.11.0
+-pyasn1==0.5.1
++pyasn1==0.6.0
+@@ -175 +176 @@ pyasn1==0.5.1
+-pyasn1-modules==0.3.0
++pyasn1-modules==0.4.0
+@@ -179 +180 @@ pyasn1-modules==0.3.0
+-pycparser==2.21
++pycparser==2.22
+@@ -212 +213 @@ sqlalchemy==1.4.52
+-typing-extensions==4.10.0
++typing-extensions==4.11.0
+@@ -226 +227 @@ webencodings==0.5.1
+-werkzeug==3.0.1
++werkzeug==3.0.2
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 90d258e2..000400c4 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -24 +24 @@ more-itertools==10.2.0
+-opentelemetry-sdk==1.23.0
++opentelemetry-sdk==1.24.0
+@@ -27,2 +27,2 @@ opentelemetry-propagator-gcp==1.6.0
+-opentelemetry-instrumentation-flask==0.44b0
+-opentelemetry-instrumentation-sqlalchemy==0.44b0
++opentelemetry-instrumentation-flask==0.45b0
++opentelemetry-instrumentation-sqlalchemy==0.45b0
+@@ -34,3 +34,3 @@ py==1.11.0
+-pyasn1==0.5.1
+-pyasn1-modules==0.3.0
+-pycparser==2.21
++pyasn1==0.6.0
++pyasn1-modules==0.4.0
++pycparser==2.22
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 68501565..ca544f4b 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -83,0 +84 @@ importlib-metadata==6.11.0
++    #   opentelemetry-instrumentation-flask
+@@ -101 +102 @@ more-itertools==10.2.0
+-opentelemetry-api==1.23.0
++opentelemetry-api==1.24.0
+@@ -113 +114 @@ opentelemetry-exporter-gcp-trace==1.6.0
+-opentelemetry-instrumentation==0.44b0
++opentelemetry-instrumentation==0.45b0
+@@ -118 +119 @@ opentelemetry-instrumentation==0.44b0
+-opentelemetry-instrumentation-flask==0.44b0
++opentelemetry-instrumentation-flask==0.45b0
+@@ -120 +121 @@ opentelemetry-instrumentation-flask==0.44b0
+-opentelemetry-instrumentation-sqlalchemy==0.44b0
++opentelemetry-instrumentation-sqlalchemy==0.45b0
+@@ -122 +123 @@ opentelemetry-instrumentation-sqlalchemy==0.44b0
+-opentelemetry-instrumentation-wsgi==0.44b0
++opentelemetry-instrumentation-wsgi==0.45b0
+@@ -128 +129 @@ opentelemetry-resourcedetector-gcp==1.6.0a0
+-opentelemetry-sdk==1.23.0
++opentelemetry-sdk==1.24.0
+@@ -133 +134 @@ opentelemetry-sdk==1.23.0
+-opentelemetry-semantic-conventions==0.44b0
++opentelemetry-semantic-conventions==0.45b0
+@@ -139 +140 @@ opentelemetry-semantic-conventions==0.44b0
+-opentelemetry-util-http==0.44b0
++opentelemetry-util-http==0.45b0
+@@ -170 +171 @@ py==1.11.0
+-pyasn1==0.5.1
++pyasn1==0.6.0
+@@ -175 +176 @@ pyasn1==0.5.1
+-pyasn1-modules==0.3.0
++pyasn1-modules==0.4.0
+@@ -179 +180 @@ pyasn1-modules==0.3.0
+-pycparser==2.21
++pycparser==2.22
+@@ -212 +213 @@ sqlalchemy==1.4.52
+-typing-extensions==4.10.0
++typing-extensions==4.11.0
+@@ -226 +227 @@ webencodings==0.5.1
+-werkzeug==3.0.1
++werkzeug==3.0.2
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index a1bad48d..850f0cf6 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -8 +8 @@ google-auth==2.29.0
+-opentelemetry-sdk==1.23.0
++opentelemetry-sdk==1.24.0
+@@ -11,3 +11,3 @@ opentelemetry-propagator-gcp==1.6.0
+-opentelemetry-instrumentation-flask==0.44b0
+-opentelemetry-instrumentation-jinja2==0.44b0
+-opentelemetry-instrumentation-requests==0.44b0
++opentelemetry-instrumentation-flask==0.45b0
++opentelemetry-instrumentation-jinja2==0.45b0
++opentelemetry-instrumentation-requests==0.45b0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 8575e83e..b0bcbdef 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -48,2 +48,4 @@ idna==3.6
+-importlib-metadata==6.11.0
+-    # via opentelemetry-api
++importlib-metadata==7.0.0
++    # via
++    #   opentelemetry-api
++    #   opentelemetry-instrumentation-flask
+@@ -58 +60 @@ markupsafe==2.1.5
+-opentelemetry-api==1.23.0
++opentelemetry-api==1.24.0
+@@ -71 +73 @@ opentelemetry-exporter-gcp-trace==1.6.0
+-opentelemetry-instrumentation==0.44b0
++opentelemetry-instrumentation==0.45b0
+@@ -77 +79 @@ opentelemetry-instrumentation==0.44b0
+-opentelemetry-instrumentation-flask==0.44b0
++opentelemetry-instrumentation-flask==0.45b0
+@@ -79 +81 @@ opentelemetry-instrumentation-flask==0.44b0
+-opentelemetry-instrumentation-jinja2==0.44b0
++opentelemetry-instrumentation-jinja2==0.45b0
+@@ -81 +83 @@ opentelemetry-instrumentation-jinja2==0.44b0
+-opentelemetry-instrumentation-requests==0.44b0
++opentelemetry-instrumentation-requests==0.45b0
+@@ -83 +85 @@ opentelemetry-instrumentation-requests==0.44b0
+-opentelemetry-instrumentation-wsgi==0.44b0
++opentelemetry-instrumentation-wsgi==0.45b0
+@@ -89 +91 @@ opentelemetry-resourcedetector-gcp==1.6.0a0
+-opentelemetry-sdk==1.23.0
++opentelemetry-sdk==1.24.0
+@@ -94 +96 @@ opentelemetry-sdk==1.23.0
+-opentelemetry-semantic-conventions==0.44b0
++opentelemetry-semantic-conventions==0.45b0
+@@ -100 +102 @@ opentelemetry-semantic-conventions==0.44b0
+-opentelemetry-util-http==0.44b0
++opentelemetry-util-http==0.45b0
+@@ -137 +139 @@ rsa==4.9
+-typing-extensions==4.10.0
++typing-extensions==4.11.0
+@@ -145 +147 @@ urllib3==2.2.1
+-werkzeug==3.0.1
++werkzeug==3.0.2
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 8d21f6ef..af75e126 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -21 +21 @@ configargparse==1.7
+-flask==3.0.2
++flask==3.0.3
+@@ -64 +64 @@ urllib3==2.2.1
+-werkzeug==3.0.1
++werkzeug==3.0.2

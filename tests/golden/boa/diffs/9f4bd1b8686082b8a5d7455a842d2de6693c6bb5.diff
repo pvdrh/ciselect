@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 0f0f757e..3ec402e1 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -3 +3 @@ bcrypt==4.0.1
+-bleach==6.0.0
++bleach==6.1.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index fef0d147..ae665ae2 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -11 +11 @@ bcrypt==4.0.1
+-bleach==6.0.0
++bleach==6.1.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 0f0f757e..3ec402e1 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -3 +3 @@ bcrypt==4.0.1
+-bleach==6.0.0
++bleach==6.1.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index fef0d147..ae665ae2 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -11 +11 @@ bcrypt==4.0.1
+-bleach==6.0.0
++bleach==6.1.0

@@ -1,0 +1,40 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index b6b7c5b0..b151bd14 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -4 +4 @@ bleach==6.1.0
+-cachetools==5.3.3
++cachetools==5.4.0
+@@ -16 +16 @@ googleapis-common-protos==1.63.2
+-grpcio==1.64.1
++grpcio==1.65.1
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index e5b39be8..eddfceb3 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -15 +15 @@ blinker==1.8.2
+-cachetools==5.3.3
++cachetools==5.4.0
+@@ -67 +67 @@ greenlet==3.0.3
+-grpcio==1.64.1
++grpcio==1.65.1
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index b6b7c5b0..b151bd14 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -4 +4 @@ bleach==6.1.0
+-cachetools==5.3.3
++cachetools==5.4.0
+@@ -16 +16 @@ googleapis-common-protos==1.63.2
+-grpcio==1.64.1
++grpcio==1.65.1
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index e5b39be8..eddfceb3 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -15 +15 @@ blinker==1.8.2
+-cachetools==5.3.3
++cachetools==5.4.0
+@@ -67 +67 @@ greenlet==3.0.3
+-grpcio==1.64.1
++grpcio==1.65.1

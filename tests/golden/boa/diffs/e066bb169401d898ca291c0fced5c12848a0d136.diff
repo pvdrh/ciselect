@@ -1,0 +1,41 @@
+diff --git a/.github/cloudbuild/ci-pr.yaml b/.github/cloudbuild/ci-pr.yaml
+index 06749e14..0219e8dd 100644
+--- a/.github/cloudbuild/ci-pr.yaml
++++ b/.github/cloudbuild/ci-pr.yaml
+@@ -42 +42 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.1.0 # build images with skaffold
++  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # build images with skaffold
+@@ -52 +52 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.1.0 # run tests with skaffold
++  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # run tests with skaffold
+@@ -55,0 +56 @@ steps:
++      set -x
+@@ -61 +62 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.1.0 # deploy to pr-namespace with skaffold
++  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # deploy to pr-namespace with skaffold
+@@ -64,0 +66 @@ steps:
++      set -x
+@@ -68 +70 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.1.0 # run verification/e2e tests with skaffold
++  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # run verification/e2e tests with skaffold
+@@ -72,2 +74,6 @@ steps:
+-      BASE_URL=http://$(kubectl get service frontend --namespace $NAMESPACE -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+-      CYPRESS_baseUrl=$BASE_URL ROLLOUT=$ROLLOUT skaffold verify --build-artifacts=/workspace/artifacts.json --profile=development -m frontend
++      set -x
++      cat <<EOT >> .env
++      CYPRESS_baseUrl=http://$(kubectl get service frontend --namespace $NAMESPACE -o jsonpath='{.status.loadBalancer.ingress[0].ip}'
++      ROLLOUT=$ROLLOUT
++      EOT
++      skaffold verify --build-artifacts=/workspace/artifacts.json --profile=development -m frontend --env-file=.env
+@@ -77 +83 @@ steps:
+-  - name: gcr.io/k8s-skaffold/skaffold:v2.1.0 # 
++  - name: gcr.io/k8s-skaffold/skaffold:v2.7.1 # 
+@@ -80,0 +87 @@ steps:
++      set -x
+diff --git a/.github/workflows/ui-tests/run_for_env.sh b/.github/workflows/ui-tests/run_for_env.sh
+index 622f4d49..0f6855d9 100755
+--- a/.github/workflows/ui-tests/run_for_env.sh
++++ b/.github/workflows/ui-tests/run_for_env.sh
+@@ -14,0 +15,2 @@
++set -x
++

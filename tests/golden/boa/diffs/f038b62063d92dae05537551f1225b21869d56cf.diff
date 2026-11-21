@@ -1,0 +1,35 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index e85744cb..82e1c41a 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -31 +31 @@ pluggy==1.2.0
+-protobuf==4.24.0
++protobuf==4.24.1
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 7533ad33..6f8e5167 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -155 +155 @@ proto-plus==1.22.3
+-protobuf==4.24.0
++protobuf==4.24.1
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index e85744cb..82e1c41a 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -31 +31 @@ pluggy==1.2.0
+-protobuf==4.24.0
++protobuf==4.24.1
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 7533ad33..6f8e5167 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -155 +155 @@ proto-plus==1.22.3
+-protobuf==4.24.0
++protobuf==4.24.1
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 4d9e6320..0f42ec14 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -110 +110 @@ proto-plus==1.22.3
+-protobuf==4.24.0
++protobuf==4.24.1

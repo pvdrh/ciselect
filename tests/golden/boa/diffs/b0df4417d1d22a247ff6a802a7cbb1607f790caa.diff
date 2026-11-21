@@ -1,0 +1,8 @@
+diff --git a/.github/workflows/make-release.yaml b/.github/workflows/make-release.yaml
+index aace2680..7886e0cc 100644
+--- a/.github/workflows/make-release.yaml
++++ b/.github/workflows/make-release.yaml
+@@ -93,2 +93 @@ jobs:
+-          chmod +x ./docs/releasing/make-release.sh
+-          ./docs/releasing/make-release.sh
++          bash ./docs/releasing/make-release.sh

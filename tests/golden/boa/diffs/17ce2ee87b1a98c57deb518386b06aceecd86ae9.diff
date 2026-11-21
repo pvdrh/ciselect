@@ -1,0 +1,58 @@
+diff --git a/src/ledger/balancereader/pom.xml b/src/ledger/balancereader/pom.xml
+index 7b06f8e7..4d3e0cc6 100644
+--- a/src/ledger/balancereader/pom.xml
++++ b/src/ledger/balancereader/pom.xml
+@@ -60 +60 @@
+-                <version>26.65.0</version>
++                <version>26.66.0</version>
+@@ -67 +67 @@
+-                <version>1.15.2</version>
++                <version>1.15.3</version>
+@@ -98 +98 @@
+-            <version>1.15.2</version>
++            <version>1.15.3</version>
+@@ -163 +163 @@
+-            <version>5.18.0</version>
++            <version>5.19.0</version>
+diff --git a/src/ledger/ledgerwriter/pom.xml b/src/ledger/ledgerwriter/pom.xml
+index 1e690fe7..4fea4bc6 100644
+--- a/src/ledger/ledgerwriter/pom.xml
++++ b/src/ledger/ledgerwriter/pom.xml
+@@ -60 +60 @@
+-                <version>26.65.0</version>
++                <version>26.66.0</version>
+@@ -67 +67 @@
+-                <version>1.15.2</version>
++                <version>1.15.3</version>
+@@ -98 +98 @@
+-            <version>1.15.2</version>
++            <version>1.15.3</version>
+@@ -153 +153 @@
+-            <version>5.18.0</version>
++            <version>5.19.0</version>
+diff --git a/src/ledger/transactionhistory/pom.xml b/src/ledger/transactionhistory/pom.xml
+index 73646e97..22e2160e 100644
+--- a/src/ledger/transactionhistory/pom.xml
++++ b/src/ledger/transactionhistory/pom.xml
+@@ -60 +60 @@
+-                <version>26.65.0</version>
++                <version>26.66.0</version>
+@@ -67 +67 @@
+-                <version>1.15.2</version>
++                <version>1.15.3</version>
+@@ -98 +98 @@
+-            <version>1.15.2</version>
++            <version>1.15.3</version>
+@@ -163 +163 @@
+-            <version>5.18.0</version>
++            <version>5.19.0</version>
+diff --git a/src/ledgermonolith/pom.xml b/src/ledgermonolith/pom.xml
+index 7106ea26..d1a4decd 100644
+--- a/src/ledgermonolith/pom.xml
++++ b/src/ledgermonolith/pom.xml
+@@ -60 +60 @@
+-                <version>26.65.0</version>
++                <version>26.66.0</version>
+@@ -145 +145 @@
+-            <version>5.18.0</version>
++            <version>5.19.0</version>

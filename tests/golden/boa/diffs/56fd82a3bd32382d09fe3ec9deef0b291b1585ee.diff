@@ -1,0 +1,93 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 9edd4ff4..f46fa9e7 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -6 +6 @@ certifi==2024.8.30
+-cffi==1.17.0
++cffi==1.17.1
+@@ -23 +23 @@ markupsafe==2.1.5
+-more-itertools==10.4.0
++more-itertools==10.5.0
+@@ -46 +46 @@ six==1.16.0
+-sqlalchemy==1.4.53
++sqlalchemy==1.4.54
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 0f4b8cc1..601493ed 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -23 +23 @@ certifi==2024.8.30
+-cffi==1.17.0
++cffi==1.17.1
+@@ -67 +67 @@ googleapis-common-protos==1.65.0
+-greenlet==3.0.3
++greenlet==3.1.0
+@@ -102 +102 @@ markupsafe==2.1.5
+-more-itertools==10.4.0
++more-itertools==10.5.0
+@@ -214 +214 @@ six==1.16.0
+-sqlalchemy==1.4.53
++sqlalchemy==1.4.54
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 9edd4ff4..f46fa9e7 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -6 +6 @@ certifi==2024.8.30
+-cffi==1.17.0
++cffi==1.17.1
+@@ -23 +23 @@ markupsafe==2.1.5
+-more-itertools==10.4.0
++more-itertools==10.5.0
+@@ -46 +46 @@ six==1.16.0
+-sqlalchemy==1.4.53
++sqlalchemy==1.4.54
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 0f4b8cc1..601493ed 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -23 +23 @@ certifi==2024.8.30
+-cffi==1.17.0
++cffi==1.17.1
+@@ -67 +67 @@ googleapis-common-protos==1.65.0
+-greenlet==3.0.3
++greenlet==3.1.0
+@@ -102 +102 @@ markupsafe==2.1.5
+-more-itertools==10.4.0
++more-itertools==10.5.0
+@@ -214 +214 @@ six==1.16.0
+-sqlalchemy==1.4.53
++sqlalchemy==1.4.54
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index b9c21ff3..50799098 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -48 +48 @@ gunicorn==22.0.0
+-idna==3.8
++idna==3.10
+@@ -118 +118 @@ proto-plus==1.24.0
+-protobuf==5.28.0
++protobuf==5.28.1
+@@ -125 +125 @@ protobuf==5.28.0
+-pyasn1==0.6.0
++pyasn1==0.6.1
+@@ -129 +129 @@ pyasn1==0.6.0
+-pyasn1-modules==0.4.0
++pyasn1-modules==0.4.1
+@@ -157 +157 @@ wrapt==1.16.0
+-zipp==3.20.1
++zipp==3.20.2
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index c71c0a82..167c226d 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -36 +36 @@ geventhttpclient==2.3.1
+-greenlet==3.0.3
++greenlet==3.1.0
+@@ -38 +38 @@ greenlet==3.0.3
+-idna==3.8
++idna==3.10
+@@ -50 +50 @@ markupsafe==2.1.5
+-msgpack==1.0.8
++msgpack==1.1.0
+@@ -58 +58 @@ requests==2.32.3
+-urllib3==2.2.2
++urllib3==2.2.3

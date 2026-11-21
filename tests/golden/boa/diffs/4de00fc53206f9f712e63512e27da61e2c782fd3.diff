@@ -1,0 +1,8 @@
+diff --git a/README.md b/README.md
+index e7cc62be..2dd091fa 100644
+--- a/README.md
++++ b/README.md
+@@ -3,2 +3 @@
+-<!-- @todo: https://github.com/badges/shields/pull/7759 -->
+-<!-- ![GitHub branch checks state](https://img.shields.io/github/checks-status/GoogleCloudPlatform/bank-of-anthos/main)-->
++![GitHub branch check runs](https://img.shields.io/github/check-runs/GoogleCloudPlatform/bank-of-anthos/main)

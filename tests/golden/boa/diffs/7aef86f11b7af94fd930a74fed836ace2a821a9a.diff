@@ -1,0 +1,7 @@
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 65a740b0..707cf82e 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -58 +58 @@ requests==2.32.4
+-urllib3==2.2.3
++urllib3==2.5.0

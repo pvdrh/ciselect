@@ -1,0 +1,464 @@
+diff --git a/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml b/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
+index 708dd0e3..b75e218f 100644
+--- a/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
++++ b/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
+@@ -22,30 +21,0 @@ data:
+-  wait-to-complete-sidecar.sh: |
+-    #!/bin/bash
+-    COUNTER=0
+-    TARGET=$1
+-    PROCESS=$2
+-
+-    echo "Looking for $TARGET"
+-
+-    sleep 10s # Give 10s to allow processes to start
+-
+-    # 20 minutes (60 x 10s increments)
+-    while [ $COUNTER -lt 120 ]; do
+-        let COUNTER=$COUNTER+1
+-
+-        IS_RUNNING=$(ps -A | grep "scripts/$TARGET" | grep -v grep)
+-
+-        if [ "$IS_RUNNING" != "" ]; then
+-          echo "Attempt # ${COUNTER}: Process not completed, trying again in 10 seconds -- ${IS_RUNNING}"
+-          sleep 10s
+-        else
+-          echo "'${TARGET}' Process Finished, Stopping '${PROCESS}'"
+-          killall ${PROCESS}
+-          exit 0
+-        fi
+-    done
+-
+-    echo "Could not determine if the import finished, killing the proxy"
+-    killall ${PROCESS}
+-    exit 0
+-
+@@ -56,2 +26,3 @@ data:
+-    SLEEP_TIME=60 # 1 minute
+-    DB_READY=0 # false
++    ERROR=0
++    SLEEP_TIME=60
++    DB_READY=0
+@@ -65 +36 @@ data:
+-    # Initial wait for sql-proxy to catch up
++    # Initial wait for cloud-sql-proxy
+@@ -70,0 +42 @@ data:
++        echo "Attempt # ${COUNTER}: Checking connectivity to ${HOST}:${PORT}/${DB_NAME}..."
+@@ -74 +46 @@ data:
+-            echo "Attempt # ${COUNTER}: Database is not ready, trying again in 1 minute"
++            echo "Attempt # ${COUNTER}: Database is not ready, trying again in ${SLEEP_TIME} seconds"
+@@ -87,0 +60 @@ data:
++            ERROR=$((ERROR+1))
+@@ -90,0 +64,4 @@ data:
++            if [ $? -gt 0 ]; then
++              echo "Problems running the test data script"
++              ERROR=$((ERROR+1))
++            fi
+@@ -91,0 +69,3 @@ data:
++    else
++        echo "Failed to connect to the database"
++        ERROR=$((ERROR+1))
+@@ -92,0 +73,4 @@ data:
++
++    wget --post-data '' http://127.0.0.1:9091/quitquitquit 2>&1
++
++    return ${ERROR}
+@@ -254,0 +239 @@ spec:
++  activeDeadlineSeconds: 300
+@@ -260,2 +244,0 @@ spec:
+-      shareProcessNamespace: true # Important to stop all processes
+-      serviceAccountName: bank-of-anthos
+@@ -263,18 +246 @@ spec:
+-      - name: sidecar-controller
+-        image: bash@sha256:a422913be6a4b0ea5403d2af72eb73779b6d9ed84d0dcf85d6b4309e891a379e
+-        command: ['bash', '-c', '. /scripts/wait-to-complete-sidecar.sh "initialize-database.sh" "cloud_sql_proxy"']
+-        volumeMounts:
+-        - name: scripts
+-          mountPath: "/scripts"
+-          readOnly: true
+-        resources:
+-          limits:
+-            cpu: "200m"
+-            memory: "100Mi"
+-      - name: populate-accounts-db
+-        image: postgres:16.1-alpine@sha256:884718395ee967fc70374563f3b4d72f0c61f48f81868decb9fa452915fe070e
+-        command: ['bash', '-c','. /scripts/initialize-database.sh 127.0.0.1 5432 accounts-db']
+-        volumeMounts:
+-        - name: scripts
+-          mountPath: "/scripts"
+-          readOnly: true
++      - command: ['bash', '-c','. /scripts/initialize-database.sh 127.0.0.1 5432 accounts-db']
+@@ -282,2 +248,2 @@ spec:
+-        - name: PGUSER
+-          value: admin
++        - name: PGHOSTADDR
++          value: "127.0.0.1"
+@@ -285,3 +250,0 @@ spec:
+-          value: admin
+-        # /start: Required for testing data
+-        - name: LOCAL_ROUTING_NUM
+@@ -290,3 +253,3 @@ spec:
+-              name: environment-config
+-              key: LOCAL_ROUTING_NUM
+-        - name: USE_DEMO_DATA
++              key: POSTGRES_PASSWORD
++              name: accounts-db-config
++        - name: PGUSER
+@@ -295,13 +258,11 @@ spec:
+-              name: demo-data-config
+-              key: USE_DEMO_DATA
+-        - name: POSTGRES_DB
+-          value: "accounts-db"
+-        - name: PGHOSTADDR
+-          value: "127.0.0.1"
+-        - name: POSTGRES_USER
+-          value: admin
+-        - name: POSTGRES_PASSWORD
+-          value: admin
+-      # /end: Required for testing data
+-      # CloudSQL Proxy
+-      - name: cloudsql-proxy
++              key: POSTGRES_USER
++              name: accounts-db-config
++        envFrom:
++        - configMapRef:
++            name: accounts-db-config
++        - configMapRef:
++            name: demo-data-config
++        - configMapRef:
++            name: environment-config
++        image: postgres:16.1-alpine@sha256:884718395ee967fc70374563f3b4d72f0c61f48f81868decb9fa452915fe070e
++        name: populate-accounts-db
+@@ -310,21 +271,13 @@ spec:
+-            cpu: "200m"
+-            memory: "100Mi"
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.15-buster@sha256:80338341b402e8695f1c531229f627d5b89f7c1ab5e25097e4250f8903419bc4
+-        env:
+-        - name: CONNECTION_NAME
+-          valueFrom:
+-            configMapKeyRef:
+-              name: cloud-sql-admin
+-              key: connectionName
+-        command: [
+-          "timeout",
+-          "--preserve-status",
+-          "-s",
+-          "SIGTERM",
+-          "30s",
+-          "/cloud_sql_proxy",
+-          "-instances=$(CONNECTION_NAME)=tcp:5432",
+-          "-term_timeout=300s"
+-        ]
+-        securityContext:
+-          runAsNonRoot: true
++            cpu: 100m
++            ephemeral-storage: 1Gi
++            memory: 256Mi
++          requests:
++            cpu: 100m
++            ephemeral-storage: 1Gi
++            memory: 256Mi
++        volumeMounts:
++        - name: scripts
++          mountPath: "/scripts"
++          readOnly: true
++      restartPolicy: Never
++      serviceAccountName: bank-of-anthos
+@@ -335,2 +287,0 @@ spec:
+-      restartPolicy: Never
+-  backoffLimit: 4
+\ No newline at end of file
+diff --git a/src/components/cloud-sql/accounts-db.yaml b/src/components/cloud-sql/accounts-db.yaml
+index c026b00b..05b66196 100644
+--- a/src/components/cloud-sql/accounts-db.yaml
++++ b/src/components/cloud-sql/accounts-db.yaml
+@@ -18,0 +19,3 @@ data:
++  POSTGRES_DB: accounts-db
++  POSTGRES_USER: admin
++  POSTGRES_PASSWORD: admin
+diff --git a/src/components/cloud-sql/cloud-sql-proxy/add-container.yaml b/src/components/cloud-sql/cloud-sql-proxy/add-container.yaml
+new file mode 100644
+index 00000000..0370fcc6
+--- /dev/null
++++ b/src/components/cloud-sql/cloud-sql-proxy/add-container.yaml
+@@ -0,0 +1,36 @@
++# Copyright 2024 Google LLC
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#      http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++- op: add
++  path: /spec/template/spec/containers/-
++  value:
++    args:
++    - "--port=5432"
++    env:
++    - name: CSQL_PROXY_INSTANCE_CONNECTION_NAME
++      valueFrom:
++        configMapKeyRef:
++          name: cloud-sql-admin
++          key: connectionName
++    image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.8.0-alpine@sha256:bd14f09aa889b490a361522293cc4aa539937b6d64bc740794843ac814e58f6f
++    name: cloud-sql-proxy
++    resources:
++      limits:
++        cpu: 250m
++        ephemeral-storage: 1Gi
++        memory: 100Mi
++      requests:
++        cpu: 250m
++        ephemeral-storage: 1Gi
++        memory: 100Mi
+diff --git a/src/components/cloud-sql/cloud-sql-proxy/replace-args-job.yaml b/src/components/cloud-sql/cloud-sql-proxy/replace-args-job.yaml
+new file mode 100644
+index 00000000..877ffc21
+--- /dev/null
++++ b/src/components/cloud-sql/cloud-sql-proxy/replace-args-job.yaml
+@@ -0,0 +1,25 @@
++# Copyright 2024 Google LLC
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#      http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++kind: Job
++metadata:
++  name: ignored-by-kustomize
++spec:
++  template:
++    spec:
++      containers:
++      - args:
++        - "--port=5432"
++        - "--quitquitquit"
++        name: cloud-sql-proxy
+diff --git a/src/components/cloud-sql/kustomization.yaml b/src/components/cloud-sql/kustomization.yaml
+index 4889eb16..d7a4ad73 100644
+--- a/src/components/cloud-sql/kustomization.yaml
++++ b/src/components/cloud-sql/kustomization.yaml
+@@ -18 +18,2 @@ patches:
+-  - target:
++  - path: cloud-sql-proxy/add-container.yaml 
++    target:
+@@ -20,18 +21,6 @@ patches:
+-    patch: |-
+-      - op: add
+-        path: /spec/template/spec/containers/-
+-        value:
+-          name: cloudsql-proxy
+-          resources:
+-            limits:
+-              cpu: "0.25"
+-              memory: "100Mi"
+-          image: gcr.io/cloudsql-docker/gce-proxy:latest@sha256:b92be5e6d16d0fafca5abd6e809ccc7ccdc76237e573f1bb82cae94036b1d89c 
+-          env:
+-          - name: CONNECTION_NAME
+-            valueFrom:
+-              configMapKeyRef:
+-                name: cloud-sql-admin
+-                key: connectionName
+-          command: ["/cloud_sql_proxy",
+-                    "-instances=$(CONNECTION_NAME)=tcp:5432"]
++  - path: cloud-sql-proxy/add-container.yaml
++    target:
++      kind: Job
++  - path: cloud-sql-proxy/replace-args-job.yaml
++    target:
++      kind: Job
+diff --git a/src/components/cloud-sql/ledger-db.yaml b/src/components/cloud-sql/ledger-db.yaml
+index 1b9f81d6..d4bd7f1a 100644
+--- a/src/components/cloud-sql/ledger-db.yaml
++++ b/src/components/cloud-sql/ledger-db.yaml
+@@ -19 +19,2 @@ data:
+-  POSTGRES_DB: postgresdb
++  POSTGRES_DB: ledger-db
++  POSTGRES_USER: admin
+@@ -21,0 +23 @@ data:
++  SPRING_DATASOURCE_USERNAME: admin # should match POSTGRES_USER
+diff --git a/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml b/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
+index cce0961b..9d8df6d5 100644
+--- a/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
++++ b/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
+@@ -22,30 +21,0 @@ data:
+-  wait-to-complete-sidecar.sh: |
+-    #!/bin/bash
+-    COUNTER=0
+-    TARGET=$1
+-    PROCESS=$2
+-
+-    echo "Looking for $TARGET"
+-
+-    sleep 10s # Give 10s to allow processes to start
+-
+-    # 20 minutes (60 x 10s increments)
+-    while [ $COUNTER -lt 120 ]; do
+-        let COUNTER=$COUNTER+1
+-
+-        IS_RUNNING=$(ps -A | grep "scripts/$TARGET" | grep -v grep)
+-
+-        if [ "$IS_RUNNING" != "" ]; then
+-          echo "Attempt # ${COUNTER}: Process not completed, trying again in 10 seconds -- ${IS_RUNNING}"
+-          sleep 10s
+-        else
+-          echo "'${TARGET}' Process Finished, Stopping '${PROCESS}'"
+-          killall ${PROCESS}
+-          exit 0
+-        fi
+-    done
+-
+-    echo "Could not determine if the import finished, killing the proxy"
+-    killall ${PROCESS}
+-    exit 0
+-
+@@ -56,2 +26,3 @@ data:
+-    SLEEP_TIME=60 # 1 minute
+-    DB_READY=0 # false
++    ERROR=0
++    SLEEP_TIME=60
++    DB_READY=0
+@@ -65 +36 @@ data:
+-    # Initial wait for sql-proxy to catch up
++    # Initial wait for cloud-sql-proxy
+@@ -70,0 +42 @@ data:
++        echo "Attempt # ${COUNTER}: Checking connectivity to ${HOST}:${PORT}/${DB_NAME}..."
+@@ -74 +46 @@ data:
+-            echo "Attempt # ${COUNTER}: Database is not ready, trying again in 1 minute"
++            echo "Attempt # ${COUNTER}: Database is not ready, trying again in ${SLEEP_TIME} seconds"
+@@ -87,0 +60 @@ data:
++            ERROR=$((ERROR+1))
+@@ -90,0 +64,4 @@ data:
++            if [ $? -gt 0 ]; then
++              echo "Problems running the test data script"
++              ERROR=$((ERROR+1))
++            fi
+@@ -91,0 +69,3 @@ data:
++    else
++        echo "Failed to connect to the database"
++        ERROR=$((ERROR+1))
+@@ -92,0 +73,4 @@ data:
++
++    wget --post-data '' http://127.0.0.1:9091/quitquitquit 2>&1
++
++    return ${ERROR}
+@@ -251,0 +236 @@ spec:
++  activeDeadlineSeconds: 300
+@@ -257,2 +241,0 @@ spec:
+-      shareProcessNamespace: true # Important to stop all processes
+-      serviceAccountName: bank-of-anthos
+@@ -260,18 +243 @@ spec:
+-      - name: sidecar-controller
+-        image: bash@sha256:a422913be6a4b0ea5403d2af72eb73779b6d9ed84d0dcf85d6b4309e891a379e
+-        command: ['bash', '-c', '. /scripts/wait-to-complete-sidecar.sh "initialize-database.sh" "cloud_sql_proxy"']
+-        volumeMounts:
+-        - name: scripts
+-          mountPath: "/scripts"
+-          readOnly: true
+-        resources:
+-          limits:
+-            cpu: "200m"
+-            memory: "100Mi"
+-      - name: populate-ledger-db
+-        image: postgres:16.1-alpine@sha256:884718395ee967fc70374563f3b4d72f0c61f48f81868decb9fa452915fe070e
+-        command: ['bash', '-c','. /scripts/initialize-database.sh 127.0.0.1 5432 ledger-db']
+-        volumeMounts:
+-        - name: scripts
+-          mountPath: "/scripts"
+-          readOnly: true
++      - command: ['bash', '-c','. /scripts/initialize-database.sh 127.0.0.1 5432 ledger-db']
+@@ -279,3 +245,2 @@ spec:
+-        # /start: Required for testing data
+-        - name: PGUSER
+-          value: admin
++        - name: PGHOSTADDR
++          value: "127.0.0.1"
+@@ -283,2 +247,0 @@ spec:
+-          value: admin
+-        - name: LOCAL_ROUTING_NUM
+@@ -287,3 +250,3 @@ spec:
+-              name: environment-config
+-              key: LOCAL_ROUTING_NUM
+-        - name: USE_DEMO_DATA
++              key: POSTGRES_PASSWORD
++              name: ledger-db-config
++        - name: PGUSER
+@@ -292,13 +255,11 @@ spec:
+-              name: demo-data-config
+-              key: USE_DEMO_DATA
+-        - name: POSTGRES_DB
+-          value: "ledger-db"
+-        - name: PGHOSTADDR
+-          value: "127.0.0.1"
+-        - name: POSTGRES_USER
+-          value: admin
+-        - name: POSTGRES_PASSWORD
+-          value: admin
+-      # /end: Required for testing data
+-      # CloudSQL Proxy
+-      - name: cloudsql-proxy
++              key: POSTGRES_USER
++              name: ledger-db-config
++        envFrom:
++        - configMapRef:
++            name: demo-data-config
++        - configMapRef:
++            name: environment-config
++        - configMapRef:
++            name: ledger-db-config
++        image: postgres:16.1-alpine@sha256:884718395ee967fc70374563f3b4d72f0c61f48f81868decb9fa452915fe070e
++        name: populate-ledger-db
+@@ -307,21 +268,13 @@ spec:
+-            cpu: "200m"
+-            memory: "100Mi"
+-        image: gcr.io/cloudsql-docker/gce-proxy:1.33.15-buster@sha256:80338341b402e8695f1c531229f627d5b89f7c1ab5e25097e4250f8903419bc4
+-        env:
+-        - name: CONNECTION_NAME
+-          valueFrom:
+-            configMapKeyRef:
+-              name: cloud-sql-admin
+-              key: connectionName
+-        command: [
+-          "timeout",
+-          "--preserve-status",
+-          "-s",
+-          "SIGTERM",
+-          "30s",
+-          "/cloud_sql_proxy",
+-          "-instances=$(CONNECTION_NAME)=tcp:5432",
+-          "-term_timeout=300s"
+-        ]
+-        securityContext:
+-          runAsNonRoot: true
++            cpu: 100m
++            ephemeral-storage: 1Gi
++            memory: 256Mi
++          requests:
++            cpu: 100m
++            ephemeral-storage: 1Gi
++            memory: 256Mi
++        volumeMounts:
++        - name: scripts
++          mountPath: "/scripts"
++          readOnly: true
++      restartPolicy: Never
++      serviceAccountName: bank-of-anthos
+@@ -332,2 +284,0 @@ spec:
+-      restartPolicy: Never
+-  backoffLimit: 4
+\ No newline at end of file

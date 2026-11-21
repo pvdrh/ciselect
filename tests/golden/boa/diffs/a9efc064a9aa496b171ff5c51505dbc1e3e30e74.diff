@@ -1,0 +1,28 @@
+diff --git a/extras/cloudsql/populate-jobs/populate-accounts-db.yaml b/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
+index d28608b7..ac1cda5f 100644
+--- a/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
++++ b/extras/cloudsql/populate-jobs/populate-accounts-db.yaml
+@@ -261 +261 @@ spec:
+-        image: bash@sha256:8a8385cb471129c8fb8d47858dad538fb6f3863fd9d44171eb85fbfdf0cb18ad
++        image: bash@sha256:c25ba4c26ad587c216e009bb3bbd72611cd393bb88341f579be65b9b7458d729
+diff --git a/extras/cloudsql/populate-jobs/populate-ledger-db.yaml b/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
+index 7a7fb587..6c09b417 100644
+--- a/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
++++ b/extras/cloudsql/populate-jobs/populate-ledger-db.yaml
+@@ -258 +258 @@ spec:
+-        image: bash@sha256:8a8385cb471129c8fb8d47858dad538fb6f3863fd9d44171eb85fbfdf0cb18ad
++        image: bash@sha256:c25ba4c26ad587c216e009bb3bbd72611cd393bb88341f579be65b9b7458d729
+diff --git a/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml b/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
+index 8f18be00..b77ad65a 100644
+--- a/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
++++ b/src/accounts/accounts-db/k8s/components/init-db-job/init-db-job.yaml
+@@ -264 +264 @@ spec:
+-        image: bash@sha256:8a8385cb471129c8fb8d47858dad538fb6f3863fd9d44171eb85fbfdf0cb18ad
++        image: bash@sha256:c25ba4c26ad587c216e009bb3bbd72611cd393bb88341f579be65b9b7458d729
+diff --git a/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml b/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
+index 4aca25a8..5b8147ce 100644
+--- a/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
++++ b/src/ledger/ledger-db/k8s/components/init-db-job/init-db-job.yaml
+@@ -261 +261 @@ spec:
+-        image: bash@sha256:8a8385cb471129c8fb8d47858dad538fb6f3863fd9d44171eb85fbfdf0cb18ad
++        image: bash@sha256:c25ba4c26ad587c216e009bb3bbd72611cd393bb88341f579be65b9b7458d729

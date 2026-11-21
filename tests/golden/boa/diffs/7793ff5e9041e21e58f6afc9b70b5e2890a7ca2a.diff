@@ -1,0 +1,170 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index a6cf5d56..5cf2fd13 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -6 +6 @@ certifi==2024.7.4
+-cffi==1.16.0
++cffi==1.17.0
+@@ -12 +12 @@ google-api-core==2.19.1
+-google-auth==2.32.0
++google-auth==2.33.0
+@@ -14 +14 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.13.4
++google-cloud-trace==1.13.5
+@@ -16 +16 @@ googleapis-common-protos==1.63.2
+-grpcio==1.65.1
++grpcio==1.65.4
+@@ -23 +23 @@ markupsafe==2.1.5
+-more-itertools==10.3.0
++more-itertools==10.4.0
+@@ -38 +38 @@ pycryptodome==3.20.0
+-pyjwt==2.8.0
++pyjwt==2.9.0
+@@ -46 +46 @@ six==1.16.0
+-sqlalchemy==1.4.52
++sqlalchemy==1.4.53
+@@ -51 +51 @@ wrapt==1.16.0
+-zipp==3.19.2
++zipp==3.20.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index ba058ff7..ae56f660 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -23 +23 @@ certifi==2024.7.4
+-cffi==1.16.0
++cffi==1.17.0
+@@ -50 +50 @@ google-api-core[grpc]==2.19.1
+-google-auth==2.32.0
++google-auth==2.33.0
+@@ -58 +58 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.13.4
++google-cloud-trace==1.13.5
+@@ -69 +69 @@ greenlet==3.0.3
+-grpcio==1.65.1
++grpcio==1.65.4
+@@ -74 +74 @@ grpcio==1.65.1
+-grpcio-status==1.62.2
++grpcio-status==1.62.3
+@@ -102 +102 @@ markupsafe==2.1.5
+-more-itertools==10.3.0
++more-itertools==10.4.0
+@@ -189 +189 @@ pycryptodome==3.20.0
+-pyjwt==2.8.0
++pyjwt==2.9.0
+@@ -214 +214 @@ six==1.16.0
+-sqlalchemy==1.4.52
++sqlalchemy==1.4.53
+@@ -238 +238 @@ wrapt==1.16.0
+-zipp==3.19.2
++zipp==3.20.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index a6cf5d56..5cf2fd13 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -6 +6 @@ certifi==2024.7.4
+-cffi==1.16.0
++cffi==1.17.0
+@@ -12 +12 @@ google-api-core==2.19.1
+-google-auth==2.32.0
++google-auth==2.33.0
+@@ -14 +14 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.13.4
++google-cloud-trace==1.13.5
+@@ -16 +16 @@ googleapis-common-protos==1.63.2
+-grpcio==1.65.1
++grpcio==1.65.4
+@@ -23 +23 @@ markupsafe==2.1.5
+-more-itertools==10.3.0
++more-itertools==10.4.0
+@@ -38 +38 @@ pycryptodome==3.20.0
+-pyjwt==2.8.0
++pyjwt==2.9.0
+@@ -46 +46 @@ six==1.16.0
+-sqlalchemy==1.4.52
++sqlalchemy==1.4.53
+@@ -51 +51 @@ wrapt==1.16.0
+-zipp==3.19.2
++zipp==3.20.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index ba058ff7..ae56f660 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -23 +23 @@ certifi==2024.7.4
+-cffi==1.16.0
++cffi==1.17.0
+@@ -50 +50 @@ google-api-core[grpc]==2.19.1
+-google-auth==2.32.0
++google-auth==2.33.0
+@@ -58 +58 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.13.4
++google-cloud-trace==1.13.5
+@@ -69 +69 @@ greenlet==3.0.3
+-grpcio==1.65.1
++grpcio==1.65.4
+@@ -74 +74 @@ grpcio==1.65.1
+-grpcio-status==1.62.2
++grpcio-status==1.62.3
+@@ -102 +102 @@ markupsafe==2.1.5
+-more-itertools==10.3.0
++more-itertools==10.4.0
+@@ -189 +189 @@ pycryptodome==3.20.0
+-pyjwt==2.8.0
++pyjwt==2.9.0
+@@ -214 +214 @@ six==1.16.0
+-sqlalchemy==1.4.52
++sqlalchemy==1.4.53
+@@ -238 +238 @@ wrapt==1.16.0
+-zipp==3.19.2
++zipp==3.20.0
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 392188ba..228c1d6b 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -4 +4 @@ urllib3==2.2.2
+-pyjwt==2.8.0
++pyjwt==2.9.0
+@@ -7 +7 @@ gunicorn==22.0.0
+-google-auth==2.32.0
++google-auth==2.33.0
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index c9e4dc26..e5d714fa 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -9 +9 @@ blinker==1.8.2
+-cachetools==5.4.0
++cachetools==5.5.0
+@@ -13 +13 @@ certifi==2024.7.4
+-cffi==1.16.0
++cffi==1.17.0
+@@ -29 +29 @@ google-api-core[grpc]==2.19.1
+-google-auth==2.32.0
++google-auth==2.33.0
+@@ -40 +40 @@ googleapis-common-protos==1.63.2
+-grpcio==1.65.4
++grpcio==1.65.5
+@@ -44 +44 @@ grpcio==1.65.4
+-grpcio-status==1.65.4
++grpcio-status==1.65.5
+@@ -133 +133 @@ pycparser==2.22
+-pyjwt==2.8.0
++pyjwt==2.9.0
+@@ -157 +157 @@ wrapt==1.16.0
+-zipp==3.19.2
++zipp==3.20.0
+diff --git a/src/loadgenerator/requirements.in b/src/loadgenerator/requirements.in
+index eeded647..5bbb9ffd 100644
+--- a/src/loadgenerator/requirements.in
++++ b/src/loadgenerator/requirements.in
+@@ -1 +1 @@
+-locust==2.29.1
++locust==2.31.2
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 12f908f0..7c0b1af4 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -44 +44 @@ jinja2==3.1.4
+-locust==2.29.1
++locust==2.31.2
+@@ -69 +69 @@ zope-event==5.0
+-zope-interface==6.4.post2
++zope-interface==7.0.1

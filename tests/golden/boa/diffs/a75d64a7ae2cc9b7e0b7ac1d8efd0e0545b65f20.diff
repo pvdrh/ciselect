@@ -1,0 +1,6 @@
+diff --git a/README.md b/README.md
+index f81893fd..5648050d 100644
+--- a/README.md
++++ b/README.md
+@@ -151,0 +152 @@ The following button opens up an interactive tutorial showing how to deploy Bank
++ciselect-synth

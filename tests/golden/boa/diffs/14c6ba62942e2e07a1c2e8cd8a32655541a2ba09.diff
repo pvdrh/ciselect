@@ -1,0 +1,21 @@
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 3c0f07cd..d7c6df5c 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -64 +64 @@ googleapis-common-protos==1.60.0
+-greenlet==2.0.2
++greenlet==3.0.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 3c0f07cd..d7c6df5c 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -64 +64 @@ googleapis-common-protos==1.60.0
+-greenlet==2.0.2
++greenlet==3.0.0
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 67f40cae..4c5db6a9 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -36 +36 @@ geventhttpclient==2.0.10
+-greenlet==3.0.0rc3
++greenlet==3.0.0

@@ -1,0 +1,7 @@
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 77cf83d0..97d76a4f 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -6 +6 @@
+-*                        @GoogleCloudPlatform/anthos-dpe @yoshi-approver
++*                        @GoogleCloudPlatform/dee-platform-ops @yoshi-approver

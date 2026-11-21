@@ -1,0 +1,52 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index a31c6fbc..f20b0e8c 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -15 +15 @@ google-cloud-trace==1.13.3
+-googleapis-common-protos==1.62.0
++googleapis-common-protos==1.63.0
+@@ -51 +51 @@ wrapt==1.16.0
+-zipp==3.17.0
++zipp==3.18.1
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 889ef295..18fbde70 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -60 +60 @@ google-cloud-trace==1.13.3
+-googleapis-common-protos==1.62.0
++googleapis-common-protos==1.63.0
+@@ -232 +232 @@ wrapt==1.16.0
+-zipp==3.17.0
++zipp==3.18.1
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index a31c6fbc..f20b0e8c 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -15 +15 @@ google-cloud-trace==1.13.3
+-googleapis-common-protos==1.62.0
++googleapis-common-protos==1.63.0
+@@ -51 +51 @@ wrapt==1.16.0
+-zipp==3.17.0
++zipp==3.18.1
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 889ef295..18fbde70 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -60 +60 @@ google-cloud-trace==1.13.3
+-googleapis-common-protos==1.62.0
++googleapis-common-protos==1.63.0
+@@ -232 +232 @@ wrapt==1.16.0
+-zipp==3.17.0
++zipp==3.18.1
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index ee6ebf38..015debd3 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -25 +25 @@ flask==3.0.2
+-google-api-core[grpc]==2.17.1
++google-api-core[grpc]==2.18.0
+@@ -110 +110,3 @@ proto-plus==1.23.0
+-    # via google-cloud-trace
++    # via
++    #   google-api-core
++    #   google-cloud-trace

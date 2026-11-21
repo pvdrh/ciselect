@@ -1,0 +1,7 @@
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index d8c30d4c..65a740b0 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -56 +56 @@ pyzmq==26.2.0
+-requests==2.32.3
++requests==2.32.4

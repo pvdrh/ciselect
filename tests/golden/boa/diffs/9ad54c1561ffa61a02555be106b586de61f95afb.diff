@@ -1,0 +1,68 @@
+diff --git a/pom.xml b/pom.xml
+index 601fc027..a6e7b7d0 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -46 +46 @@
+-                    <version>3.15.0</version>
++                    <version>3.16.0</version>
+diff --git a/src/ledger/balancereader/pom.xml b/src/ledger/balancereader/pom.xml
+index 10599642..24c8d2ff 100644
+--- a/src/ledger/balancereader/pom.xml
++++ b/src/ledger/balancereader/pom.xml
+@@ -60 +60 @@
+-                <version>26.87.0</version>
++                <version>26.88.1</version>
+@@ -155 +155 @@
+-            <version>4.6.0</version>
++            <version>4.6.1</version>
+@@ -198 +198 @@
+-                <version>3.5.6</version>
++                <version>3.6.0</version>
+diff --git a/src/ledger/ledgerwriter/pom.xml b/src/ledger/ledgerwriter/pom.xml
+index 1ab3f6ba..ade80b63 100644
+--- a/src/ledger/ledgerwriter/pom.xml
++++ b/src/ledger/ledgerwriter/pom.xml
+@@ -60 +60 @@
+-                <version>26.87.0</version>
++                <version>26.88.1</version>
+@@ -135 +135 @@
+-            <version>2.22.1</version>
++            <version>2.22.2</version>
+@@ -145 +145 @@
+-            <version>4.6.0</version>
++            <version>4.6.1</version>
+@@ -188 +188 @@
+-                <version>3.5.6</version>
++                <version>3.6.0</version>
+diff --git a/src/ledger/transactionhistory/pom.xml b/src/ledger/transactionhistory/pom.xml
+index 3f41e9ae..2005ca45 100644
+--- a/src/ledger/transactionhistory/pom.xml
++++ b/src/ledger/transactionhistory/pom.xml
+@@ -60 +60 @@
+-                <version>26.87.0</version>
++                <version>26.88.1</version>
+@@ -145 +145 @@
+-            <version>2.22.1</version>
++            <version>2.22.2</version>
+@@ -155 +155 @@
+-            <version>4.6.0</version>
++            <version>4.6.1</version>
+@@ -199 +199 @@
+-                <version>3.5.6</version>
++                <version>3.6.0</version>
+diff --git a/src/ledgermonolith/pom.xml b/src/ledgermonolith/pom.xml
+index d798fb04..e57c96d6 100644
+--- a/src/ledgermonolith/pom.xml
++++ b/src/ledgermonolith/pom.xml
+@@ -60 +60 @@
+-                <version>26.87.0</version>
++                <version>26.88.1</version>
+@@ -124 +124 @@
+-            <version>2.22.1</version>
++            <version>2.22.2</version>
+@@ -134 +134 @@
+-            <version>4.6.0</version>
++            <version>4.6.1</version>
+@@ -172 +172 @@
+-                <version>3.5.6</version>
++                <version>3.6.0</version>

@@ -1,0 +1,100 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 7e1b5a45..a31c6fbc 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -12 +12 @@ google-api-core==2.17.1
+-google-auth==2.28.1
++google-auth==2.28.2
+@@ -14 +14 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.13.2
++google-cloud-trace==1.13.3
+@@ -16 +16 @@ googleapis-common-protos==1.62.0
+-grpcio==1.62.0
++grpcio==1.62.1
+@@ -39 +39 @@ pyjwt==2.8.0
+-pyparsing==3.1.1
++pyparsing==3.1.2
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 2c7fad70..889ef295 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.4.3
++coverage[toml]==7.4.4
+@@ -48 +48 @@ google-api-core[grpc]==2.17.1
+-google-auth==2.28.1
++google-auth==2.28.2
+@@ -56 +56 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.13.2
++google-cloud-trace==1.13.3
+@@ -67 +67 @@ greenlet==3.0.3
+-grpcio==1.62.0
++grpcio==1.62.1
+@@ -72 +72 @@ grpcio==1.62.0
+-grpcio-status==1.62.0
++grpcio-status==1.62.1
+@@ -185 +185 @@ pyjwt==2.8.0
+-pyparsing==3.1.1
++pyparsing==3.1.2
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 7e1b5a45..a31c6fbc 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -12 +12 @@ google-api-core==2.17.1
+-google-auth==2.28.1
++google-auth==2.28.2
+@@ -14 +14 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.13.2
++google-cloud-trace==1.13.3
+@@ -16 +16 @@ googleapis-common-protos==1.62.0
+-grpcio==1.62.0
++grpcio==1.62.1
+@@ -39 +39 @@ pyjwt==2.8.0
+-pyparsing==3.1.1
++pyparsing==3.1.2
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 2c7fad70..889ef295 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.4.3
++coverage[toml]==7.4.4
+@@ -48 +48 @@ google-api-core[grpc]==2.17.1
+-google-auth==2.28.1
++google-auth==2.28.2
+@@ -56 +56 @@ google-cloud-core==2.4.1
+-google-cloud-trace==1.13.2
++google-cloud-trace==1.13.3
+@@ -67 +67 @@ greenlet==3.0.3
+-grpcio==1.62.0
++grpcio==1.62.1
+@@ -72 +72 @@ grpcio==1.62.0
+-grpcio-status==1.62.0
++grpcio-status==1.62.1
+@@ -185 +185 @@ pyjwt==2.8.0
+-pyparsing==3.1.1
++pyparsing==3.1.2
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 954c558a..35b103a1 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -7 +7 @@ gunicorn==21.2.0
+-google-auth==2.28.1
++google-auth==2.28.2
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 41b0f281..ee6ebf38 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -27 +27 @@ google-api-core[grpc]==2.17.1
+-google-auth==2.28.1
++google-auth==2.28.2
+@@ -150 +150 @@ wrapt==1.16.0
+-zipp==3.17.0
++zipp==3.18.1
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 988bc4b8..a0a8c1b0 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -34 +34 @@ gevent==24.2.1
+-geventhttpclient==2.0.11
++geventhttpclient==2.0.12

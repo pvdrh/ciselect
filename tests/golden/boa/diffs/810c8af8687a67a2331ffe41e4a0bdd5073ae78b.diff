@@ -1,0 +1,42 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 1f942c57..a0809b85 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -43 +43 @@ pytz==2023.4
+-requests==2.32.3
++requests==2.32.4
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index d82684cf..b2ea4e83 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -201 +201 @@ pytz==2023.4
+-requests==2.32.3
++requests==2.32.4
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 1f942c57..a0809b85 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -43 +43 @@ pytz==2023.4
+-requests==2.32.3
++requests==2.32.4
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 0027c1c9..7fc69d8d 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -201 +201 @@ pytz==2023.4
+-requests==2.32.3
++requests==2.32.4
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 8013be63..eb88d3b9 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -2 +2 @@ flask==3.0.3
+-requests==2.32.3
++requests==2.32.4
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 852fc492..1d2ee611 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -135 +135 @@ pyjwt==2.9.0
+-requests==2.32.3
++requests==2.32.4

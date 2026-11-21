@@ -1,0 +1,7 @@
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 40bc52f3..185586eb 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -230 +230 @@ webencodings==0.5.1
+-werkzeug==3.0.4
++werkzeug==3.0.6

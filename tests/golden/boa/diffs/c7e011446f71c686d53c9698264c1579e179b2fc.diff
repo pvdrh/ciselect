@@ -1,0 +1,52 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index d567e183..5d8da7ca 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -1 +1 @@
+-attrs==23.1.0
++attrs==23.2.0
+@@ -37 +37 @@ pycparser==2.21
+-pycryptodome==3.19.0
++pycryptodome==3.19.1
+@@ -40 +40 @@ pyparsing==3.1.1
+-pytest==7.4.3
++pytest==7.4.4
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 26a9707b..2fed4a2c 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -7 +7 @@
+-attrs==23.1.0
++attrs==23.2.0
+@@ -182 +182 @@ pycparser==2.21
+-pycryptodome==3.19.0
++pycryptodome==3.19.1
+@@ -188 +188 @@ pyparsing==3.1.1
+-pytest==7.4.3
++pytest==7.4.4
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index d567e183..5d8da7ca 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -1 +1 @@
+-attrs==23.1.0
++attrs==23.2.0
+@@ -37 +37 @@ pycparser==2.21
+-pycryptodome==3.19.0
++pycryptodome==3.19.1
+@@ -40 +40 @@ pyparsing==3.1.1
+-pytest==7.4.3
++pytest==7.4.4
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 26a9707b..2fed4a2c 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -7 +7 @@
+-attrs==23.1.0
++attrs==23.2.0
+@@ -182 +182 @@ pycparser==2.21
+-pycryptodome==3.19.0
++pycryptodome==3.19.1
+@@ -188 +188 @@ pyparsing==3.1.1
+-pytest==7.4.3
++pytest==7.4.4

@@ -1,0 +1,7 @@
+diff --git a/src/components/cloud-sql/kustomization.yaml b/src/components/cloud-sql/kustomization.yaml
+index ba87cfd7..4889eb16 100644
+--- a/src/components/cloud-sql/kustomization.yaml
++++ b/src/components/cloud-sql/kustomization.yaml
+@@ -29 +29 @@ patches:
+-          image: gcr.io/cloudsql-docker/gce-proxy:latest@sha256:2f8d32fe06cb851c5ca5f9f13243df3d63a87eab6af99a799c5c1ebc6dd7fbfa 
++          image: gcr.io/cloudsql-docker/gce-proxy:latest@sha256:b92be5e6d16d0fafca5abd6e809ccc7ccdc76237e573f1bb82cae94036b1d89c 

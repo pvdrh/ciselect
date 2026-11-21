@@ -1,0 +1,42 @@
+diff --git a/extras/prometheus/gmp/rules.yaml b/extras/prometheus/gmp/rules.yaml
+index 62c928b7..ee950c32 100644
+--- a/extras/prometheus/gmp/rules.yaml
++++ b/extras/prometheus/gmp/rules.yaml
+@@ -24 +24 @@ spec:
+-    - alert: BalancereaderUnavaiable
++    - alert: BalancereaderUnavailable
+@@ -29 +29 @@ spec:
+-        description: Check Balance Reader pods and it's logs
++        description: Check Balance Reader pods and its logs
+@@ -32 +32 @@ spec:
+-    - alert: ContactsUnavaiable
++    - alert: ContactsUnavailable
+@@ -36,2 +36,2 @@ spec:
+-        summary: Contacs Service is unavailable
+-        description: Check Contacs pods and it's logs
++        summary: Contacts Service is unavailable
++        description: Check Contacts pods and its logs
+@@ -40 +40 @@ spec:
+-    - alert: FrontendUnavaiable
++    - alert: FrontendUnavailable
+@@ -45 +45 @@ spec:
+-        description: Check Frontend pods and it's logs
++        description: Check Frontend pods and its logs
+@@ -48 +48 @@ spec:
+-    - alert: LedgerwriterUnavaiable
++    - alert: LedgerwriterUnavailable
+@@ -53 +53 @@ spec:
+-        description: Check Ledger Writer pods and it's logs
++        description: Check Ledger Writer pods and its logs
+@@ -56 +56 @@ spec:
+-    - alert: TransactionhistoryUnavaiable
++    - alert: TransactionhistoryUnavailable
+@@ -61 +61 @@ spec:
+-        description: Check Transaction History pods and it's logs
++        description: Check Transaction History pods and its logs
+@@ -64 +64 @@ spec:
+-    - alert: UserserviceUnavaiable
++    - alert: UserserviceUnavailable
+@@ -69 +69 @@ spec:
+-        description: Check User Service pods and it's logs
++        description: Check User Service pods and its logs

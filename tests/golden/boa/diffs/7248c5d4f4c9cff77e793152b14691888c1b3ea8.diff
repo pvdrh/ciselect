@@ -1,0 +1,19 @@
+diff --git a/.github/renovate.json5 b/.github/renovate.json5
+index 324f84ae..88d94059 100644
+--- a/.github/renovate.json5
++++ b/.github/renovate.json5
+@@ -8 +8 @@
+-  'pip-compile': {
++  lockFileMaintenance: {
+@@ -10,9 +9,0 @@
+-    managerFilePatterns: [
+-      '/(^|/)requirements\\.txt$/',
+-    ],
+-  },
+-  pip_requirements: {
+-    enabled: false,
+-  },
+-  constraints: {
+-    python: '~=3.11.0',
+@@ -28,0 +20 @@
++  minimumReleaseAge: "1 week",

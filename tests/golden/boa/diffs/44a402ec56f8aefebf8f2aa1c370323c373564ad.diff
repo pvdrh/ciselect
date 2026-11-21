@@ -1,0 +1,28 @@
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index ae665ae2..24dc5d0e 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -13 +13 @@ bleach==6.1.0
+-blinker==1.6.2
++blinker==1.6.3
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index ae665ae2..24dc5d0e 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -13 +13 @@ bleach==6.1.0
+-blinker==1.6.2
++blinker==1.6.3
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 65592f76..fa762420 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -7 +7 @@
+-blinker==1.6.2
++blinker==1.6.3
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 16179353..bdaa5717 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -7 +7 @@
+-blinker==1.6.2
++blinker==1.6.3

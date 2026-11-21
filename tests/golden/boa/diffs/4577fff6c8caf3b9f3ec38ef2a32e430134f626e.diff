@@ -1,0 +1,7 @@
+diff --git a/extras/backup/kubernetes-manifests/accounts-db.yaml b/extras/backup/kubernetes-manifests/accounts-db.yaml
+index 9285241a..fb287151 100644
+--- a/extras/backup/kubernetes-manifests/accounts-db.yaml
++++ b/extras/backup/kubernetes-manifests/accounts-db.yaml
+@@ -69 +69 @@ spec:
+-        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.3@sha256:6ff20e452b529ae4999677b14accb35dbe76b44addbd982e232901627e8e08ea
++        image: us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.4@sha256:efb7d4519d4195ace5c66c6983bb36119904b5219f77eda37dbaa83e75b7057d

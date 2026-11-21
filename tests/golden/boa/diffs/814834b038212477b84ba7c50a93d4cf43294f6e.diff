@@ -1,0 +1,7 @@
+diff --git a/iac/tf-multienv-cicd-anthos-autopilot/main.tf b/iac/tf-multienv-cicd-anthos-autopilot/main.tf
+index 5403e79e..13eeb58d 100644
+--- a/iac/tf-multienv-cicd-anthos-autopilot/main.tf
++++ b/iac/tf-multienv-cicd-anthos-autopilot/main.tf
+@@ -23 +23 @@ terraform {
+-      version = "~> 5.40.0"
++      version = "~> 5.45.0"

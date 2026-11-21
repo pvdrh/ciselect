@@ -1,0 +1,52 @@
+diff --git a/.github/renovate.json5 b/.github/renovate.json5
+index 7a503e3a..ff5bed88 100644
+--- a/.github/renovate.json5
++++ b/.github/renovate.json5
+@@ -2,5 +2,5 @@
+-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+-  "extends": [
+-    "github>GoogleCloudPlatform/kubernetes-engine-samples//.github/renovate-configs/dee-platform-ops.json5",
+-    ":approveMajorUpdates",
+-    "schedule:earlyMondays",
++  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
++  extends: [
++    'github>GoogleCloudPlatform/kubernetes-engine-samples//.github/renovate-configs/dee-platform-ops.json5',
++    ':approveMajorUpdates',
++    'schedule:earlyMondays',
+@@ -8,3 +8,5 @@
+-  "pip-compile": {
+-    "enabled": true,
+-    "fileMatch": ["(^|/)requirements\\.in$"]
++  'pip-compile': {
++    enabled: true,
++    fileMatch: [
++      '(^|/)requirements\\.txt$',
++    ],
+@@ -12,3 +14,2 @@
+-  // pip-compile handles requirements.txt updates.
+-  "pip_requirements": {
+-    "enabled": false
++  pip_requirements: {
++    enabled: false,
+@@ -16,2 +17,2 @@
+-  "constraints": {
+-    "python": "~=3.11.0"
++  constraints: {
++    python: '~=3.11.0',
+@@ -19,5 +20,7 @@
+-  "kubernetes": {
+-    "fileMatch": ["\\.yaml$"],
+-    "ignorePaths": [
+-      "kubernetes-manifests/**",
+-    ]
++  kubernetes: {
++    fileMatch: [
++      '\\.yaml$',
++    ],
++    ignorePaths: [
++      'kubernetes-manifests/**',
++    ],
+@@ -25,2 +28 @@
+-  "packageRules": [
+-  ],
++  packageRules: [],

@@ -1,0 +1,7 @@
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 377d26b7..82a3895a 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -72 +72 @@ zope-event==5.0
+-zope-interface==6.0
++zope-interface==6.1

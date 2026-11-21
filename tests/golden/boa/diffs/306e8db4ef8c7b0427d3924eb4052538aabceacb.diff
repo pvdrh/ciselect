@@ -1,0 +1,7 @@
+diff --git a/extras/prometheus/gmp/blackbox-exporter.yaml b/extras/prometheus/gmp/blackbox-exporter.yaml
+index 1ea18344..6d7c5ad8 100644
+--- a/extras/prometheus/gmp/blackbox-exporter.yaml
++++ b/extras/prometheus/gmp/blackbox-exporter.yaml
+@@ -48 +48 @@ spec:
+-        image: quay.io/prometheus/blackbox-exporter:v0.25.0@sha256:b04a9fef4fa086a02fc7fcd8dcdbc4b7b35cc30cdee860fdc6a19dd8b208d63e
++        image: quay.io/prometheus/blackbox-exporter:v0.26.0@sha256:92e05d5fe0df01d3980518dc42f07b778a8997048b57392ebc7f7391ebd7bb06

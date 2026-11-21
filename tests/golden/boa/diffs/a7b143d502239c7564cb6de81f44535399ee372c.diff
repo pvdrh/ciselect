@@ -1,0 +1,54 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 08bf0fc2..2283c815 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -11 +11 @@ flask==3.0.3
+-google-api-core==2.19.0
++google-api-core==2.19.1
+@@ -15 +15 @@ google-cloud-trace==1.13.3
+-googleapis-common-protos==1.63.1
++googleapis-common-protos==1.63.2
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index ad242e40..718cb3b9 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -43 +43 @@ flask==3.0.3
+-google-api-core[grpc]==2.19.0
++google-api-core[grpc]==2.19.1
+@@ -60 +60 @@ google-cloud-trace==1.13.3
+-googleapis-common-protos==1.63.1
++googleapis-common-protos==1.63.2
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 08bf0fc2..2283c815 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -11 +11 @@ flask==3.0.3
+-google-api-core==2.19.0
++google-api-core==2.19.1
+@@ -15 +15 @@ google-cloud-trace==1.13.3
+-googleapis-common-protos==1.63.1
++googleapis-common-protos==1.63.2
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index ad242e40..718cb3b9 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -43 +43 @@ flask==3.0.3
+-google-api-core[grpc]==2.19.0
++google-api-core[grpc]==2.19.1
+@@ -60 +60 @@ google-cloud-trace==1.13.3
+-googleapis-common-protos==1.63.1
++googleapis-common-protos==1.63.2
+diff --git a/src/loadgenerator/requirements.in b/src/loadgenerator/requirements.in
+index cf3fccdb..eeded647 100644
+--- a/src/loadgenerator/requirements.in
++++ b/src/loadgenerator/requirements.in
+@@ -1 +1 @@
+-locust==2.29.0
++locust==2.29.1
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index d1b4ae8a..e0bd88ca 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -44 +44 @@ jinja2==3.1.4
+-locust==2.29.0
++locust==2.29.1

@@ -1,0 +1,8 @@
+diff --git a/docs/releasing/make-release.sh b/docs/releasing/make-release.sh
+index d43635fb..492e90ff 100755
+--- a/docs/releasing/make-release.sh
++++ b/docs/releasing/make-release.sh
+@@ -45 +45,2 @@ if [[ $(git status -s | wc -l) -gt 0 ]]; then
+-    echo "error: can't have uncommitted changes"
++    echo "error: can't have uncommitted changes. Current status:"
++    git status

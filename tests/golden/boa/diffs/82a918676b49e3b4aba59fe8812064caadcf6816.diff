@@ -1,0 +1,70 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index cb3dfd42..af7bc189 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -9 +9 @@ click==8.1.7
+-cryptography==42.0.6
++cryptography==42.0.7
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index 725b40fc..ca1654a8 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -37 +37 @@ coverage[toml]==7.5.1
+-cryptography==42.0.6
++cryptography==42.0.7
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index cb3dfd42..af7bc189 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -9 +9 @@ click==8.1.7
+-cryptography==42.0.6
++cryptography==42.0.7
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index 725b40fc..ca1654a8 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -37 +37 @@ coverage[toml]==7.5.1
+-cryptography==42.0.6
++cryptography==42.0.7
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 3d24748f..0f025b8b 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -5 +5 @@ pyjwt==2.8.0
+-cryptography==42.0.6
++cryptography==42.0.7
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index f8373e85..0b243b6a 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -19 +19 @@ click==8.1.7
+-cryptography==42.0.6
++cryptography==42.0.7
+@@ -38 +38 @@ googleapis-common-protos==1.63.0
+-grpcio==1.63.0
++grpcio==1.64.0
+@@ -154 +154 @@ wrapt==1.16.0
+-zipp==3.18.1
++zipp==3.18.2
+diff --git a/src/loadgenerator/requirements.in b/src/loadgenerator/requirements.in
+index 988f3be4..5e480437 100644
+--- a/src/loadgenerator/requirements.in
++++ b/src/loadgenerator/requirements.in
+@@ -1 +1 @@
+-locust==2.26.0
++locust==2.27.0
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index a9f1c2b3..c0fcd94d 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -44 +44 @@ jinja2==3.1.4
+-locust==2.26.0
++locust==2.27.0
+@@ -56,3 +56 @@ pyzmq==26.0.3
+-requests==2.31.0
+-    # via locust
+-roundrobin==0.0.4
++requests==2.32.1
+@@ -71 +69 @@ zope-event==5.0
+-zope-interface==6.3
++zope-interface==6.4

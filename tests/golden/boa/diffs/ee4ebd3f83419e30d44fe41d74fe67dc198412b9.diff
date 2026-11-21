@@ -1,0 +1,111 @@
+diff --git a/src/accounts/contacts/requirements.in b/src/accounts/contacts/requirements.in
+index 89841e0d..4d4e928d 100644
+--- a/src/accounts/contacts/requirements.in
++++ b/src/accounts/contacts/requirements.in
+@@ -11,6 +11,6 @@ flask==3.0.0
+-google-api-core==2.14.0
+-google-auth==2.25.0
+-google-cloud-core==2.3.3
+-google-cloud-trace==1.11.3
+-googleapis-common-protos==1.61.0
+-grpcio==1.59.3
++google-api-core==2.15.0
++google-auth==2.25.2
++google-cloud-core==2.4.1
++google-cloud-trace==1.12.0
++googleapis-common-protos==1.62.0
++grpcio==1.60.0
+diff --git a/src/accounts/contacts/requirements.txt b/src/accounts/contacts/requirements.txt
+index fd4732de..1a4860a4 100644
+--- a/src/accounts/contacts/requirements.txt
++++ b/src/accounts/contacts/requirements.txt
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.3.2
++coverage[toml]==7.3.3
+@@ -45 +45 @@ flask==3.0.0
+-google-api-core[grpc]==2.14.0
++google-api-core[grpc]==2.15.0
+@@ -50 +50 @@ google-api-core[grpc]==2.14.0
+-google-auth==2.25.0
++google-auth==2.25.2
+@@ -55 +55 @@ google-auth==2.25.0
+-google-cloud-core==2.3.3
++google-cloud-core==2.4.1
+@@ -57 +57 @@ google-cloud-core==2.3.3
+-google-cloud-trace==1.11.3
++google-cloud-trace==1.12.0
+@@ -61 +61 @@ google-cloud-trace==1.11.3
+-googleapis-common-protos==1.61.0
++googleapis-common-protos==1.62.0
+@@ -68 +68 @@ greenlet==3.0.2
+-grpcio==1.59.3
++grpcio==1.60.0
+@@ -73 +73 @@ grpcio==1.59.3
+-grpcio-status==1.59.3
++grpcio-status==1.60.0
+diff --git a/src/accounts/userservice/requirements.in b/src/accounts/userservice/requirements.in
+index 89841e0d..4d4e928d 100644
+--- a/src/accounts/userservice/requirements.in
++++ b/src/accounts/userservice/requirements.in
+@@ -11,6 +11,6 @@ flask==3.0.0
+-google-api-core==2.14.0
+-google-auth==2.25.0
+-google-cloud-core==2.3.3
+-google-cloud-trace==1.11.3
+-googleapis-common-protos==1.61.0
+-grpcio==1.59.3
++google-api-core==2.15.0
++google-auth==2.25.2
++google-cloud-core==2.4.1
++google-cloud-trace==1.12.0
++googleapis-common-protos==1.62.0
++grpcio==1.60.0
+diff --git a/src/accounts/userservice/requirements.txt b/src/accounts/userservice/requirements.txt
+index fd4732de..1a4860a4 100644
+--- a/src/accounts/userservice/requirements.txt
++++ b/src/accounts/userservice/requirements.txt
+@@ -35 +35 @@ click==8.1.7
+-coverage[toml]==7.3.2
++coverage[toml]==7.3.3
+@@ -45 +45 @@ flask==3.0.0
+-google-api-core[grpc]==2.14.0
++google-api-core[grpc]==2.15.0
+@@ -50 +50 @@ google-api-core[grpc]==2.14.0
+-google-auth==2.25.0
++google-auth==2.25.2
+@@ -55 +55 @@ google-auth==2.25.0
+-google-cloud-core==2.3.3
++google-cloud-core==2.4.1
+@@ -57 +57 @@ google-cloud-core==2.3.3
+-google-cloud-trace==1.11.3
++google-cloud-trace==1.12.0
+@@ -61 +61 @@ google-cloud-trace==1.11.3
+-googleapis-common-protos==1.61.0
++googleapis-common-protos==1.62.0
+@@ -68 +68 @@ greenlet==3.0.2
+-grpcio==1.59.3
++grpcio==1.60.0
+@@ -73 +73 @@ grpcio==1.59.3
+-grpcio-status==1.59.3
++grpcio-status==1.60.0
+diff --git a/src/frontend/requirements.in b/src/frontend/requirements.in
+index 70b51755..6d957f7e 100644
+--- a/src/frontend/requirements.in
++++ b/src/frontend/requirements.in
+@@ -7 +7 @@ gunicorn==21.2.0
+-google-auth==2.25.0
++google-auth==2.25.2
+diff --git a/src/frontend/requirements.txt b/src/frontend/requirements.txt
+index 9dbc315d..37499126 100644
+--- a/src/frontend/requirements.txt
++++ b/src/frontend/requirements.txt
+@@ -29 +29 @@ google-api-core[grpc]==2.15.0
+-google-auth==2.25.0
++google-auth==2.25.2
+diff --git a/src/loadgenerator/requirements.txt b/src/loadgenerator/requirements.txt
+index 52dafc2d..6f85a8f0 100644
+--- a/src/loadgenerator/requirements.txt
++++ b/src/loadgenerator/requirements.txt
+@@ -52 +52 @@ msgpack==1.0.7
+-psutil==5.9.6
++psutil==5.9.7
