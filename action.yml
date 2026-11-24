@@ -19,7 +19,7 @@ runs:
   using: composite
   steps:
     - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
-      if: ${{ !env.ACT && inputs.python-version != '' }}  # act trên Windows: setup-python bị execution policy chặn (#50)
+      if: ${{ !env.ACT && inputs.python-version != '' }}  # act trên Windows: setup-python bị execution policy chặn
       with:
         python-version: ${{ inputs.python-version }}
     - shell: bash
@@ -40,10 +40,10 @@ runs:
       run: |
         set -euo pipefail
         if [ -n "$IN_BASE" ]; then BASE=$IN_BASE; HEAD=${IN_HEAD:-HEAD}
-        elif [ "$EVENT" = pull_request ]; then  # #78: merge commit so với cha thứ nhất
+        elif [ "$EVENT" = pull_request ]; then  # merge commit so với cha thứ nhất
           git -C "$REPO" rev-parse -q --verify HEAD^2 >/dev/null || { echo "::error::HEAD không phải merge commit của PR"; exit 1; }
           BASE=$(git -C "$REPO" rev-parse HEAD^1); HEAD=$(git -C "$REPO" rev-parse HEAD)
-        elif [ "$EVENT" = merge_group ]; then BASE=$MG_BASE; HEAD=$MG_HEAD  # #79
+        elif [ "$EVENT" = merge_group ]; then BASE=$MG_BASE; HEAD=$MG_HEAD  # commit cha và commit của merge group
         elif [ "$EVENT" = push ]; then BASE=$P_BEFORE; HEAD=$P_AFTER
         else echo "::error::sự kiện $EVENT cần input base"; exit 1; fi
         ciselect select --repo "$REPO" --base "$BASE" --head "$HEAD" --config "$CONFIG" ${MODE:+--mode "$MODE"} \

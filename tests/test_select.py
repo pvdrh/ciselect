@@ -92,7 +92,7 @@ def test_config_read_at_base_not_head(repo, capsys):
     assert run(capsys, "--repo", str(repo), "--base", base, "--head", head)[1]["reason"] == "file_not_in_scope:.ciselect.yml"
 
 
-def test_select_empty_tests_is_error(repo, capsys):  # Review Focus 2
+def test_select_empty_tests_is_error(repo, capsys):
     base = repo.commit({".ciselect.yml": CFG, "src/web/x.py": "1", "e2e/a.js": ""})
     git(repo, "rm", "-q", "e2e/a.js")
     git(repo, "commit", "-qm", "rm")
@@ -145,7 +145,7 @@ def test_newline_in_service_name_is_error(repo, capsys, tmp_path, monkeypatch, f
     assert not gh.exists() and not out.exists() and not (tmp_path / "ciselect-tests.txt").exists()
 
 
-# Review toàn nhánh, Important 1–3
+# Cấu hình ở base hỏng hay sai kiểu thì về B0, không chặn PR sửa cấu hình
 def test_type_error_at_base_is_b0_when_head_valid(repo, capsys):
     base = repo.commit({".ciselect.yml": CFG.replace("[web]", ""), "src/web/x.py": "1", "e2e/a.js": ""})
     head = repo.commit({".ciselect.yml": CFG})

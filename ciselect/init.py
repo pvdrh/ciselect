@@ -1,4 +1,4 @@
-"""ciselect init (spec mục 8): nháp .ciselect.yml, in ra stdout, không ghi đè tệp nào.
+"""ciselect init: nháp .ciselect.yml, in ra stdout, không ghi đè tệp nào.
 
 Thứ tự nguồn: compose (build.context, hoặc thư mục của build.dockerfile khi context là gốc repo), manifest k8s
 (tên Deployment/StatefulSet, tiền tố là thư mục cùng tên nông nhất), cuối cùng là thư mục có Dockerfile. Bỏ .github/.

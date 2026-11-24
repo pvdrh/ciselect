@@ -1,6 +1,6 @@
-"""Đọc unified diff thành danh sách thay đổi theo file (plan D3 T1).
+"""Đọc unified diff thành danh sách thay đổi theo file.
 
-Dùng chung cho patch D1-7 (D2) và diff giữa hai ref git (công cụ ciselect), để hai bên tính đặc trưng giống nhau.
+Cách đọc giống bản luận văn, dùng cho cả patch của bộ mutant lẫn diff giữa hai ref git, để quyết định của hai bản trùng nhau.
 """
 import re
 import subprocess

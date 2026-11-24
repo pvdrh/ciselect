@@ -28,7 +28,7 @@ def test_render_reads_base_worktree(repo):
     assert edges_at(repo, base, {"render": "cat k8s/all.yaml"}) == {("web", "api")}
 
 
-def test_render_failure_and_empty(repo):  # Review Focus 5
+def test_render_failure_and_empty(repo):
     ref = repo.commit({"a.txt": "x"})
     with pytest.raises(GraphError, match="render"):
         edges_at(repo, ref, {"render": "exit 3"})

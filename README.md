@@ -322,7 +322,7 @@ Workflow mẫu đặt `permissions: contents: read` và checkout với `persist-
 
 Repo có các golden test để kiểm rằng gói giữ nguyên quyết định của bản luận văn:
 
-- OpenTelemetry Demo 3.1.0, tập đột biến D1: 353 mutant × 4 mode luật, 0 khác biệt. Thêm 31 ca tổng hợp × 4 mode.
+- OpenTelemetry Demo 3.1.0, bộ mutant dùng trong luận văn: 353 mutant × 4 mode luật, 0 khác biệt. Thêm 31 ca tổng hợp × 4 mode.
 - Bank of Anthos v0.6.11: 619 commit, gồm 597 commit thật và 22 commit tổng hợp, × 4 mode, 0 khác biệt.
 
 Đây là phép kiểm giữ nguyên hành vi. Nó không chứng minh rằng lựa chọn là đúng. Mức bỏ sót trên repo của bạn phụ thuộc vào độ đúng của `touches` và của đồ thị.

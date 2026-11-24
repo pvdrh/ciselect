@@ -1,4 +1,4 @@
-"""Gán mỗi dòng của compose.yaml cho (service, có nằm trong mục environment không) — luật #40."""
+"""Gán mỗi dòng của compose.yaml cho (service, có nằm trong mục environment không), dùng cho luật phạm vi."""
 
 
 def owner_by_line(text):

@@ -1,4 +1,4 @@
-"""B1h (#32): nhận diện diff chỉ đổi comment/khoảng trắng. Sửa theo #54: so từng dòng, giữ directive, thụt lề có nghĩa."""
+"""Dùng cho mode b1h: nhận diện diff chỉ đổi comment hoặc khoảng trắng. So từng dòng, giữ directive và thụt lề có nghĩa."""
 import re
 from pathlib import Path
 
@@ -8,7 +8,7 @@ FAMILY = {**{e: C_COM for e in [".java", ".cs", ".cpp", ".cc", ".c", ".h", ".hpp
                                 ".tsx", ".go", ".rs", ".proto"]},
           ".php": C_COM + r"|#(?!\[)[^\n]*",  # #[...] là attribute của PHP 8, không phải comment
           **{e: H_COM for e in [".py", ".rb", ".yaml", ".yml", ".sh"]}}
-# Comment mà trình biên dịch/thông dịch đọc: giữ làm token (#54)
+# Comment mà trình biên dịch hay thông dịch đọc, ví dụ directive: giữ làm token
 DIRECTIVE = re.compile(r"//(?:go:|line |export |\s*\+build|\s*@ts-|# sourceMappingURL=)|///\s*<(?:reference|amd)|"
                        r"/\*\s*webpack|#!|#.*coding[:=]|#\s*(?:frozen_string_literal|warn_indent|shareable_constant_value):")
 INDENT = {".py", ".yaml", ".yml"}  # thụt lề đổi nghĩa chương trình
@@ -22,8 +22,8 @@ def _line(line, com, indent):
 
 
 def comment_only(changes):
-    """#32: diff chỉ đổi comment/khoảng trắng. So từng dòng đổi (không ghép dòng: diff không cho biết các dòng có liền
-    nhau không, #54); không chắc (ngôn ngữ lạ, dòng giữa block comment, comment nhiều dòng) thì trả False, tức vẫn chạy e2e."""
+    """Diff chỉ đổi comment hoặc khoảng trắng. So từng dòng đổi, không ghép dòng vì diff không cho biết các dòng có liền
+    nhau không. Không chắc (ngôn ngữ lạ, dòng giữa block comment, comment nhiều dòng) thì trả False, tức vẫn chạy e2e."""
     if not changes:
         return False
     for c in changes:

@@ -1,4 +1,4 @@
-"""B0, B0′, B1, B1h, B2 (chép từ experiments/ts02/selection/baselines.py, evaluate.py của luận văn, #32, C5)."""
+"""Các mode luật B0, B0′, B1, B1h, B2, chép từ baselines.py và evaluate.py của bản luận văn."""
 from collections import defaultdict
 from dataclasses import dataclass, field
 
@@ -29,7 +29,7 @@ def reach(edges, s, k, direction):
 
 
 def touching(tests, touches, svcs):
-    """Test chạm ít nhất một service trong svcs. Test chưa khai trong touches coi như "*" (spec mục 6)."""
+    """Test chạm ít nhất một service trong svcs. Test chưa khai trong touches coi như "*", tức chạm mọi service."""
     return {t for t in tests if (v := touches.get(t, "*")) == "*" or svcs & v}
 
 

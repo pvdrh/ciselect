@@ -37,7 +37,7 @@ def test_depends_on_edges_only_between_built_services(tmp_path):
     assert write(tmp_path)["depends_on"] == {("front", "cart")}
 
 
-# Plan 2026-11-21 Task 2.3: đồ thị từ manifest k8s (repo khác OTel Demo)
+# Đồ thị từ manifest k8s, cho repo khác OTel Demo
 import yaml  # noqa: E402
 
 from ciselect.graph import k8s_edges  # noqa: E402

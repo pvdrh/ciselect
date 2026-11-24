@@ -42,7 +42,7 @@ def test_errors(text, msg):
         load(text)
 
 
-def test_prefix_needs_slash():  # Review Focus 1
+def test_prefix_needs_slash():
     with pytest.raises(ConfigError, match="kết thúc bằng /"):
         load(BASE.replace("src/web/", "src/web"))
 
@@ -53,7 +53,7 @@ def test_files_short_and_long_form():
                        "Makefile.web": {"service": "web", "generated": False}}
 
 
-# Review toàn nhánh, Important 1: sai kiểu phải là ConfigError để config_invalid_base có tác dụng
+# Sai kiểu phải là ConfigError để lý do config_invalid_base có tác dụng
 @pytest.mark.parametrize("text,msg", [
     (BASE.replace("[web]", ""), "kiểu giá trị sai"),                       # touches: {e2e/a.js: } → null
     (BASE + "docs:\n", "kiểu giá trị sai"),

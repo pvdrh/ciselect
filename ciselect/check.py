@@ -1,4 +1,4 @@
-"""ciselect check (spec mục 8): kiểm cấu hình với cây ở một commit."""
+"""ciselect check: kiểm .ciselect.yml với cây thư mục ở một commit."""
 from fnmatch import fnmatchcase as fnmatch
 
 from .diff import ls

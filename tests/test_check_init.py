@@ -42,7 +42,7 @@ def test_init_from_k8s(repo):
     assert c.services == {"api": ["src/svc/api/"], "web": ["src/web/"]} and c.graph == {"k8s": "k8s"}
 
 
-# Review toàn nhánh
+# Các ca biên của check và init: lỗi kiểu, tệp thiếu, id test có dấu cách, in UTF-8 qua pipe
 import os  # noqa: E402
 import subprocess  # noqa: E402
 import sys  # noqa: E402

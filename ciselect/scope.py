@@ -1,4 +1,4 @@
-"""Luật phạm vi (#40, #42 của luận văn), đọc từ Config. Ngoài phạm vi → B0."""
+"""Luật phạm vi của bản luận văn, đọc từ Config. Ngoài phạm vi thì về B0."""
 from dataclasses import dataclass
 from fnmatch import fnmatchcase  # fnmatch thường không phân biệt hoa thường trên Windows, khác CI Linux
 
@@ -9,7 +9,7 @@ class Scope:
     service: str | None
     reason: str
     n_files: int = 0
-    n_lines: int = 0  # không gồm mã sinh tự động (#42)
+    n_lines: int = 0  # không gồm mã sinh tự động như stub
 
 
 def is_doc(path, cfg):

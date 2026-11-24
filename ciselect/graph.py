@@ -1,15 +1,12 @@
-"""V1 (plan C, C3a): trích đồ thị gọi giữa service từ compose + .env, không dùng SERVICE_EDGES.
+"""Trích đồ thị gọi giữa service từ compose và .env, hoặc từ manifest Kubernetes. Không dùng danh sách cạnh viết tay.
 
 Nút = service có `build:` (service ứng dụng). Hai nguồn cạnh (s, t) = "s gọi t":
 - env: biến môi trường của s chứa địa chỉ có host là t (giá trị inline hoặc lấy từ .env, nội suy ${VAR});
 - depends_on: s khai báo depends_on t.
-Proto không cho thêm cạnh: mọi service dùng chung pb/demo.proto (b0-notes).
-
-Chạy: python extract.py DEMO_DIR OUT_DIR → OUT_DIR/table.csv (precision/recall so với SERVICE_EDGES scope minimal).
+Proto không cho thêm cạnh vì mọi service dùng chung pb/demo.proto.
 """
 import re
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
@@ -68,7 +65,7 @@ def extract_edges(compose_path, env_path):
 
 
 def k8s_edges(docs):
-    """Plan 2026-11-21: cạnh s → t của manifest k8s, cùng luật "giá trị env có host là t" như extract_edges.
+    """Cạnh s → t của manifest k8s, cùng luật "giá trị env có host là t" như extract_edges.
 
     Nút = Deployment, StatefulSet. Env của container: `value` viết thẳng và ConfigMap nạp qua `envFrom.configMapRef`.
     Bỏ tiền tố `jdbc:` trước khi lấy host. Tài liệu trùng tên gộp theo tên. Không đọc initContainers.
@@ -92,7 +89,7 @@ class GraphError(Exception):
 
 
 def compose_edges(compose_text, env_text):
-    """Như extract_edges của luận văn nhưng nhận nội dung tệp. Chỉ trả cạnh env (B2 dùng cạnh env, C3)."""
+    """Như extract_edges của luận văn nhưng nhận nội dung tệp. Chỉ trả cạnh env, vì mode b2 chỉ dùng cạnh env."""
     with tempfile.TemporaryDirectory() as tmp:
         c, e = Path(tmp, "compose.yaml"), Path(tmp, ".env")
         c.write_text(compose_text, encoding="utf-8")
@@ -101,7 +98,7 @@ def compose_edges(compose_text, env_text):
 
 
 def edges_at(repo, ref, g):
-    """Đồ thị ở commit ref (#40: luôn là base). Mọi lỗi đọc/phân tích đều thành GraphError."""
+    """Đồ thị ở commit ref (select luôn truyền commit base). Mọi lỗi đọc/phân tích đều thành GraphError."""
     try:
         return _edges_at(repo, ref, g)
     except (subprocess.CalledProcessError, yaml.YAMLError) as e:

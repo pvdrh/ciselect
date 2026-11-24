@@ -1,6 +1,5 @@
 import dataclasses
 import subprocess
-from pathlib import Path
 
 from ciselect.compose_owner import owner_by_line
 from ciselect.config import load
@@ -113,7 +112,7 @@ def test_rename_across_services_is_multi_service():
 
 def test_proto_with_own_stub():
     s = run(d("pb/demo.proto", "-a\n+b") + d("src/checkout/genproto/oteldemo/demo.pb.go", "-a\n+b\n-c\n+d"))
-    assert (s.in_scope, s.service, s.n_files, s.n_lines) == (True, "checkout", 1, 2)  # stub không tính (#42)
+    assert (s.in_scope, s.service, s.n_files, s.n_lines) == (True, "checkout", 1, 2)  # dòng của stub không tính
 
 
 def test_proto_without_stub():
@@ -198,11 +197,11 @@ def test_scope_cfg_docs_prefix_contract():
     assert scope(_diff("proto/api.proto", "gen/api_pb2.py"), CFG, []).service == "api"
 
 
-def test_scope_path_with_space():  # Review Focus 3
+def test_scope_path_with_space():
     assert scope(_diff("src/web/my file.py"), CFG, []).service == "web"
 
 
-def test_scope_binary_and_deleted():  # Review Focus 4
+def test_scope_binary_and_deleted():
     binary = parse("diff --git a/src/web/i.png b/src/web/i.png\nindex 1..2 100644\nBinary files a/src/web/i.png and b/src/web/i.png differ\n")
     deleted = parse("diff --git a/src/api/old.py b/src/api/old.py\ndeleted file mode 100644\n--- a/src/api/old.py\n+++ /dev/null\n@@ -1 +0,0 @@\n-x\n")
     assert scope(binary, CFG, []).service == "web"

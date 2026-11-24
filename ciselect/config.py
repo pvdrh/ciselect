@@ -1,4 +1,4 @@
-"""Đọc và kiểm .ciselect.yml (spec mục 5). Mọi lỗi là ConfigError; CLI đổi thành mã thoát 2."""
+"""Đọc và kiểm .ciselect.yml. Mọi lỗi là ConfigError, CLI đổi thành mã thoát 2."""
 from dataclasses import dataclass
 
 import yaml

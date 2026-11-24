@@ -1,4 +1,4 @@
-"""ciselect: select | check | init (spec mục 8). Mã thoát: 0 được, 1 check có lỗi, 2 lỗi cấu hình hoặc git."""
+"""ciselect: ba lệnh select, check, init. Mã thoát: 0 được, 1 check có lỗi, 2 lỗi cấu hình hoặc git."""
 import argparse
 import json
 import os
@@ -85,7 +85,7 @@ def select(a):
         return b0_out(cfg, tests, mode, reason)
     if mode == "b2" and cfg.graph is None:
         raise C.ConfigError("mode b2 cần graph")
-    # compose_env và đồ thị chỉ đọc khi cần (plan A3): tệp đổi tên sau base không được chặn PR sửa cấu hình
+    # compose_env và đồ thị chỉ đọc khi cần: tệp đổi tên sau base không được chặn PR sửa cấu hình
     ch, owner = changes(a.repo, a.base, a.head), []
     if any(c.path == cfg.compose_env for c in ch):
         try:
@@ -100,25 +100,27 @@ def main(argv=None):
     for f in (sys.stdout, sys.stderr):  # console cp1252 của Windows không in được tiếng Việt
         if hasattr(f, "reconfigure"):  # StringIO của redirect_stdout không có reconfigure
             f.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(prog="ciselect")
+    ap = argparse.ArgumentParser(prog="ciselect", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("select")
-    s.add_argument("--repo", default=".")
-    s.add_argument("--base", required=True)
-    s.add_argument("--head", required=True)
-    s.add_argument("--config", default=".ciselect.yml")
-    s.add_argument("--config-file")
-    s.add_argument("--mode", choices=C.MODES)
-    s.add_argument("--format", choices=("json", "github", "dotenv"), default="json")
-    s.add_argument("--out")
-    k = sub.add_parser("check")
-    k.add_argument("--repo", default=".")
-    k.add_argument("--ref", default="HEAD")
-    k.add_argument("--config", default=".ciselect.yml")
-    k.add_argument("--config-file")  # đọc tệp trên đĩa, cho repo chưa commit cấu hình
-    i = sub.add_parser("init")
-    i.add_argument("--repo", default=".")
-    i.add_argument("--ref", default="HEAD")
+    repo = "đường dẫn repo git, mặc định thư mục hiện tại"
+    s = sub.add_parser("select", help="chọn service cần build và test e2e cần chạy cho một diff")
+    s.add_argument("--repo", default=".", help=repo)
+    s.add_argument("--base", required=True, help="commit gốc để so, thường là base của pull request")
+    s.add_argument("--head", required=True, help="commit cần chọn build và test")
+    s.add_argument("--config", default=".ciselect.yml", help="đường dẫn .ciselect.yml trong repo, đọc ở commit base")
+    s.add_argument("--config-file", help="đọc cấu hình từ tệp trên đĩa thay vì từ git")
+    s.add_argument("--mode", choices=C.MODES, help="ghi đè mode trong cấu hình")
+    s.add_argument("--format", choices=("json", "github", "dotenv"), default="json",
+                   help="json: chỉ in stdout; github: ghi thêm vào $GITHUB_OUTPUT; dotenv: ghi tệp dotenv cho GitLab")
+    s.add_argument("--out", help="tệp dotenv khi --format dotenv, mặc định ciselect.env")
+    k = sub.add_parser("check", help="kiểm .ciselect.yml với cây thư mục ở một commit")
+    k.add_argument("--repo", default=".", help=repo)
+    k.add_argument("--ref", default="HEAD", help="commit để đọc cây thư mục, mặc định HEAD")
+    k.add_argument("--config", default=".ciselect.yml", help="đường dẫn .ciselect.yml trong repo, đọc ở --ref")
+    k.add_argument("--config-file", help="đọc cấu hình từ tệp trên đĩa, cho repo chưa commit cấu hình")
+    i = sub.add_parser("init", help="in nháp .ciselect.yml ra stdout, không ghi tệp")
+    i.add_argument("--repo", default=".", help=repo)
+    i.add_argument("--ref", default="HEAD", help="commit để đọc cây thư mục, mặc định HEAD")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "select":

@@ -1,4 +1,4 @@
-"""Chấm touches do agent lập so với chuẩn (tiêu chí 6). Ô = (test, service). Test bỏ trống = "*" như ciselect."""
+"""Chấm touches do agent lập so với đáp án chuẩn. Ô = (test, service). Test bỏ trống = "*" như ciselect."""
 import json
 import sys
 

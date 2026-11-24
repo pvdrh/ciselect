@@ -1,4 +1,4 @@
-"""Golden BoA (tiêu chí 7): diff commit thật + cạnh ở base đã tính sẵn, không cần git."""
+"""Golden Bank of Anthos: diff commit thật + cạnh ở base đã tính sẵn, không cần git."""
 import json
 from pathlib import Path
 

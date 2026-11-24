@@ -1,4 +1,4 @@
-"""Golden OTel D1 (tiêu chí 7): 353 mutant × 4 mode luật, không cần git. Thêm 31 ca tổng hợp × 4 mode."""
+"""Golden OpenTelemetry Demo, bộ mutant của luận văn: 353 mutant × 4 mode luật, không cần git. Thêm 31 ca tổng hợp × 4 mode."""
 import json
 from pathlib import Path
 
