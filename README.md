@@ -106,9 +106,9 @@ JSON luôn in ra stdout, gồm các khoá `mode`, `in_scope`, `service`, `reason
 
 Định dạng `dotenv` ghi `CISELECT_BUILD_LIST`, `CISELECT_E2E`, `CISELECT_REASON` vào tệp `--out`. Danh sách test ghi riêng ra `ciselect-tests.txt` cạnh tệp đó, mỗi dòng một test. GitLab giới hạn dotenv ở 5 KB, nên ba biến kia vượt 4 KB thì lệnh báo lỗi.
 
-`ciselect check [--ref R] [--config-file F]` kiểm cấu hình với cây ở commit `R`, mặc định `HEAD`. Lỗi gồm: thư mục service không tồn tại, `glob` không khớp tệp nào, `touches` nhắc test không còn, `mode: b2` mà service không có nút trong đồ thị, ID test có dấu cách hay dấu phẩy, tệp `compose_env` không tồn tại. Cảnh báo gồm: test chưa có `touches`, service không có test nào, thư mục có `Dockerfile` chưa thuộc service nào.
+`ciselect check [--repo D] [--ref R] [--config C] [--config-file F]` kiểm cấu hình với cây ở commit `R`, mặc định `HEAD`. `--repo` là thư mục repo, mặc định `.`. `--config` là đường dẫn cấu hình trong repo, đọc ở commit `R`, mặc định `.ciselect.yml`. `--config-file` đọc cấu hình từ tệp trên đĩa, dùng khi repo chưa commit cấu hình. Lỗi gồm: thư mục service không tồn tại, `glob` không khớp tệp nào, `touches` nhắc test không còn, `mode: b2` mà service không có nút trong đồ thị, ID test có dấu cách hay dấu phẩy, tệp `compose_env` không tồn tại. Cảnh báo gồm: test chưa có `touches`, service không có test nào, thư mục có `Dockerfile` chưa thuộc service nào.
 
-`ciselect init [--ref R]` in nháp `.ciselect.yml` ra stdout.
+`ciselect init [--repo D] [--ref R]` in nháp `.ciselect.yml` ra stdout, dựa trên cây ở commit `R`, mặc định `HEAD`. `--repo` là thư mục repo, mặc định `.`.
 
 Mã thoát:
 
