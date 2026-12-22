@@ -14,6 +14,41 @@ Hai mô hình được huấn luyện trên 353 mutant có nhãn của OpenTelem
 
 `lr.pkl` là pickle. Chỉ nạp khi tin nguồn của tệp, và dùng đúng phiên bản thư viện ghi trong `features.json`.
 
+## Bộ dữ liệu
+
+Không có bộ dữ liệu công khai về lỗi thật của OpenTelemetry Demo kèm kết quả từng test e2e, nên luận văn tự sinh dữ liệu bằng mutation.
+
+- **Hệ đích:** OpenTelemetry Demo, tag 3.1.0, commit `dedc017`, chạy cấu hình minimal bằng Docker Compose.
+- **Bộ test:** 55 test telemetry của chính repo trong `test/telemetry/`: 41 test kiểm traces, metrics, logs của từng service, 13 test kiểm cạnh gọi giữa hai service, 1 test kiểm collector.
+- **Sinh mutant:** 380 patch, mỗi patch sửa một chỗ trong một service, seed 0. Có bốn loại, tỉ lệ đặt trước là 20/30/30/20 %:
+
+| Loại | Thay đổi | Số mutant dùng được | Có ít nhất một test trượt |
+|---|---|---|---|
+| M0 | thêm chữ vào cuối một dòng comment, không đổi hành vi | 76 | 0 |
+| M1 | đổi hợp đồng giao tiếp: số field proto, kèm stub sinh lại, hoặc khoá JSON | 87 | 37 |
+| M2 | đảo điều kiện của một câu `if` | 114 | 50 |
+| M3 | sửa biến môi trường địa chỉ trong `compose.yaml`: sai host hoặc sai cổng | 76 | 57 |
+| Tổng | | 353 | 144 |
+
+- **Lọc:** 27 mutant build lỗi bị loại, còn 353 mutant thuộc 14 service. Checkout có nhiều mutant nhất (69), image-provider ít nhất (1).
+- **Gán nhãn:** mỗi mutant được build, dựng cả hệ, chờ khởi động rồi chạy đủ 55 test. Nhãn của cặp (mutant, test) là 1 nếu test trượt, 0 nếu đạt. Tổng cộng 19 415 cặp, 1 287 cặp nhãn 1, tức khoảng 6,6 %. Lớp dương hiếm, nên recall được đo theo mutant chứ không theo cặp.
+- **Thời lượng test** lấy trung vị trên 20 lần chạy bản sạch chưa đột biến. Thời gian build lấy trung vị các lần build không cache.
+
+Dữ liệu được sinh một lần theo kế hoạch tiền đăng ký, không sinh lại sau khi xem kết quả.
+
+## Kịch bản huấn luyện và đánh giá
+
+Có hai kịch bản tách biệt. Đừng lẫn số của chúng.
+
+**Kịch bản 1, đánh giá cho luận văn.** Mục đích là đo hiệu năng.
+- Chia 353 mutant thành 5 phần theo mutant, phân tầng theo (loại, có test trượt). Lặp với 5 seed.
+- Trong mỗi phần huấn luyện: chọn cấu hình bằng kiểm định chéo 4 phần bên trong, đặt ngưỡng trên điểm out-of-fold của bước đó, fit, rồi chấm phần kiểm tra chưa từng thấy.
+- `fail_rate` chỉ tính từ phần huấn luyện.
+- Báo recall theo mutant và tỉ lệ tiết kiệm chi phí so với B0′, tức build service bị sửa và chạy đủ 55 test. Có kiểm định thống kê giữa các chiến lược.
+- Kịch bản phụ: bỏ lần lượt từng service ra làm phần kiểm tra, để xem mô hình có tổng quát sang service chưa thấy không.
+
+**Kịch bản 2, tạo hai tệp trong thư mục này.** Mục đích là có mô hình dùng trong công cụ. Các bước đã mô tả ở mục Huấn luyện bên trên: chọn cấu hình bằng kiểm định chéo 4 phần trên cả 353 mutant, đặt ngưỡng bằng kiểm định chéo 5 phần, rồi fit trên toàn bộ. Kịch bản này không cho số hiệu năng nào.
+
 ## Bài toán mà hai mô hình giải
 
 Mỗi hàng dữ liệu là một cặp (thay đổi, test). Mô hình cho điểm xác suất test đó trượt khi chạy trên thay đổi đó. Test có điểm ≥ ngưỡng τ trong `threshold.json` được chọn. Không test nào vượt ngưỡng thì bỏ e2e. Bước build không do mô hình quyết định: luôn build đúng service bị sửa.
