@@ -316,6 +316,39 @@ Tên test đến từ cây ở head. Hãy truyền chúng qua biến môi trư�
 
 Workflow mẫu đặt `permissions: contents: read` và checkout với `persist-credentials: false`. `actions/checkout` được ghim theo SHA. Riêng `pvdrh/ciselect@v1` là tag trôi. Khi chép ví dụ, hãy ghim nó theo SHA của commit gắn tag `v1.0.0`, hoặc ít nhất theo `@v1.0.0`, như mục [Ghim phiên bản](#ghim-phiên-bản).
 
+## Cấu trúc repo
+
+Mã của công cụ nằm trong thư mục `ciselect/`:
+
+| Tệp | Làm gì |
+|---|---|
+| `cli.py` | Điểm vào của ba lệnh `select`, `check`, `init`. Đọc tham số, gọi các tệp bên dưới, in JSON và ghi output cho GitHub hoặc dotenv, trả mã thoát |
+| `config.py` | Đọc `.ciselect.yml` và kiểm từng khoá. Khoá lạ hay sai kiểu thì báo lỗi cấu hình |
+| `diff.py` | Lấy diff giữa hai commit bằng git rồi tách theo từng tệp: đường dẫn, dòng thêm, dòng xoá. Cũng đọc tệp ở một commit cho trước |
+| `scope.py` | Luật phạm vi. Quy mỗi tệp bị sửa về một service qua `files`, tiền tố trong `services`, `contracts` và `compose_env`. Diff không quy được về đúng một service thì về B0, kèm `reason` |
+| `compose_owner.py` | Gán mỗi dòng của tệp compose cho service sở hữu nó và đánh dấu dòng nằm trong khối `environment`. `scope.py` dùng bảng này |
+| `comments.py` | Nhận ra diff chỉ đổi comment hoặc khoảng trắng. Mode `b1h` dùng tệp này |
+| `graph.py` | Dựng đồ thị gọi giữa service từ một trong bốn nguồn: compose kèm `env_file`, manifest k8s, lệnh `render` hoặc `edges` khai tay. Mode `b2` dùng đồ thị này |
+| `rules.py` | Bốn mode `b0p`, `b1`, `b1h`, `b2` và mốc B0. Từ service bị sửa, trả về tập build, có chạy e2e không và tập test |
+| `check.py` | Lệnh `check`: đối chiếu cấu hình với cây thư mục ở một commit, in lỗi và cảnh báo |
+| `init.py` | Lệnh `init`: dò service từ compose, k8s hoặc `Dockerfile` rồi in nháp `.ciselect.yml` |
+| `__init__.py` | Đánh dấu package |
+
+Các tệp ở gốc repo và các thư mục khác:
+
+| Tệp hoặc thư mục | Làm gì |
+|---|---|
+| `action.yml` | GitHub Action dùng lại được: cài gói, gọi `ciselect select` và trả các output `build`, `e2e`, `tests`… |
+| `ciselect.gitlab-ci.yml` | Mẫu job cho GitLab CI, dùng bằng `include: remote` |
+| `INTEGRATE.md` | Hướng dẫn nối `ciselect` vào một repo, viết cho agent lập trình, người cũng theo được. Có cách lập `touches` |
+| `pyproject.toml` | Khai báo gói, phiên bản và phụ thuộc PyYAML |
+| `examples/otel-demo/`, `examples/bank-of-anthos/` | Cấu hình `.ciselect.yml` đầy đủ cho hai repo thật. Bank of Anthos có thêm `mapping.md` ghi lý do từng dòng `touches` |
+| `examples/github/ciselect.yml`, `examples/gitlab/.gitlab-ci.yml` | Workflow mẫu để chép vào repo của bạn |
+| `tests/` | Test bằng pytest. Các tệp `test_golden_*.py` so quyết định của gói với bản luận văn trên dữ liệu trong `tests/golden/` |
+| `evals/mapping/` | Bộ chấm cho việc agent lập `touches`: lời nhắc `prompt.md`, đáp án chuẩn trong `truth/`, script chấm `score.py` |
+| `models/otel-demo-3.1.0/` | Hai mô hình học máy của luận văn cho OpenTelemetry Demo 3.1.0, chỉ để tham khảo. Gói không dùng |
+| `.github/workflows/selftest.yml` | Chạy test của chính repo trên mỗi push và pull request |
+
 ## Nguồn gốc và giấy phép
 
 `ciselect` được rút từ công cụ của một luận văn thạc sĩ về chọn build và test trong CI cho repo microservice. Lõi luật được chép nguyên văn rồi mới tổng quát hoá thành cấu hình.
